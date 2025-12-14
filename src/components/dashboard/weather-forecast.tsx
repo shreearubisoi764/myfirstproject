@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Sun, Cloud, CloudSun, CloudRain, Wind, Thermometer, Snowflake, MapPin, Loader2, AlertTriangle } from 'lucide-react';
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
 import { Badge } from '@/components/ui/badge';
@@ -10,8 +10,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { getWeatherData, type WeatherDataOutput } from '@/ai/flows/get-weather-data';
+import { getLocationSuggestions, type LocationSuggestion } from '@/ai/flows/get-location-suggestions';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import Image from 'next/image';
+import { useDebounce } from '@/hooks/use-debounce';
 
 const WeatherIcon = ({ iconCode, ...props }: { iconCode: string, className?: string}) => {
     // WeatherAPI.com provides a full URL for the icon
@@ -33,6 +35,11 @@ export function WeatherForecast() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   
+  const [suggestions, setSuggestions] = useState<LocationSuggestion[]>([]);
+  const [isSuggestionLoading, setIsSuggestionLoading] = useState(false);
+  const debouncedLocationQuery = useDebounce(tempLocation, 300);
+
+
   useEffect(() => {
     const fetchWeather = async () => {
       setIsLoading(true);
@@ -50,8 +57,41 @@ export function WeatherForecast() {
     fetchWeather();
   }, [location]);
 
+  useEffect(() => {
+    const fetchSuggestions = async () => {
+      if (debouncedLocationQuery.length > 2) {
+        setIsSuggestionLoading(true);
+        try {
+          const result = await getLocationSuggestions({ query: debouncedLocationQuery });
+          setSuggestions(result.suggestions);
+        } catch (e) {
+          console.error("Failed to fetch suggestions:", e);
+          setSuggestions([]);
+        } finally {
+          setIsSuggestionLoading(false);
+        }
+      } else {
+        setSuggestions([]);
+      }
+    };
+
+    if (isDialogOpen) {
+      fetchSuggestions();
+    }
+  }, [debouncedLocationQuery, isDialogOpen]);
+
   const handleLocationChange = () => {
-    setLocation(tempLocation);
+    if (tempLocation) {
+        setLocation(tempLocation);
+    }
+    setSuggestions([]);
+    setIsDialogOpen(false);
+  }
+
+  const handleSuggestionClick = (suggestionName: string) => {
+    setTempLocation(suggestionName);
+    setLocation(suggestionName);
+    setSuggestions([]);
     setIsDialogOpen(false);
   }
   
@@ -121,7 +161,7 @@ export function WeatherForecast() {
         <div className="flex items-center gap-3">
           <MapPin className="w-6 h-6 text-primary" />
           <CardTitle className="text-xl">{t.dashboard.weather.title} - {location}</CardTitle>
-          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <Dialog open={isDialogOpen} onOpenChange={(open) => { setSuggestions([]); setTempLocation(location); setIsDialogOpen(open); }}>
             <DialogTrigger asChild>
               <Button variant="ghost" size="sm">Change</Button>
             </DialogTrigger>
@@ -137,14 +177,31 @@ export function WeatherForecast() {
                   <Label htmlFor="location" className="text-right">
                     Location
                   </Label>
-                  <Input
-                    id="location"
-                    value={tempLocation}
-                    onChange={(e) => setTempLocation(e.target.value)}
-                    className="col-span-3 bg-white/20 border-white/30"
-                    placeholder="e.g. Mumbai, India"
-                    onKeyDown={(e) => e.key === 'Enter' && handleLocationChange()}
-                  />
+                  <div className="col-span-3 relative">
+                    <Input
+                        id="location"
+                        value={tempLocation}
+                        onChange={(e) => setTempLocation(e.target.value)}
+                        className="bg-white/20 border-white/30"
+                        placeholder="e.g. Mumbai, India"
+                        autoComplete="off"
+                        onKeyDown={(e) => e.key === 'Enter' && handleLocationChange()}
+                    />
+                     { (isSuggestionLoading || suggestions.length > 0) && (
+                        <div className="absolute top-full mt-2 w-full bg-background/80 backdrop-blur-md border border-white/20 rounded-md shadow-lg z-10">
+                            {isSuggestionLoading && <div className="p-2 text-sm text-center">Loading...</div>}
+                            {!isSuggestionLoading && suggestions.map(suggestion => (
+                                <div 
+                                    key={suggestion.id} 
+                                    className="p-2 hover:bg-white/20 cursor-pointer text-sm"
+                                    onClick={() => handleSuggestionClick(`${suggestion.name}, ${suggestion.country}`)}
+                                >
+                                    {suggestion.name}, {suggestion.region}, {suggestion.country}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                  </div>
                 </div>
               </div>
               <DialogFooter>
@@ -168,12 +225,9 @@ export function WeatherForecast() {
         {error && (
              <Alert variant="destructive">
                 <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>API Authentication Error</AlertTitle>
+                <AlertTitle>API Error</AlertTitle>
                 <AlertDescription>
-                    There seems to be an issue with the Weather API configuration. 
-                    Please ensure your `WEATHERAPI_COM_KEY` is correct in your `.env.local` file and that it has been activated.
-                    <br/><br/>
-                    <span className="font-mono text-xs bg-black/20 p-1 rounded">Error: {error}</span>
+                    {error}
                 </AlertDescription>
             </Alert>
         )}
