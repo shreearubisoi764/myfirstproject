@@ -1,0 +1,402 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user of the Sproutify application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "userType": {
+          "type": "string",
+          "description": "Type of user (Farmer, Supplier, Expert)."
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "User's mobile phone number."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "User's preferred language for the application."
+        },
+        "farmDetails": {
+          "type": "string",
+          "description": "Details about the user's farm or business."
+        }
+      },
+      "required": [
+        "id",
+        "userType",
+        "mobileNumber",
+        "preferredLanguage"
+      ]
+    },
+    "SoilData": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SoilData",
+      "type": "object",
+      "description": "Represents soil data for a specific location.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SoilData entity."
+        },
+        "state": {
+          "type": "string",
+          "description": "Indian state to which this soil data applies."
+        },
+        "phLevel": {
+          "type": "number",
+          "description": "pH level of the soil."
+        },
+        "moistureLevel": {
+          "type": "number",
+          "description": "Moisture level of the soil."
+        },
+        "nutrientLevels": {
+          "type": "string",
+          "description": "Nutrient levels in the soil (e.g., Nitrogen, Phosphorus, Potassium)."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "Date and time when the soil data was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "state",
+        "phLevel",
+        "moistureLevel",
+        "nutrientLevels",
+        "lastUpdated"
+      ]
+    },
+    "Crop": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Crop",
+      "type": "object",
+      "description": "Represents a type of crop.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Crop entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the crop (e.g., Wheat, Rice)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the crop."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "CropStatus": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CropStatus",
+      "type": "object",
+      "description": "Represents the status of a specific crop being tracked by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CropStatus entity."
+        },
+        "cropId": {
+          "type": "string",
+          "description": "Reference to Crop. (Relationship: Crop 1:N CropStatus)"
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N CropStatus)"
+        },
+        "growthStage": {
+          "type": "string",
+          "description": "Current growth stage of the crop."
+        },
+        "sowingDate": {
+          "type": "string",
+          "description": "Date when the crop was sown.",
+          "format": "date-time"
+        },
+        "harvestingDate": {
+          "type": "string",
+          "description": "Expected harvesting date.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "cropId",
+        "userProfileId",
+        "growthStage",
+        "sowingDate",
+        "harvestingDate"
+      ]
+    },
+    "Advisory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Advisory",
+      "type": "object",
+      "description": "Represents an advisory or recommendation from an expert.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Advisory entity."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Advisory). The user who requested the advisory."
+        },
+        "expertId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Advisory). The expert who provided the advisory."
+        },
+        "cropId": {
+          "type": "string",
+          "description": "Reference to Crop. (Relationship: Crop 1:N Advisory). The crop to which the advisory pertains."
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the advisory (text, voice note link, etc.)."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Date and time when the advisory was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "expertId",
+        "cropId",
+        "content",
+        "timestamp"
+      ]
+    },
+    "MarketplaceListing": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MarketplaceListing",
+      "type": "object",
+      "description": "Represents a listing of a product available on the marketplace.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MarketplaceListing entity."
+        },
+        "sellerId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N MarketplaceListing). The seller's UserProfile id."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Name of the product being listed."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the product."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the product."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the seller or product origin."
+        }
+      },
+      "required": [
+        "id",
+        "sellerId",
+        "productName",
+        "description",
+        "price",
+        "location"
+      ]
+    },
+    "Notification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Notification",
+      "type": "object",
+      "description": "Represents a push notification sent to a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Notification entity."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Notification). The user to whom the notification is sent."
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of notification (e.g., Weather alert, Disease warning)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the notification."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Date and time when the notification was sent.",
+          "format": "date-time"
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Indicates whether the notification has been read by the user."
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "type",
+        "content",
+        "timestamp",
+        "isRead"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/userProfiles/{userProfileId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information. Path-based ownership enforced. Every document is only accessible by the user whose ID matches the {userProfileId}.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the user profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/soilData/{soilDataId}",
+        "definition": {
+          "entityName": "SoilData",
+          "schema": {
+            "$ref": "#/backend/entities/SoilData"
+          },
+          "description": "Stores soil data for different states.  Accessible to all users.",
+          "params": [
+            {
+              "name": "soilDataId",
+              "description": "The unique identifier for the soil data entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/crops/{cropId}",
+        "definition": {
+          "entityName": "Crop",
+          "schema": {
+            "$ref": "#/backend/entities/Crop"
+          },
+          "description": "Stores information about different types of crops. Accessible to all users.",
+          "params": [
+            {
+              "name": "cropId",
+              "description": "The unique identifier for the crop."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userProfiles/{userProfileId}/cropStatuses/{cropStatusId}",
+        "definition": {
+          "entityName": "CropStatus",
+          "schema": {
+            "$ref": "#/backend/entities/CropStatus"
+          },
+          "description": "Stores the status of a specific crop being tracked by a user. The `userProfileId` is implicitly denormalized through the path for authorization independence.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the user profile."
+            },
+            {
+              "name": "cropStatusId",
+              "description": "The unique identifier for the crop status."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userProfiles/{userProfileId}/advisories/{advisoryId}",
+        "definition": {
+          "entityName": "Advisory",
+          "schema": {
+            "$ref": "#/backend/entities/Advisory"
+          },
+          "description": "Stores expert advisories for users. The `userProfileId` is implicitly denormalized through the path for authorization independence.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the user profile."
+            },
+            {
+              "name": "advisoryId",
+              "description": "The unique identifier for the advisory."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/marketplaceListings/{marketplaceListingId}",
+        "definition": {
+          "entityName": "MarketplaceListing",
+          "schema": {
+            "$ref": "#/backend/entities/MarketplaceListing"
+          },
+          "description": "Stores marketplace listings.  Includes denormalized 'sellerId' for authorization.",
+          "params": [
+            {
+              "name": "marketplaceListingId",
+              "description": "The unique identifier for the marketplace listing."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userProfiles/{userProfileId}/notifications/{notificationId}",
+        "definition": {
+          "entityName": "Notification",
+          "schema": {
+            "$ref": "#/backend/entities/Notification"
+          },
+          "description": "Stores notifications for users. The `userProfileId` is implicitly denormalized through the path for authorization independence.",
+          "params": [
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the user profile."
+            },
+            {
+              "name": "notificationId",
+              "description": "The unique identifier for the notification."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support Sproutify's features, focusing on scalability, security, and ease of maintenance. A key principle is authorization independence, achieved through denormalization where necessary.  The structure also facilitates secure list operations via structural segregation.\n\n*   **User Profiles:** User profiles are stored in a dedicated collection (`/userProfiles/{userProfileId}`). This adheres to path-based ownership for private user data.\n*   **Soil Data:** Soil data is stored in the `/soilData/{soilDataId}` collection. This collection uses document IDs as references. Given that all users need access to soil data, security rules are simplified by storing all state soil data in one collection with universal read access.\n*   **Crops:** Crop information, being relatively static, is stored in the `/crops/{cropId}` collection.\n*   **Crop Status:** User-specific crop statuses are stored in `/userProfiles/{userProfileId}/cropStatuses/{cropStatusId}`. This nested structure ensures clear ownership and simplifies security rules. This implements path-based ownership. The `userProfileId` is implicitly denormalized here because the path itself represents the association.  List operations are secure as a user can only access crop statuses associated with their profile.\n*   **Advisories:** Expert advisories are stored in `/userProfiles/{userProfileId}/advisories/{advisoryId}`. This structure associates advisories with the user who requested them.  It allows for easy retrieval of a user's advisory history. The `userProfileId` is implicitly denormalized through the path.\n*   **Marketplace Listings:** Marketplace listings are stored in `/marketplaceListings/{marketplaceListingId}`. Each listing includes the `sellerId`, creating a link to the seller's profile. Sellers can only edit listings where `request.auth.uid == resource.data.sellerId`. Any user can view marketplace listings.\n*   **Notifications:** Notifications are stored in `/userProfiles/{userProfileId}/notifications/{notificationId}`. This ensures that notifications are directly associated with the user. List operations are secure as a user can only access notifications associated with their profile. The `userProfileId` is implicitly denormalized through the path.\n\nThis structure prioritizes DBAC (Database-Based Access Control), avoiding the use of custom claims.  Authorization rules primarily rely on `request.auth.uid` and the document paths.  Denormalization, particularly within nested collections, guarantees authorization independence, enabling atomic operations and simplifying security rules."
+  }
+}

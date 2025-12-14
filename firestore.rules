@@ -1,0 +1,213 @@
+rules_version = '2';
+
+/**
+ * @name Sproutify Firestore Security Rules
+ * @description These rules are generated in Prototyping Mode. They provide strict authorization
+ *              but do not enforce data shapes, allowing for rapid front-end iteration.
+ *
+ * @philosophy Core Philosophy
+ * This ruleset enforces a strict user-ownership model. All private user data is stored in
+ * subcollections under that user's profile document, ensuring that only the authenticated
+ * owner can access their own information. Public data is separated into top-level collections
+ * with carefully controlled access permissions.
+ *
+ * @structure Data Structure
+ * Data is organized into several top-level collections:
+ *   - `/userProfiles`: Stores private user data.
+ *   - `/soilData`, `/crops`: Publicly readable, static application data.
+ *   - `/marketplaceListings`: Publicly readable listings with owner-only write access.
+ *
+ * User-specific data like crop statuses, advisories, and notifications are nested within
+ * a user's document (e.g., `/userProfiles/{userId}/cropStatuses/{statusId}`). This structural
+ * segregation is a core security feature, making it impossible for a user to accidentally
+ * query or access another user's private data.
+ *
+ * @decisions Key Security Decisions
+ * - User Isolation: Users can only access their own document within `/userProfiles`. Listing
+ *   or querying the top-level `/userProfiles` collection is explicitly disallowed to protect
+ *   user privacy.
+ * - Public Data: `/soilData` and `/crops` are world-readable but are not writable by any
+ *   client. This data should be managed by backend processes only.
+ * - Ownership-Based Writes: For shared collections like `/marketplaceListings`, any user can
+ *   read the documents, but only the original author (as determined by a `sellerId` field
+ *   on the document) can create, update, or delete their own listings.
+ * - Secure by Default: Access is denied by default. Rules only explicitly grant permissions.
+ *
+ * @denormalization Denormalization for Authorization
+ * To create simpler and more performant rules, we denormalize data needed for authorization
+ * directly onto the documents being secured. For example, `/marketplaceListings/{listingId}`
+ * contains a `sellerId` field. This allows a direct check (`resource.data.sellerId == request.auth.uid`)
+ * without needing a slow and costly `get()` call to another collection. The nested path
+ * structure (e.g., `/userProfiles/{userId}/...`) is also a form of denormalization, using the
+ * path itself to store and check ownership information efficiently.
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    //-------------------------------------------------------------------------
+    // Helper Functions
+    //-------------------------------------------------------------------------
+
+    /**
+     * @description Checks if a user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the currently authenticated user's UID matches the provided userId.
+     *              This is the primary function for verifying document ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Verifies that a document already exists.
+     *              Crucial for update and delete operations to prevent acting on non-existent data.
+     */
+    function isExistingDoc() {
+      return resource != null;
+    }
+
+    /**
+     * @description Combines ownership and existence checks for secure updates and deletes.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && isExistingDoc();
+    }
+
+
+    //-------------------------------------------------------------------------
+    // User Data Collections
+    //-------------------------------------------------------------------------
+
+    /**
+     * @description User profile documents. A user can create their own profile and has
+     *              full control over it. No other user can read or write to it.
+     * @path /userProfiles/{userProfileId}
+     * @allow (create) A new user creating their own profile document, where the document ID
+     *        matches their auth UID.
+     * @deny  (get) A user trying to read another user's profile document.
+     * @deny  (list) Any user trying to list all documents in the `userProfiles` collection.
+     * @principle Restricts access to a user's own data tree, preventing data leakage
+     *            and unauthorized user enumeration.
+     */
+    match /userProfiles/{userProfileId} {
+      allow get: if isOwner(userProfileId);
+      allow list: if false;
+      allow create: if isOwner(userProfileId) && request.resource.data.id == userProfileId;
+      allow update: if isExistingOwner(userProfileId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userProfileId);
+
+      /**
+       * @description A user's crop status records. Only the parent user profile owner can
+       *              read or write these documents.
+       * @path /userProfiles/{userProfileId}/cropStatuses/{cropStatusId}
+       * @allow (create) The user with UID matching {userProfileId} creating their own crop status.
+       * @deny  (get) Any other user trying to read this data.
+       * @principle Enforces strict data ownership within a user's private data tree.
+       */
+      match /cropStatuses/{cropStatusId} {
+        allow get, list: if isOwner(userProfileId);
+        allow create: if isOwner(userProfileId) && request.resource.data.userProfileId == userProfileId;
+        allow update: if isExistingOwner(userProfileId) && request.resource.data.userProfileId == resource.data.userProfileId;
+        allow delete: if isExistingOwner(userProfileId);
+      }
+
+      /**
+       * @description A user's private advisories from experts. Users can read and delete
+       *              their advisories, but cannot create or edit them, as this should be
+       *              handled by a trusted backend process.
+       * @path /userProfiles/{userProfileId}/advisories/{advisoryId}
+       * @allow (get) The user with UID {userProfileId} reading their own advisories.
+       * @deny  (create) A user trying to create an advisory for themselves.
+       * @principle Enforces strict data ownership for sensitive communication and prevents users
+       *            from creating spoofed "expert" advice in their own data tree.
+       */
+      match /advisories/{advisoryId} {
+        allow get, list: if isOwner(userProfileId);
+        allow create: if false; // Advisories should be created by a backend/admin role.
+        allow update: if false; // Advisories should be immutable once created.
+        allow delete: if isExistingOwner(userProfileId);
+      }
+
+      /**
+       * @description A user's private notifications. Users can read, update (e.g., mark as read),
+       *              and delete their notifications, but cannot create them.
+       * @path /userProfiles/{userProfileId}/notifications/{notificationId}
+       * @allow (update) The user with UID {userProfileId} updating a notification to mark it as read.
+       * @deny  (create) A user trying to create their own notification.
+       * @principle Enforces strict data ownership for notifications and ensures they originate
+       *            from a trusted backend source.
+       */
+      match /notifications/{notificationId} {
+        allow get, list: if isOwner(userProfileId);
+        allow create: if false; // Notifications should be created by a backend/admin role.
+        allow update: if isExistingOwner(userProfileId);
+        allow delete: if isExistingOwner(userProfileId);
+      }
+    }
+
+
+    //-------------------------------------------------------------------------
+    // Public Read-Only Collections
+    //-------------------------------------------------------------------------
+
+    /**
+     * @description Publicly readable soil data for various regions. This data is considered
+     *              static application content and cannot be modified by clients.
+     * @path /soilData/{soilDataId}
+     * @allow (get, list) Any user, signed-in or not, reading soil data documents.
+     * @deny  (create, update, delete) Any client trying to modify this collection.
+     * @principle Provides public read-only access for essential application data while
+     *            protecting it from client-side modification.
+     */
+    match /soilData/{soilDataId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Publicly readable information about different crop types. This data is
+     *              static application content and cannot be modified by clients.
+     * @path /crops/{cropId}
+     * @allow (get, list) Any user, signed-in or not, reading crop information.
+     * @deny  (create, update, delete) Any client trying to modify this collection.
+     * @principle Provides public read-only access for essential application data while
+     *            protecting it from client-side modification.
+     */
+    match /crops/{cropId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+
+    //-------------------------------------------------------------------------
+    // Public Read / Owner Write Collections
+    //-------------------------------------------------------------------------
+
+    /**
+     * @description Marketplace listings are public to read for all users, but only the
+     *              original seller can create, update, or delete their own listing.
+     * @path /marketplaceListings/{marketplaceListingId}
+     * @allow (create) A signed-in user creating a new listing where the `sellerId` field
+     *        in the new document matches their own auth UID.
+     * @deny  (update) A user trying to update a listing where the existing `sellerId` does
+     *        not match their auth UID.
+     * @principle Implements a "public read, owner write" model using a denormalized
+     *            `sellerId` field for efficient and secure authorization.
+     */
+    match /marketplaceListings/{marketplaceListingId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.sellerId == request.auth.uid;
+      allow update: if isExistingDoc() && isOwner(resource.data.sellerId) && request.resource.data.sellerId == resource.data.sellerId;
+      allow delete: if isExistingDoc() && isOwner(resource.data.sellerId);
+    }
+  }
+}
