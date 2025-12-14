@@ -32,6 +32,7 @@ import {
   Leaf,
   LogOut,
   User as UserIcon,
+  Settings,
 } from 'lucide-react';
 import React, { useEffect } from 'react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -42,6 +43,7 @@ const navItems = [
   { href: '/diagnose', label: 'Diagnose', icon: Stethoscope },
   { href: '/chat', label: 'Expert Chat', icon: MessagesSquare },
   { href: '/marketplace', label: 'Marketplace', icon: Store },
+  { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
 function NavLink({ item, isMobile = false }: { item: typeof navItems[0], isMobile?: boolean }) {
