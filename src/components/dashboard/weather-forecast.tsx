@@ -1,34 +1,85 @@
 'use client';
 
-import { Sun, CloudSun, CloudRain, Wind, Thermometer, Snowflake } from 'lucide-react';
+import { useState } from 'react';
+import { Sun, CloudSun, CloudRain, Wind, Thermometer, Snowflake, MapPin } from 'lucide-react';
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/context/language-provider';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export function WeatherForecast() {
   const { t } = useLanguage();
+  const [location, setLocation] = useState('Pune, India');
+  const [tempLocation, setTempLocation] = useState(location);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  
+  // Mock data - in a real app, this would be fetched based on location
+  const [temperature, setTemperature] = useState(28);
 
   const hourlyForecast = [
-    { time: '3 PM', temp: 28, icon: Sun },
-    { time: '4 PM', temp: 27, icon: Sun },
-    { time: '5 PM', temp: 26, icon: CloudSun },
-    { time: '6 PM', temp: 25, icon: CloudSun },
-    { time: '7 PM', temp: 24, icon: CloudRain },
-    { time: '8 PM', temp: 23, icon: CloudRain },
+    { time: '3 PM', temp: temperature, icon: Sun },
+    { time: '4 PM', temp: temperature - 1, icon: Sun },
+    { time: '5 PM', temp: temperature - 2, icon: CloudSun },
+    { time: '6 PM', temp: temperature - 3, icon: CloudSun },
+    { time: '7 PM', temp: temperature - 4, icon: CloudRain },
+    { time: '8 PM', temp: temperature - 5, icon: CloudRain },
   ];
   
   const dailyForecast = [
-    { day: t.dashboard.weather.days.mon, high: 29, low: 22, icon: Sun },
-    { day: t.dashboard.weather.days.tue, high: 30, low: 23, icon: Sun },
-    { day: t.dashboard.weather.days.wed, high: 28, low: 21, icon: CloudRain },
-    { day: t.dashboard.weather.days.thu, high: 27, low: 20, icon: CloudSun },
-    { day: t.dashboard.weather.days.fri, high: 29, low: 22, icon: Sun },
+    { day: t.dashboard.weather.days.mon, high: temperature + 1, low: 22, icon: Sun },
+    { day: t.dashboard.weather.days.tue, high: temperature + 2, low: 23, icon: Sun },
+    { day: t.dashboard.weather.days.wed, high: temperature, low: 21, icon: CloudRain },
+    { day: t.dashboard.weather.days.thu, high: temperature - 1, low: 20, icon: CloudSun },
+    { day: t.dashboard.weather.days.fri, high: temperature + 1, low: 22, icon: Sun },
   ];
+
+  const handleLocationChange = () => {
+    setLocation(tempLocation);
+    // Simulate temperature change for new location
+    setTemperature(Math.floor(Math.random() * (35 - 15 + 1) + 15));
+    setIsDialogOpen(false);
+  }
 
   return (
     <GlassCard>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-xl">{t.dashboard.weather.title} - {t.dashboard.weather.location}</CardTitle>
+        <div className="flex items-center gap-3">
+          <MapPin className="w-6 h-6 text-primary" />
+          <CardTitle className="text-xl">{t.dashboard.weather.title} - {location}</CardTitle>
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="ghost" size="sm">Change</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px] bg-black/50 backdrop-blur-lg border-white/30 text-white">
+              <DialogHeader>
+                <DialogTitle>Change Location</DialogTitle>
+                <DialogDescription>
+                  Enter a new location to see the weather forecast.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="location" className="text-right">
+                    Location
+                  </Label>
+                  <Input
+                    id="location"
+                    value={tempLocation}
+                    onChange={(e) => setTempLocation(e.target.value)}
+                    className="col-span-3 bg-white/20 border-white/30"
+                    placeholder="e.g. Mumbai, India"
+                  />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button onClick={handleLocationChange}>Update Location</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </div>
         <Badge variant="destructive" className="bg-destructive/80 backdrop-blur-sm">
           <Snowflake className="w-4 h-4 mr-2" /> {t.dashboard.weather.frostAlert}
         </Badge>
@@ -38,14 +89,14 @@ export function WeatherForecast() {
             <div className="flex items-start gap-4">
                 <Sun className="w-20 h-20 text-amber-400" />
                 <div>
-                <p className="text-6xl font-bold">28°C</p>
+                <p className="text-6xl font-bold">{temperature}°C</p>
                 <p className="text-foreground/80">{t.dashboard.weather.clearSky}</p>
                 </div>
             </div>
             <div className="space-y-2 text-left md:text-right">
                 <div className="flex items-center gap-2 md:justify-end">
                 <Thermometer className="w-5 h-5" />
-                <span>{t.dashboard.weather.feelsLike} 30°C</span>
+                <span>{t.dashboard.weather.feelsLike} {temperature + 2}°C</span>
                 </div>
                 <div className="flex items-center gap-2 md:justify-end">
                 <Wind className="w-5 h-5" />
