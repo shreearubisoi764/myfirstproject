@@ -24,7 +24,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { GlassCard, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/glass-card';
 import { Leaf, Loader2 } from 'lucide-react';
-import { initiateEmailSignUp, useAuth, setDocumentNonBlocking, useFirestore } from '@/firebase';
+import { useAuth, setDocumentNonBlocking, useFirestore } from '@/firebase';
 import { FirebaseError } from 'firebase/app';
 import { doc, serverTimestamp } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
@@ -53,52 +53,46 @@ export function SignupForm() {
     },
   });
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
-    try {
-      const userCredential = await auth.createUserWithEmailAndPassword(values.email, values.password);
-      if (userCredential?.user) {
-        const userProfileRef = doc(firestore, 'userProfiles', userCredential.user.uid);
-        const profileData = {
-          id: userCredential.user.uid,
-          email: values.email,
-          userType: values.userType,
-          createdAt: serverTimestamp(),
-        };
-        setDocumentNonBlocking(userProfileRef, profileData, { merge: true });
-        
-        toast({
-          title: 'Account Created!',
-          description: 'You will be redirected to your dashboard.',
-        });
-        // The onAuthStateChanged listener in AppShell will handle the redirect.
-      } else {
-        // This case might not be hit if createUserWithEmailAndPassword throws an error for failure.
-        // But it's good practice to handle it.
-         toast({
-          variant: 'destructive',
-          title: 'Sign Up Failed',
-          description: 'Could not create user. Please try again.',
-        });
-         setIsLoading(false);
-      }
-    } catch (error) {
-      // The error handling is kept here to give immediate feedback to the user.
-      if (error instanceof FirebaseError) {
-        toast({
-          variant: 'destructive',
-          title: 'Sign Up Failed',
-          description: error.message,
-        });
-      } else {
-         toast({
-          variant: 'destructive',
-          title: 'An unexpected error occurred',
-          description: 'Please try again.',
-        });
-      }
-      setIsLoading(false);
-    }
+
+    auth.createUserWithEmailAndPassword(values.email, values.password)
+      .then(userCredential => {
+        if (userCredential?.user) {
+            const userProfileRef = doc(firestore, 'userProfiles', userCredential.user.uid);
+            const profileData = {
+              id: userCredential.user.uid,
+              email: values.email,
+              userType: values.userType,
+              createdAt: serverTimestamp(),
+            };
+            setDocumentNonBlocking(userProfileRef, profileData, { merge: true });
+            
+            toast({
+              title: 'Account Created!',
+              description: 'You will be redirected to your dashboard.',
+            });
+            // The onAuthStateChanged listener in AppShell will handle the redirect.
+        }
+      })
+      .catch((error) => {
+        if (error instanceof FirebaseError) {
+            toast({
+              variant: 'destructive',
+              title: 'Sign Up Failed',
+              description: error.message,
+            });
+          } else {
+             toast({
+              variant: 'destructive',
+              title: 'An unexpected error occurred',
+              description: 'Please try again.',
+            });
+          }
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   return (
