@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { GlassCard, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/glass-card';
 import { Banknote } from 'lucide-react';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
-import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 type Product = {
     id: string;
@@ -15,14 +15,15 @@ type Product = {
 }
 
 export function ProductCard({ product }: { product: Product }) {
-  const { toast } = useToast();
+  const router = useRouter();
 
   const handleBuyNow = () => {
-    toast({
-        title: 'Proceeding to UPI Payment',
-        description: `You are about to pay ₹${product.price.toFixed(2)} for ${product.name}.`,
+    // Redirect to a dedicated payment page with product info in query params
+    const params = new URLSearchParams({
+      name: product.name,
+      price: product.price.toFixed(2),
     });
-    // In a real app, this would redirect to a UPI payment gateway.
+    router.push(`/payment?${params.toString()}`);
   }
 
   return (
