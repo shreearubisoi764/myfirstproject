@@ -26,6 +26,7 @@ import { GlassCard, CardHeader, CardTitle, CardContent, CardDescription, CardFoo
 import { Leaf, Loader2 } from 'lucide-react';
 import { useAuth, setDocumentNonBlocking, useFirestore } from '@/firebase';
 import { FirebaseError } from 'firebase/app';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, serverTimestamp } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -56,7 +57,7 @@ export function SignupForm() {
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
 
-    auth.createUserWithEmailAndPassword(values.email, values.password)
+    createUserWithEmailAndPassword(auth, values.email, values.password)
       .then(userCredential => {
         if (userCredential?.user) {
             const userProfileRef = doc(firestore, 'userProfiles', userCredential.user.uid);
