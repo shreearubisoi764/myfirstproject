@@ -1,1 +1,59 @@
-{ "nav": { "dashboard": "டாஷ்போர்டு", "diagnose": "நோய் கண்டறிதல்", "chat": "நிபுணர் அரட்டை", "marketplace": "சந்தை", "settings": "அமைப்புகள்" }, "language": "மொழி" }
+{
+  "nav": {
+    "dashboard": "டாஷ்போர்டு",
+    "diagnose": "நோய் கண்டறிதல்",
+    "chat": "நிபுணர் அரட்டை",
+    "marketplace": "சந்தை",
+    "settings": "அமைப்புகள்"
+  },
+  "language": "மொழி",
+  "dashboard": {
+    "weather": {
+      "title": "Weather Forecast",
+      "location": "Pune, India",
+      "frostAlert": "Frost Alert Tonight",
+      "clearSky": "Clear Sky",
+      "feelsLike": "Feels like",
+      "hourlyForecast": "Hourly Forecast",
+      "fiveDayForecast": "5-Day Forecast",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      }
+    },
+    "cropHealth": {
+      "title": "Crop Health Timeline: Wheat",
+      "events": {
+        "sowing": {
+          "title": "Sowing",
+          "description": "Planted high-yield wheat seeds."
+        },
+        "fertilizer": {
+          "title": "Fertilizer",
+          "description": "Applied first round of nitrogen fertilizer."
+        },
+        "pesticide": {
+          "title": "Pesticide",
+          "description": "Sprayed for common pests."
+        },
+        "harvest": {
+          "title": "Harvest",
+          "description": "Harvesting scheduled, expected yield is high."
+        }
+      }
+    },
+    "soilHealth": {
+      "title": "Soil Health",
+      "metrics": {
+        "ph": "pH",
+        "moisture": "Moisture (%)",
+        "nitrogen": "Nitrogen (kg/ha)",
+        "phosphorus": "Phosphorus (kg/ha)",
+        "potassium": "Potassium (kg/ha)"
+      }
+    }
+  }
+}
