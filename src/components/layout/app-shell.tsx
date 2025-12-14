@@ -35,7 +35,7 @@ import {
   Settings,
 } from 'lucide-react';
 import React, { useEffect } from 'react';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { useUser, useAuth } from '@/firebase';
 import { useLanguage } from '@/context/language-provider';
 import { languages, translations } from '@/lib/i18n';
@@ -184,14 +184,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         <span className="sr-only">Toggle navigation menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="flex flex-col bg-black/50 backdrop-blur-lg border-r-0 text-white">
-                    <div className="flex h-16 items-center px-4 border-b border-white/20">
-                        <Link href="/" className="flex items-center gap-3 text-lg font-semibold text-white">
-                            <Leaf className="h-7 w-7 text-primary" />
-                            <span>Sproutify</span>
-                        </Link>
-                    </div>
-                    <div className="mt-5">
+                <SheetContent side="left" className="flex flex-col bg-black/50 backdrop-blur-lg border-r-0 text-white p-0">
+                    <SheetHeader className="p-4 border-b border-white/20">
+                      <SheetTitle className="sr-only">Main Menu</SheetTitle>
+                      <Link href="/" className="flex items-center gap-3 text-lg font-semibold text-white">
+                          <Leaf className="h-7 w-7 text-primary" />
+                          <span>Sproutify</span>
+                      </Link>
+                    </SheetHeader>
+                    <div className="mt-5 p-4">
                       <SidebarNav onLinkClick={() => setMobileNavOpen(false)} />
                     </div>
                 </SheetContent>
