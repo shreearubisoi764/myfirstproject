@@ -191,13 +191,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {/* Can add breadcrumbs or search here */}
             </div>
             <Select defaultValue="en">
-                <SelectTrigger className="w-[120px] bg-transparent border-white/50 text-white focus:ring-primary">
+                <SelectTrigger className="w-[150px] bg-transparent border-white/50 text-white focus:ring-primary">
                     <SelectValue placeholder="Language" />
                 </SelectTrigger>
-                <SelectContent className="bg-black/50 backdrop-blur-lg text-white border-white/20">
+                <SelectContent className="bg-black/50 backdrop-blur-lg text-white border-white/20 max-h-96">
                     <SelectItem value="en" className="focus:bg-white/20 focus:text-white">English</SelectItem>
-                    <SelectItem value="hi" className="focus:bg-white/20 focus:text-white">हिन्दी</SelectItem>
-                    <SelectItem value="ta" className="focus:bg-white/20 focus:text-white">தமிழ்</SelectItem>
+                    <SelectItem value="hi" className="focus:bg-white/20 focus:text-white">हिन्दी (Hindi)</SelectItem>
+                    <SelectItem value="bn" className="focus:bg-white/20 focus:text-white">বাংলা (Bengali)</SelectItem>
+                    <SelectItem value="te" className="focus:bg-white/20 focus:text-white">తెలుగు (Telugu)</SelectItem>
+                    <SelectItem value="mr" className="focus:bg-white/20 focus:text-white">मराठी (Marathi)</SelectItem>
+                    <SelectItem value="ta" className="focus:bg-white/20 focus:text-white">தமிழ் (Tamil)</SelectItem>
+                    <SelectItem value="ur" className="focus:bg-white/20 focus:text-white">اردو (Urdu)</SelectItem>
+                    <SelectItem value="gu" className="focus:bg-white/20 focus:text-white">ગુજરાતી (Gujarati)</SelectItem>
+                    <SelectItem value="kn" className="focus:bg-white/20 focus:text-white">ಕನ್ನಡ (Kannada)</SelectItem>
+                    <SelectItem value="or" className="focus:bg-white/20 focus:text-white">ଓଡ଼ିଆ (Odia)</SelectItem>
+                    <SelectItem value="ml" className="focus:bg-white/20 focus_text-white">മലയാളം (Malayalam)</SelectItem>
+                    <SelectItem value="pa" className="focus:bg-white/20 focus:text-white">ਪੰਜਾਬੀ (Punjabi)</SelectItem>
+                    <SelectItem value="as" className="focus:bg-white/20 focus:text-white">অসমীয়া (Assamese)</SelectItem>
+                    <SelectItem value="mai" className="focus:bg-white/20 focus:text-white">मैथिली (Maithili)</SelectItem>
+                    <SelectItem value="sa" className="focus:bg-white/20 focus:text-white">संस्कृतम् (Sanskrit)</SelectItem>
+                    <SelectItem value="sat" className="focus:bg-white/20 focus:text-white">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</SelectItem>
+                    <SelectItem value="ks" className="focus:bg-white/20 focus:text-white">کٲشُر (Kashmiri)</SelectItem>
+                    <SelectItem value="ne" className="focus:bg-white/20 focus:text-white">नेपाली (Nepali)</SelectItem>
+                    <SelectItem value="kok" className="focus:bg-white/20 focus:text-white">कोंकणी (Konkani)</SelectItem>
+                    <SelectItem value="sd" className="focus:bg-white/20 focus:text-white">सिंधी (Sindhi)</SelectItem>
+                    <SelectItem value="mni" className="focus:bg-white/20 focus:text-white">ꯃꯤꯇꯩꯂꯣꯟ (Manipuri)</SelectItem>
+                    <SelectItem value="brx" className="focus:bg-white/20 focus:text-white">बर' (Bodo)</SelectItem>
+                    <SelectItem value="doi" className="focus:bg-white/20 focus:text-white">डोगरी (Dogri)</SelectItem>
                 </SelectContent>
             </Select>
             <UserMenu />
