@@ -4,7 +4,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 import fetch from 'node-fetch';
 
 const WeatherDataInputSchema = z.object({
@@ -48,14 +48,21 @@ const getWeatherDataTool = ai.defineTool(
     
     const geoUrl = `https://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=1&appid=${apiKey}`;
     const geoResponse = await fetch(geoUrl);
+    if (!geoResponse.ok) {
+        throw new Error(`Failed to fetch geocoding data: ${geoResponse.statusText}`);
+    }
     const geoData = await geoResponse.json() as any[];
+
     if (!geoData || geoData.length === 0) {
-        throw new Error(`Could not find location: ${location}`);
+        throw new Error(`Could not find location: ${location}. Please try a different format (e.g., "City, Country Code").`);
     }
     const { lat, lon } = geoData[0];
 
     const weatherUrl = `https://api.openweathermap.org/data/2.5/onecall?lat=${lat}&lon=${lon}&exclude=minutely,alerts&units=metric&appid=${apiKey}`;
     const weatherResponse = await fetch(weatherUrl);
+     if (!weatherResponse.ok) {
+        throw new Error(`Failed to fetch weather data: ${weatherResponse.statusText}`);
+    }
     const weatherData = await weatherResponse.json() as any;
 
     const formatTime = (timestamp: number) => new Date(timestamp * 1000).toLocaleTimeString('en-US', { hour: 'numeric', hour12: true });
