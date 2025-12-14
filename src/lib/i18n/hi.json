@@ -6,5 +6,54 @@
     "marketplace": "बाज़ार",
     "settings": "सेटिंग्स"
   },
-  "language": "भाषा"
+  "language": "भाषा",
+  "dashboard": {
+    "weather": {
+      "title": "मौसम पूर्वानुमान",
+      "location": "पुणे, भारत",
+      "frostAlert": "आज रात पाला पड़ने की चेतावनी",
+      "clearSky": "साफ आसमान",
+      "feelsLike": "महसूस हो रहा है",
+      "hourlyForecast": "प्रति घंटा पूर्वानुमान",
+      "fiveDayForecast": "5-दिवसीय पूर्वानुमान",
+      "days": {
+        "mon": "सोम",
+        "tue": "मंगल",
+        "wed": "बुध",
+        "thu": "गुरु",
+        "fri": "शुक्र"
+      }
+    },
+    "cropHealth": {
+      "title": "फसल स्वास्थ्य समयरेखा: गेहूं",
+      "events": {
+        "sowing": {
+          "title": "बुवाई",
+          "description": "उच्च उपज वाले गेहूं के बीज लगाए गए।"
+        },
+        "fertilizer": {
+          "title": "उर्वरक",
+          "description": "नाइट्रोजन उर्वरक का पहला दौर लागू किया गया।"
+        },
+        "pesticide": {
+          "title": "कीटनाशक",
+          "description": "आम कीटों के लिए छिड़काव किया गया।"
+        },
+        "harvest": {
+          "title": "कटाई",
+          "description": "कटाई निर्धारित है, अपेक्षित उपज अधिक है।"
+        }
+      }
+    },
+    "soilHealth": {
+      "title": "मृदा स्वास्थ्य",
+      "metrics": {
+        "ph": "पीएच",
+        "moisture": "नमी (%)",
+        "nitrogen": "नाइट्रोजन (किग्रा/हेक्टेयर)",
+        "phosphorus": "फास्फोरस (किग्रा/हेक्टेयर)",
+        "potassium": "पोटेशियम (किग्रा/हेक्टेयर)"
+      }
+    }
+  }
 }

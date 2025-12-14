@@ -2,14 +2,7 @@
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
-
-const soilData = [
-  { name: 'pH', value: 6.8, fill: "var(--color-ph)" },
-  { name: 'Moisture (%)', value: 45, fill: "var(--color-moisture)" },
-  { name: 'Nitrogen (kg/ha)', value: 120, fill: "var(--color-nitrogen)" },
-  { name: 'Phosphorus (kg/ha)', value: 55, fill: "var(--color-phosphorus)" },
-  { name: 'Potassium (kg/ha)', value: 150, fill: "var(--color-potassium)" },
-];
+import { useLanguage } from '@/context/language-provider';
 
 const chartConfig = {
     value: { label: 'Value' },
@@ -21,10 +14,20 @@ const chartConfig = {
 };
 
 export function SoilHealthData() {
+  const { t } = useLanguage();
+
+  const soilData = [
+    { name: t.dashboard.soilHealth.metrics.ph, value: 6.8, fill: "var(--color-ph)" },
+    { name: t.dashboard.soilHealth.metrics.moisture, value: 45, fill: "var(--color-moisture)" },
+    { name: t.dashboard.soilHealth.metrics.nitrogen, value: 120, fill: "var(--color-nitrogen)" },
+    { name: t.dashboard.soilHealth.metrics.phosphorus, value: 55, fill: "var(--color-phosphorus)" },
+    { name: t.dashboard.soilHealth.metrics.potassium, value: 150, fill: "var(--color-potassium)" },
+  ];
+
   return (
     <GlassCard className="h-full">
       <CardHeader>
-        <CardTitle className="text-xl">Soil Health</CardTitle>
+        <CardTitle className="text-xl">{t.dashboard.soilHealth.title}</CardTitle>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px] w-full">

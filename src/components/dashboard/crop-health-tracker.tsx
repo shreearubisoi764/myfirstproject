@@ -1,17 +1,22 @@
-import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
+'use client';
 
-const timelineEvents = [
-  { date: 'June 1, 2024', event: 'Sowing', crop: 'Wheat', icon: '🌱', description: 'Planted high-yield wheat seeds.' },
-  { date: 'June 15, 2024', event: 'Fertilizer', crop: 'Wheat', icon: '💊', description: 'Applied first round of nitrogen fertilizer.' },
-  { date: 'July 5, 2024', event: 'Pesticide', crop: 'Wheat', icon: '🐞', description: 'Sprayed for common pests.' },
-  { date: 'August 20, 2024', event: 'Harvest', crop: 'Wheat', icon: '🌾', description: 'Harvesting scheduled, expected yield is high.' },
-];
+import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
+import { useLanguage } from '@/context/language-provider';
 
 export function CropHealthTracker() {
+  const { t } = useLanguage();
+
+  const timelineEvents = [
+    { date: 'June 1, 2024', event: t.dashboard.cropHealth.events.sowing.title, crop: 'Wheat', icon: '🌱', description: t.dashboard.cropHealth.events.sowing.description },
+    { date: 'June 15, 2024', event: t.dashboard.cropHealth.events.fertilizer.title, crop: 'Wheat', icon: '💊', description: t.dashboard.cropHealth.events.fertilizer.description },
+    { date: 'July 5, 2024', event: t.dashboard.cropHealth.events.pesticide.title, crop: 'Wheat', icon: '🐞', description: t.dashboard.cropHealth.events.pesticide.description },
+    { date: 'August 20, 2024', event: t.dashboard.cropHealth.events.harvest.title, crop: 'Wheat', icon: '🌾', description: t.dashboard.cropHealth.events.harvest.description },
+  ];
+
   return (
     <GlassCard className="h-full">
       <CardHeader>
-        <CardTitle className="text-xl">Crop Health Timeline: Wheat</CardTitle>
+        <CardTitle className="text-xl">{t.dashboard.cropHealth.title}</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="relative pl-4">
