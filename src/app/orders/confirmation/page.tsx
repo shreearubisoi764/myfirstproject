@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { GlassCard, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, ShoppingBag, ArrowRight } from 'lucide-react';
+import { CheckCircle, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 function OrderConfirmationContent() {
@@ -22,6 +22,8 @@ function OrderConfirmationContent() {
         }
         return null;
     }
+
+    const viewOrderDetailsUrl = `/orders/${encodeURIComponent(orderId)}?name=${encodeURIComponent(productName)}&price=${encodeURIComponent(productPrice)}`;
 
     return (
         <div className="flex items-center justify-center min-h-full">
@@ -46,7 +48,7 @@ function OrderConfirmationContent() {
                     </div>
                 </CardContent>
                 <CardFooter className="flex-col space-y-4">
-                    <Link href={`/orders/${orderId}`} passHref className="w-full">
+                    <Link href={viewOrderDetailsUrl} passHref className="w-full">
                          <Button className="w-full">
                             View Order Details <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>

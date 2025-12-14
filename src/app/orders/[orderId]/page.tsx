@@ -1,13 +1,13 @@
 import { GlassCard, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/glass-card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { PackageCheck, Calendar, User, MapPin } from 'lucide-react';
+import { PackageCheck, Calendar, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
 // This is mock data. In a real app, you'd fetch this from a database.
-const getOrderDetails = async (orderId: string) => {
-    const mockOrders = [
+const getOrderDetails = async (orderId: string, searchParams: { [key: string]: string | string[] | undefined }) => {
+    const mockOrders: any[] = [
         {
             id: 'SPRT-1699898263744',
             date: '2024-07-20',
@@ -28,12 +28,17 @@ const getOrderDetails = async (orderId: string) => {
         },
     ];
 
-    // Simulate fetching the order placed from the payment page
-    const url = new URL(`http://dummy.com?orderId=${orderId}`);
-    const name = url.searchParams.get('name');
-    const price = url.searchParams.get('price');
+    // Find if the order is a pre-existing mock order
+    const existingOrder = mockOrders.find(o => o.id === orderId);
+    if (existingOrder) {
+        return existingOrder;
+    }
 
-    if (name && price) {
+    // If not, check if it's a new order being passed from the confirmation page
+    const name = searchParams?.name as string;
+    const price = searchParams?.price as string;
+
+    if (orderId && name && price) {
         return {
             id: orderId,
             date: new Date().toISOString().split('T')[0],
@@ -45,12 +50,12 @@ const getOrderDetails = async (orderId: string) => {
         };
     }
     
-    return mockOrders.find(o => o.id === orderId);
+    return null;
 };
 
 
-export default async function OrderDetailsPage({ params }: { params: { orderId: string } }) {
-    const order = await getOrderDetails(decodeURIComponent(params.orderId));
+export default async function OrderDetailsPage({ params, searchParams }: { params: { orderId: string }, searchParams: { [key: string]: string | string[] | undefined } }) {
+    const order = await getOrderDetails(params.orderId, searchParams);
 
     if (!order) {
         return (
