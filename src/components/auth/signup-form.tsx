@@ -24,10 +24,9 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { GlassCard, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/glass-card';
 import { Leaf, Loader2 } from 'lucide-react';
-import { initiateEmailSignUp, useAuth, setDocumentNonBlocking } from '@/firebase';
+import { initiateEmailSignUp, useAuth, setDocumentNonBlocking, useFirestore } from '@/firebase';
 import { FirebaseError } from 'firebase/app';
 import { doc, serverTimestamp } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
@@ -58,7 +57,7 @@ export function SignupForm() {
     setIsLoading(true);
     try {
       const userCredential = await auth.createUserWithEmailAndPassword(values.email, values.password);
-      if (userCredential.user) {
+      if (userCredential?.user) {
         const userProfileRef = doc(firestore, 'userProfiles', userCredential.user.uid);
         const profileData = {
           id: userCredential.user.uid,
@@ -72,9 +71,19 @@ export function SignupForm() {
           title: 'Account Created!',
           description: 'You will be redirected to your dashboard.',
         });
-        router.push('/');
+        // The onAuthStateChanged listener in AppShell will handle the redirect.
+      } else {
+        // This case might not be hit if createUserWithEmailAndPassword throws an error for failure.
+        // But it's good practice to handle it.
+         toast({
+          variant: 'destructive',
+          title: 'Sign Up Failed',
+          description: 'Could not create user. Please try again.',
+        });
+         setIsLoading(false);
       }
     } catch (error) {
+      // The error handling is kept here to give immediate feedback to the user.
       if (error instanceof FirebaseError) {
         toast({
           variant: 'destructive',
@@ -88,8 +97,7 @@ export function SignupForm() {
           description: 'Please try again.',
         });
       }
-    } finally {
-        setIsLoading(false);
+      setIsLoading(false);
     }
   };
 
