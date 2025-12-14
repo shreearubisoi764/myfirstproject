@@ -37,18 +37,23 @@ import {
 import React, { useEffect } from 'react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useUser, useAuth } from '@/firebase';
+import { useLanguage } from '@/context/language-provider';
+import { languages, translations } from '@/lib/i18n';
 
 const navItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/diagnose', label: 'Diagnose', icon: Stethoscope },
-  { href: '/chat', label: 'Expert Chat', icon: MessagesSquare },
-  { href: '/marketplace', label: 'Marketplace', icon: Store },
-  { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/', labelKey: 'dashboard', icon: LayoutDashboard },
+  { href: '/diagnose', labelKey: 'diagnose', icon: Stethoscope },
+  { href: '/chat', labelKey: 'chat', icon: MessagesSquare },
+  { href: '/marketplace', labelKey: 'marketplace', icon: Store },
+  { href: '/settings', labelKey: 'settings', icon: Settings },
 ];
 
 function NavLink({ item, isMobile = false }: { item: typeof navItems[0], isMobile?: boolean }) {
   const pathname = usePathname();
+  const { language } = useLanguage();
   const isActive = pathname === item.href;
+  const t = translations[language];
+
 
   return (
     <Link
@@ -60,7 +65,7 @@ function NavLink({ item, isMobile = false }: { item: typeof navItems[0], isMobil
         )}
     >
         <item.icon className="h-5 w-5" />
-        {item.label}
+        {t.nav[item.labelKey as keyof typeof t.nav]}
     </Link>
   );
 }
@@ -125,6 +130,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const { user, isUserLoading } = useUser();
     const router = useRouter();
     const pathname = usePathname();
+    const { language, setLanguage } = useLanguage();
+    const t = translations[language];
 
     useEffect(() => {
         if (!isUserLoading && !user && pathname !== '/login' && pathname !== '/signup') {
@@ -192,34 +199,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="w-full flex-1">
                 {/* Can add breadcrumbs or search here */}
             </div>
-            <Select defaultValue="en">
+            <Select value={language} onValueChange={(value) => setLanguage(value as keyof typeof translations)}>
                 <SelectTrigger className="w-[150px] bg-transparent border-white/50 text-white focus:ring-primary">
-                    <SelectValue placeholder="Language" />
+                    <SelectValue placeholder={t.language} />
                 </SelectTrigger>
                 <SelectContent className="bg-black/50 backdrop-blur-lg text-white border-white/20 max-h-96">
-                    <SelectItem value="en" className="focus:bg-white/20 focus:text-white">English</SelectItem>
-                    <SelectItem value="hi" className="focus:bg-white/20 focus:text-white">हिन्दी (Hindi)</SelectItem>
-                    <SelectItem value="bn" className="focus:bg-white/20 focus:text-white">বাংলা (Bengali)</SelectItem>
-                    <SelectItem value="te" className="focus:bg-white/20 focus:text-white">తెలుగు (Telugu)</SelectItem>
-                    <SelectItem value="mr" className="focus:bg-white/20 focus:text-white">मराठी (Marathi)</SelectItem>
-                    <SelectItem value="ta" className="focus:bg-white/20 focus:text-white">தமிழ் (Tamil)</SelectItem>
-                    <SelectItem value="ur" className="focus:bg-white/20 focus:text-white">اردو (Urdu)</SelectItem>
-                    <SelectItem value="gu" className="focus:bg-white/20 focus:text-white">ગુજરાતી (Gujarati)</SelectItem>
-                    <SelectItem value="kn" className="focus:bg-white/20 focus:text-white">ಕನ್ನಡ (Kannada)</SelectItem>
-                    <SelectItem value="or" className="focus:bg-white/20 focus:text-white">ଓଡ଼ିଆ (Odia)</SelectItem>
-                    <SelectItem value="ml" className="focus:bg-white/20 focus_text-white">മലയാളം (Malayalam)</SelectItem>
-                    <SelectItem value="pa" className="focus:bg-white/20 focus:text-white">ਪੰਜਾਬੀ (Punjabi)</SelectItem>
-                    <SelectItem value="as" className="focus:bg-white/20 focus:text-white">অসমীয়া (Assamese)</SelectItem>
-                    <SelectItem value="mai" className="focus:bg-white/20 focus:text-white">मैथिली (Maithili)</SelectItem>
-                    <SelectItem value="sa" className="focus:bg-white/20 focus:text-white">संस्कृतम् (Sanskrit)</SelectItem>
-                    <SelectItem value="sat" className="focus:bg-white/20 focus:text-white">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</SelectItem>
-                    <SelectItem value="ks" className="focus:bg-white/20 focus:text-white">کٲشُر (Kashmiri)</SelectItem>
-                    <SelectItem value="ne" className="focus:bg-white/20 focus:text-white">नेपाली (Nepali)</SelectItem>
-                    <SelectItem value="kok" className="focus:bg-white/20 focus:text-white">कोंकणी (Konkani)</SelectItem>
-                    <SelectItem value="sd" className="focus:bg-white/20 focus:text-white">सिंधी (Sindhi)</SelectItem>
-                    <SelectItem value="mni" className="focus:bg-white/20 focus:text-white">ꯃꯤꯇꯩꯂꯣꯟ (Manipuri)</SelectItem>
-                    <SelectItem value="brx" className="focus:bg-white/20 focus:text-white">बर' (Bodo)</SelectItem>
-                    <SelectItem value="doi" className="focus:bg-white/20 focus:text-white">डोगरी (Dogri)</SelectItem>
+                   {Object.entries(languages).map(([key, value]) => (
+                     <SelectItem key={key} value={key} className="focus:bg-white/20 focus:text-white">
+                       {value}
+                     </SelectItem>
+                   ))}
                 </SelectContent>
             </Select>
             <UserMenu />

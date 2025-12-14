@@ -1,0 +1,10 @@
+{
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "diagnose": "निदान",
+    "chat": "विशेषज्ञ वार्ता",
+    "marketplace": "बाज़ार",
+    "settings": "सेटिंग्स"
+  },
+  "language": "भाषा"
+}

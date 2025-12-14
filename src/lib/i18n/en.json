@@ -1,0 +1,10 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "diagnose": "Diagnose",
+    "chat": "Expert Chat",
+    "marketplace": "Marketplace",
+    "settings": "Settings"
+  },
+  "language": "Language"
+}

@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { AppShell } from '@/components/layout/app-shell';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
+import { LanguageProvider } from '@/context/language-provider';
 
 export const metadata: Metadata = {
   title: 'Sproutify',
@@ -24,9 +25,11 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased')}>
         <FirebaseClientProvider>
-          <AppShell>
-            {children}
-          </AppShell>
+          <LanguageProvider>
+            <AppShell>
+              {children}
+            </AppShell>
+          </LanguageProvider>
         </FirebaseClientProvider>
         <Toaster />
       </body>
