@@ -49,6 +49,9 @@ const getWeatherDataTool = ai.defineTool(
     const geoUrl = `https://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=1&appid=${apiKey}`;
     const geoResponse = await fetch(geoUrl);
     if (!geoResponse.ok) {
+        if (geoResponse.status === 401) {
+            throw new Error('Authentication failed. Please check if your WEATHER_API_KEY is correct and has been activated. New keys can take some time to become active.');
+        }
         throw new Error(`Failed to fetch geocoding data: ${geoResponse.statusText}`);
     }
     const geoData = await geoResponse.json() as any[];
