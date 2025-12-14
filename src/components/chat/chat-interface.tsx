@@ -13,16 +13,14 @@ import { GlassCard } from '../ui/glass-card';
 type Message = {
   id: string;
   text: string;
-  sender: 'user' | 'expert' | 'ai';
+  sender: 'user' | 'ai';
 };
 
-const expertAvatar = "https://picsum.photos/seed/expert/100/100";
 const userAvatar = "https://picsum.photos/seed/user2/100/100";
 
 export function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([
-    { id: '1', text: 'Hi there! I\'m having an issue with my tomato plants. The leaves are turning yellow.', sender: 'user' },
-    { id: '2', text: 'Hello! I can help with that. Could you describe the yellowing pattern? Is it all over the leaf or in spots?', sender: 'expert' },
+    { id: '1', text: 'Hi there! I\'m your AI farming assistant. How can I help you today?', sender: 'ai' },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -73,20 +71,17 @@ export function ChatInterface() {
 
   const MessageBubble = ({ msg }: { msg: Message }) => {
     const isUser = msg.sender === 'user';
-    const isAi = msg.sender === 'ai';
     
     return (
         <div className={cn("flex items-end gap-2", isUser ? "justify-end" : "justify-start")}>
             {!isUser && (
                 <Avatar className="h-8 w-8">
-                    {isAi ? <Bot className="w-full h-full p-1 bg-primary/20 text-primary rounded-full" /> : <AvatarImage src={expertAvatar} />}
-                    <AvatarFallback>{isAi ? 'AI' : 'E'}</AvatarFallback>
+                    <Bot className="w-full h-full p-1 bg-primary/20 text-primary rounded-full" />
                 </Avatar>
             )}
             <div className={cn(
                 "max-w-md rounded-2xl px-4 py-2",
                 isUser ? "bg-primary text-primary-foreground rounded-br-none" : "bg-white/50 rounded-bl-none",
-                isAi && "bg-primary/10 border border-primary/30 text-primary-foreground"
             )}>
                 <p className="text-sm">{msg.text}</p>
             </div>
@@ -104,12 +99,11 @@ export function ChatInterface() {
     <GlassCard className="flex flex-col h-[calc(100vh-8rem)]">
       <div className="flex items-center p-4 border-b border-white/20">
         <Avatar>
-          <AvatarImage src={expertAvatar} />
-          <AvatarFallback>E</AvatarFallback>
+          <Bot className="w-full h-full p-1.5 bg-primary/20 text-primary rounded-full" />
         </Avatar>
         <div className="ml-4">
-          <p className="font-semibold">Dr. Anya Sharma</p>
-          <p className="text-sm text-foreground/70">Crop Specialist</p>
+          <p className="font-semibold">AI Farming Assistant</p>
+          <p className="text-sm text-foreground/70">Online</p>
         </div>
       </div>
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
@@ -120,7 +114,7 @@ export function ChatInterface() {
                     <Avatar className="h-8 w-8">
                         <Bot className="w-full h-full p-1 bg-primary/20 text-primary rounded-full" />
                     </Avatar>
-                    <div className="bg-primary/10 border border-primary/30 text-primary-foreground rounded-2xl px-4 py-2 rounded-bl-none">
+                    <div className="bg-white/50 rounded-2xl px-4 py-2 rounded-bl-none">
                        <Loader2 className="w-5 h-5 animate-spin"/>
                     </div>
                 </div>
@@ -133,7 +127,7 @@ export function ChatInterface() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && !isLoading && handleSend()}
-            placeholder="Ask a question or get help from AI..."
+            placeholder="Ask your AI assistant..."
             className="pr-12 rounded-full bg-white/30 placeholder:text-foreground/60"
             disabled={isLoading}
           />
