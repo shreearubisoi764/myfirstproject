@@ -26,9 +26,8 @@ const WeatherIcon = ({ iconCode, ...props }: { iconCode: string, className?: str
 };
 
 
-export function WeatherForecast() {
+export function WeatherForecast({ location, onLocationChange }: { location: string, onLocationChange: (location: string) => void }) {
   const { t } = useLanguage();
-  const [location, setLocation] = useState('Pune, India');
   const [tempLocation, setTempLocation] = useState(location);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [weatherData, setWeatherData] = useState<WeatherDataOutput | null>(null);
@@ -82,7 +81,7 @@ export function WeatherForecast() {
 
   const handleLocationChange = () => {
     if (tempLocation) {
-        setLocation(tempLocation);
+        onLocationChange(tempLocation);
     }
     setSuggestions([]);
     setIsDialogOpen(false);
@@ -90,7 +89,7 @@ export function WeatherForecast() {
 
   const handleSuggestionClick = (suggestionName: string) => {
     setTempLocation(suggestionName);
-    setLocation(suggestionName);
+    onLocationChange(suggestionName);
     setSuggestions([]);
     setIsDialogOpen(false);
   }

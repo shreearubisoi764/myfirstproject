@@ -1,43 +1,81 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
 import { useLanguage } from '@/context/language-provider';
+import { getCropHealthTimeline, type CropHealthTimelineOutput } from '@/ai/flows/get-crop-health-timeline';
+import { Loader2 } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
-export function CropHealthTracker() {
+const TimelineSkeleton = () => (
+  <div className="space-y-8 pl-4">
+    {[...Array(4)].map((_, i) => (
+      <div key={i} className="flex items-start gap-4">
+        <Skeleton className="w-8 h-8 rounded-full -ml-6 mt-1" />
+        <div className="flex-grow space-y-2">
+          <Skeleton className="h-5 w-1/3" />
+          <Skeleton className="h-4 w-4/5" />
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+export function CropHealthTracker({ location }: { location: string }) {
   const { t } = useLanguage();
+  const [timelineData, setTimelineData] = useState<CropHealthTimelineOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const timelineEvents = [
-    { date: 'June 1, 2024', event: t.dashboard.cropHealth.events.sowing.title, crop: 'Wheat', icon: '🌱', description: t.dashboard.cropHealth.events.sowing.description },
-    { date: 'June 15, 2024', event: t.dashboard.cropHealth.events.fertilizer.title, crop: 'Wheat', icon: '💊', description: t.dashboard.cropHealth.events.fertilizer.description },
-    { date: 'July 5, 2024', event: t.dashboard.cropHealth.events.pesticide.title, crop: 'Wheat', icon: '🐞', description: t.dashboard.cropHealth.events.pesticide.description },
-    { date: 'August 20, 2024', event: t.dashboard.cropHealth.events.harvest.title, crop: 'Wheat', icon: '🌾', description: t.dashboard.cropHealth.events.harvest.description },
-  ];
+  useEffect(() => {
+    const fetchTimeline = async () => {
+      if (!location) return;
+      setIsLoading(true);
+      try {
+        const data = await getCropHealthTimeline({ location });
+        setTimelineData(data);
+      } catch (error) {
+        console.error("Failed to fetch crop health timeline:", error);
+        setTimelineData(null); // Or set some error state
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchTimeline();
+  }, [location]);
 
   return (
     <GlassCard className="h-full">
       <CardHeader>
-        <CardTitle className="text-xl">{t.dashboard.cropHealth.title}</CardTitle>
+        <CardTitle className="text-xl">
+          {isLoading ? (
+            <Skeleton className="h-6 w-2/3" />
+          ) : (
+            `${t.dashboard.cropHealth.title}: ${timelineData?.cropName || '...'}`
+          )}
+        </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="relative pl-4">
-          <div className="absolute left-4 top-0 h-full w-0.5 bg-primary/30 rounded" />
-          <div className="space-y-8">
-            {timelineEvents.map((item, index) => (
-              <div key={index} className="relative flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center -ml-6 mt-1 ring-4 ring-background/80">
-                  <span className="text-lg">{item.icon}</span>
+        {isLoading ? <TimelineSkeleton /> : (
+          <div className="relative pl-4">
+            <div className="absolute left-4 top-0 h-full w-0.5 bg-primary/30 rounded" />
+            <div className="space-y-8">
+              {timelineData?.timeline.map((item, index) => (
+                <div key={index} className="relative flex items-start gap-4">
+                  <div className="flex-shrink-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center -ml-6 mt-1 ring-4 ring-background/80">
+                    <span className="text-lg">{item.icon}</span>
+                  </div>
+                  <div className="flex-grow">
+                      <div className="flex justify-between items-center">
+                          <p className="font-bold">{item.event}</p>
+                          <p className="text-sm text-foreground/80">{item.date}</p>
+                      </div>
+                    <p className="text-sm text-foreground/70">{item.description}</p>
+                  </div>
                 </div>
-                <div className="flex-grow">
-                    <div className="flex justify-between items-center">
-                        <p className="font-bold">{item.event}</p>
-                        <p className="text-sm text-foreground/80">{item.date}</p>
-                    </div>
-                  <p className="text-sm text-foreground/70">{item.description}</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </CardContent>
     </GlassCard>
   );

@@ -1,8 +1,11 @@
 'use client';
+import { useState, useEffect } from 'react';
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { useLanguage } from '@/context/language-provider';
+import { getSoilHealthData, type SoilHealthOutput } from '@/ai/flows/get-soil-health-data';
+import { Skeleton } from '../ui/skeleton';
 
 const chartConfig = {
     value: { label: 'Value' },
@@ -13,16 +16,46 @@ const chartConfig = {
     potassium: { label: 'Potassium', color: 'hsl(var(--chart-5))'},
 };
 
-export function SoilHealthData() {
-  const { t } = useLanguage();
+const ChartSkeleton = () => (
+    <div className="space-y-4">
+        {[...Array(5)].map((_, i) => (
+            <div key={i} className="flex items-center gap-4">
+                <Skeleton className="h-5 w-24" />
+                <Skeleton className="h-5 flex-1" />
+            </div>
+        ))}
+    </div>
+);
 
-  const soilData = [
-    { name: t.dashboard.soilHealth.metrics.ph, value: 6.8, fill: "var(--color-ph)" },
-    { name: t.dashboard.soilHealth.metrics.moisture, value: 45, fill: "var(--color-moisture)" },
-    { name: t.dashboard.soilHealth.metrics.nitrogen, value: 120, fill: "var(--color-nitrogen)" },
-    { name: t.dashboard.soilHealth.metrics.phosphorus, value: 55, fill: "var(--color-phosphorus)" },
-    { name: t.dashboard.soilHealth.metrics.potassium, value: 150, fill: "var(--color-potassium)" },
-  ];
+export function SoilHealthData({ location }: { location: string }) {
+  const { t } = useLanguage();
+  const [soilHealthData, setSoilHealthData] = useState<SoilHealthOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchSoilData = async () => {
+      if (!location) return;
+      setIsLoading(true);
+      try {
+        const data = await getSoilHealthData({ location });
+        setSoilHealthData(data);
+      } catch (error) {
+        console.error("Failed to fetch soil health data:", error);
+        setSoilHealthData(null);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchSoilData();
+  }, [location]);
+
+  const formattedData = soilHealthData ? [
+    { name: t.dashboard.soilHealth.metrics.ph, value: soilHealthData.ph, fill: "var(--color-ph)" },
+    { name: t.dashboard.soilHealth.metrics.moisture, value: soilHealthData.moisture, fill: "var(--color-moisture)" },
+    { name: t.dashboard.soilHealth.metrics.nitrogen, value: soilHealthData.nitrogen, fill: "var(--color-nitrogen)" },
+    { name: t.dashboard.soilHealth.metrics.phosphorus, value: soilHealthData.phosphorus, fill: "var(--color-phosphorus)" },
+    { name: t.dashboard.soilHealth.metrics.potassium, value: soilHealthData.potassium, fill: "var(--color-potassium)" },
+  ] : [];
 
   return (
     <GlassCard className="h-full">
@@ -30,27 +63,29 @@ export function SoilHealthData() {
         <CardTitle className="text-xl">{t.dashboard.soilHealth.title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="h-[300px] w-full">
-            <ResponsiveContainer>
-                <BarChart data={soilData} layout="vertical" margin={{ left: 20, right: 20 }}>
-                    <XAxis type="number" hide />
-                    <YAxis
-                        dataKey="name"
-                        type="category"
-                        tickLine={false}
-                        axisLine={false}
-                        stroke="hsl(var(--card-foreground))"
-                        tick={{ fillOpacity: 0.8 }}
-                        width={110}
-                    />
-                    <ChartTooltip
-                        cursor={{ fill: 'hsla(var(--card-foreground), 0.1)' }}
-                        content={<ChartTooltipContent indicator="dot" />}
-                    />
-                    <Bar dataKey="value" radius={[0, 4, 4, 0]} />
-                </BarChart>
-            </ResponsiveContainer>
-        </ChartContainer>
+        {isLoading ? <ChartSkeleton /> : (
+            <ChartContainer config={chartConfig} className="h-[300px] w-full">
+                <ResponsiveContainer>
+                    <BarChart data={formattedData} layout="vertical" margin={{ left: 20, right: 20 }}>
+                        <XAxis type="number" hide />
+                        <YAxis
+                            dataKey="name"
+                            type="category"
+                            tickLine={false}
+                            axisLine={false}
+                            stroke="hsl(var(--card-foreground))"
+                            tick={{ fillOpacity: 0.8 }}
+                            width={110}
+                        />
+                        <ChartTooltip
+                            cursor={{ fill: 'hsla(var(--card-foreground), 0.1)' }}
+                            content={<ChartTooltipContent indicator="dot" />}
+                        />
+                        <Bar dataKey="value" radius={[0, 4, 4, 0]} />
+                    </BarChart>
+                </ResponsiveContainer>
+            </ChartContainer>
+        )}
       </CardContent>
     </GlassCard>
   );

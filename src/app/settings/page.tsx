@@ -1,8 +1,9 @@
 import { GlassCard, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/glass-card';
-import { Settings as SettingsIcon, User, History, Languages, Bell, HelpCircle, WifiOff } from 'lucide-react';
+import { Settings as SettingsIcon, User, History, Languages, Bell, HelpCircle, WifiOff, ChevronRight } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import React from 'react';
 
 const settingsItems = [
     { icon: User, title: 'Farm Details', description: 'Update your farm information and profile.', href: '#' },
@@ -51,9 +52,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
-// Need to add ChevronRight to lucide-react imports if not present
-// For now, let's define a placeholder
-const ChevronRight = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m9 18 6-6-6-6"/></svg>
-)
