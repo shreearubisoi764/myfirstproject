@@ -1,0 +1,153 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { cn } from '@/lib/utils';
+import {
+  LayoutDashboard,
+  Stethoscope,
+  MessagesSquare,
+  Store,
+  Menu,
+  Leaf,
+} from 'lucide-react';
+import React from 'react';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+
+const navItems = [
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/diagnose', label: 'Diagnose', icon: Stethoscope },
+  { href: '/chat', label: 'Expert Chat', icon: MessagesSquare },
+  { href: '/marketplace', label: 'Marketplace', icon: Store },
+];
+
+function NavLink({ item, isMobile = false }: { item: typeof navItems[0], isMobile?: boolean }) {
+  const pathname = usePathname();
+  const isActive = pathname === item.href;
+
+  return (
+    <Link
+        href={item.href}
+        className={cn(
+          'flex items-center gap-3 rounded-lg px-3 py-2 text-white/80 transition-all hover:text-white hover:bg-white/10',
+          isActive && 'bg-white/20 text-white',
+          isMobile && 'text-lg'
+        )}
+    >
+        <item.icon className="h-5 w-5" />
+        {item.label}
+    </Link>
+  );
+}
+
+function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
+    return (
+        <nav className="grid items-start gap-2">
+            {navItems.map((item) => (
+              <div key={item.href} onClick={onLinkClick}>
+                <NavLink item={item} />
+              </div>
+            ))}
+        </nav>
+    );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+    const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
+
+  return (
+    <div className="grid min-h-screen w-full md:grid-cols-[280px_1fr]">
+      <div className="hidden border-r border-white/20 bg-black/10 backdrop-blur-md md:block">
+        <div className="flex h-full max-h-screen flex-col gap-4 p-4">
+            <div className="flex h-16 items-center px-4">
+                <Link href="/" className="flex items-center gap-3 font-semibold text-white">
+                    <Leaf className="h-8 w-8 text-primary" />
+                    <span className="text-2xl font-bold">Sproutify</span>
+                </Link>
+            </div>
+            <div className="flex-1">
+                <SidebarNav />
+            </div>
+        </div>
+      </div>
+      <div className="flex flex-col">
+        <header className="flex h-16 items-center gap-4 border-b border-white/20 bg-black/10 px-4 md:px-6 sticky top-0 z-30 backdrop-blur-sm">
+            <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+                <SheetTrigger asChild>
+                    <Button
+                        variant="outline"
+                        size="icon"
+                        className="shrink-0 md:hidden bg-transparent border-white/50 text-white"
+                    >
+                        <Menu className="h-5 w-5" />
+                        <span className="sr-only">Toggle navigation menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="flex flex-col bg-black/50 backdrop-blur-lg border-r-0 text-white">
+                    <div className="flex h-16 items-center px-4 border-b border-white/20">
+                        <Link href="/" className="flex items-center gap-3 text-lg font-semibold text-white">
+                            <Leaf className="h-7 w-7 text-primary" />
+                            <span>Sproutify</span>
+                        </Link>
+                    </div>
+                    <div className="mt-5">
+                      <SidebarNav onLinkClick={() => setMobileNavOpen(false)} />
+                    </div>
+                </SheetContent>
+            </Sheet>
+            <div className="w-full flex-1">
+                {/* Can add breadcrumbs or search here */}
+            </div>
+            <Select defaultValue="en">
+                <SelectTrigger className="w-[120px] bg-transparent border-white/50 text-white focus:ring-primary">
+                    <SelectValue placeholder="Language" />
+                </SelectTrigger>
+                <SelectContent className="bg-black/50 backdrop-blur-lg text-white border-white/20">
+                    <SelectItem value="en" className="focus:bg-white/20 focus:text-white">English</SelectItem>
+                    <SelectItem value="hi" className="focus:bg-white/20 focus:text-white">हिन्दी</SelectItem>
+                    <SelectItem value="ta" className="focus:bg-white/20 focus:text-white">தமிழ்</SelectItem>
+                </SelectContent>
+            </Select>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="secondary" size="icon" className="rounded-full bg-white/20 border-white/30">
+                        <Avatar className="h-8 w-8">
+                            <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="@user" />
+                            <AvatarFallback>U</AvatarFallback>
+                        </Avatar>
+                        <span className="sr-only">Toggle user menu</span>
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="bg-black/50 backdrop-blur-lg text-white border-white/20">
+                    <DropdownMenuItem className="focus:bg-white/20 focus:text-white">Profile</DropdownMenuItem>
+                    <DropdownMenuItem className="focus:bg-white/20 focus:text-white">Settings</DropdownMenuItem>
+                    <DropdownMenuItem className="focus:bg-white/20 focus:text-white">Logout</DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+        </header>
+        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 overflow-auto">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}

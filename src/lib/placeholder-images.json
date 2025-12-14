@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "wheat-seeds",
+      "description": "A bag of high-quality wheat seeds.",
+      "imageUrl": "https://images.unsplash.com/photo-1594020665228-255d12d3084d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3aGVhdCUyMHNlZWRzfGVufDB8fHx8MTc2NTY5NjQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wheat seeds"
+    },
+    {
+      "id": "organic-fertilizer",
+      "description": "A bag of organic compost fertilizer.",
+      "imageUrl": "https://images.unsplash.com/photo-1690367326273-012857a1f3a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmZXJ0aWxpemVyJTIwYmFnfGVufDB8fHx8MTc2NTY5NjQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fertilizer bag"
+    },
+    {
+      "id": "gardening-tools",
+      "description": "A set of essential gardening tools.",
+      "imageUrl": "https://images.unsplash.com/photo-1573561368183-fd88bdb4503d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2FyZGVuaW5nJTIwdG9vbHN8ZW58MHx8fHwxNzY1NjkzOTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gardening tools"
+    },
+    {
+      "id": "tomato-seeds",
+      "description": "Premium tomato seeds for home gardening.",
+      "imageUrl": "https://images.unsplash.com/photo-1591857177593-aec16c2d8f60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dG9tYXRvJTIwc2VlZHN8ZW58MHx8fHwxNzY1NjUxMzM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tomato seeds"
+    },
+    {
+      "id": "pesticide-sprayer",
+      "description": "A manual pesticide sprayer.",
+      "imageUrl": "https://images.unsplash.com/photo-1760527072562-6ab5bd3054dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXN0aWNpZGUlMjBzcHJheWVyfGVufDB8fHx8MTc2NTY5NjQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pesticide sprayer"
+    },
+    {
+      "id": "corn-seeds",
+      "description": "High-yield corn seeds.",
+      "imageUrl": "https://images.unsplash.com/photo-1611941951424-94b237452d47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb3JuJTIwc2VlZHN8ZW58MHx8fHwxNzY1NjUxMzM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corn seeds"
+    }
+  ]
 }
