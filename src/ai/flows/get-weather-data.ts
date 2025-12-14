@@ -17,17 +17,17 @@ const WeatherDataOutputSchema = z.object({
   feels_like: z.number(),
   wind_speed: z.number(),
   description: z.string(),
-  icon: z.string(),
+  icon: z.string(), // Now a URL
   hourly: z.array(z.object({
     time: z.string(),
     temp: z.number(),
-    icon: z.string(),
+    icon: z.string(), // Now a URL
   })),
   daily: z.array(z.object({
     day: z.string(),
     high: z.number(),
     low: z.number(),
-    icon: z.string(),
+    icon: z.string(), // Now a URL
   })),
 });
 export type WeatherDataOutput = z.infer<typeof WeatherDataOutputSchema>;
@@ -36,57 +36,54 @@ export type WeatherDataOutput = z.infer<typeof WeatherDataOutputSchema>;
 const getWeatherDataTool = ai.defineTool(
   {
     name: 'getWeatherData',
-    description: 'Fetches weather data for a given location',
+    description: 'Fetches weather data for a given location from WeatherAPI.com',
     inputSchema: WeatherDataInputSchema,
     outputSchema: WeatherDataOutputSchema,
   },
   async ({ location }) => {
-    const apiKey = process.env.WEATHER_API_KEY;
+    const apiKey = process.env.WEATHERAPI_COM_KEY;
     if (!apiKey) {
-      throw new Error('WEATHER_API_KEY is not defined in environment variables.');
+      throw new Error('WEATHERAPI_COM_KEY is not defined in environment variables.');
     }
     
-    const geoUrl = `https://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=1&appid=${apiKey}`;
-    const geoResponse = await fetch(geoUrl);
-    if (!geoResponse.ok) {
-        if (geoResponse.status === 401) {
-            throw new Error('Authentication failed. Please check if your WEATHER_API_KEY is correct and has been activated. New keys can take some time to become active.');
-        }
-        throw new Error(`Failed to fetch geocoding data: ${geoResponse.statusText}`);
-    }
-    const geoData = await geoResponse.json() as any[];
-
-    if (!geoData || geoData.length === 0) {
-        throw new Error(`Could not find location: ${location}. Please try a different format (e.g., "City, Country Code").`);
-    }
-    const { lat, lon } = geoData[0];
-
-    const weatherUrl = `https://api.openweathermap.org/data/2.5/onecall?lat=${lat}&lon=${lon}&exclude=minutely,alerts&units=metric&appid=${apiKey}`;
+    const weatherUrl = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${location}&days=5&aqi=no&alerts=no`;
+    
     const weatherResponse = await fetch(weatherUrl);
-     if (!weatherResponse.ok) {
-        throw new Error(`Failed to fetch weather data: ${weatherResponse.statusText}`);
-    }
+    
     const weatherData = await weatherResponse.json() as any;
 
-    const formatTime = (timestamp: number) => new Date(timestamp * 1000).toLocaleTimeString('en-US', { hour: 'numeric', hour12: true });
-    const formatDay = (timestamp: number) => new Date(timestamp * 1000).toLocaleDateString('en-US', { weekday: 'short' });
+    if (!weatherResponse.ok) {
+        if (weatherResponse.status === 401) {
+            throw new Error('Authentication failed. Please check if your WEATHERAPI_COM_KEY is correct and has been activated.');
+        }
+        if (weatherData.error) {
+            throw new Error(`Failed to fetch weather data: ${weatherData.error.message}`);
+        }
+        throw new Error(`Failed to fetch weather data: ${weatherResponse.statusText}`);
+    }
+
+    const formatTime = (timeEpoch: number) => new Date(timeEpoch * 1000).toLocaleTimeString('en-US', { hour: 'numeric', hour12: true });
+    const formatDay = (date: string) => new Date(date).toLocaleDateString('en-US', { weekday: 'short' });
 
     return {
-      temperature: Math.round(weatherData.current.temp),
-      feels_like: Math.round(weatherData.current.feels_like),
-      wind_speed: Math.round(weatherData.current.wind_speed * 3.6), // m/s to km/h
-      description: weatherData.current.weather[0].main,
-      icon: weatherData.current.weather[0].icon,
-      hourly: weatherData.hourly.slice(0, 6).map((h: any) => ({
-        time: formatTime(h.dt),
-        temp: Math.round(h.temp),
-        icon: h.weather[0].icon,
+      temperature: Math.round(weatherData.current.temp_c),
+      feels_like: Math.round(weatherData.current.feelslike_c),
+      wind_speed: Math.round(weatherData.current.wind_kph),
+      description: weatherData.current.condition.text,
+      icon: `https:${weatherData.current.condition.icon}`,
+      hourly: weatherData.forecast.forecastday[0].hour
+        .filter((h: any) => new Date(h.time_epoch * 1000) > new Date()) // Only future hours
+        .slice(0, 6)
+        .map((h: any) => ({
+          time: formatTime(h.time_epoch),
+          temp: Math.round(h.temp_c),
+          icon: `https:${h.condition.icon}`,
       })),
-      daily: weatherData.daily.slice(0, 5).map((d: any) => ({
-        day: formatDay(d.dt),
-        high: Math.round(d.temp.max),
-        low: Math.round(d.temp.min),
-        icon: d.weather[0].icon,
+      daily: weatherData.forecast.forecastday.map((d: any) => ({
+        day: formatDay(d.date),
+        high: Math.round(d.day.maxtemp_c),
+        low: Math.round(d.day.mintemp_c),
+        icon: `https:${d.day.condition.icon}`,
       })),
     };
   }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Sun, Cloud, CloudSun, CloudRain, Wind, Thermometer, Snowflake, MapPin, Loader2, AlertTriangle, CloudFog, CloudLightning, CloudDrizzle, CloudHail, Tornado, Cloudy, Haze } from 'lucide-react';
+import { Sun, Cloud, CloudSun, CloudRain, Wind, Thermometer, Snowflake, MapPin, Loader2, AlertTriangle } from 'lucide-react';
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/context/language-provider';
@@ -11,24 +11,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { getWeatherData, type WeatherDataOutput } from '@/ai/flows/get-weather-data';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
-
-const iconMap: { [key: string]: React.ElementType } = {
-    '01d': Sun, '01n': Sun,
-    '02d': CloudSun, '02n': CloudSun,
-    '03d': Cloud, '03n': Cloud,
-    '04d': Cloudy, '04n': Cloudy,
-    '09d': CloudDrizzle, '09n': CloudDrizzle,
-    '10d': CloudRain, '10n': CloudRain,
-    '11d': CloudLightning, '11n': CloudLightning,
-    '13d': Snowflake, '13n': Snowflake,
-    '50d': Haze, '50n': Haze,
-    'default': Sun,
-};
-
+import Image from 'next/image';
 
 const WeatherIcon = ({ iconCode, ...props }: { iconCode: string, className?: string}) => {
-    const Icon = iconMap[iconCode] || iconMap['default'];
-    return <Icon {...props} />;
+    // WeatherAPI.com provides a full URL for the icon
+    if (iconCode.startsWith('https://')) {
+        return <Image src={iconCode} alt="Weather icon" width={64} height={64} {...props} />;
+    }
+    // Fallback for any other system - not currently used
+    const FallbackIcon = Cloud;
+    return <FallbackIcon {...props} />;
 };
 
 
@@ -96,9 +88,9 @@ export function WeatherForecast() {
             <h3 className="font-semibold mb-2">{t.dashboard.weather.hourlyForecast}</h3>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
               {weatherData.hourly.map((hour) => (
-                <div key={hour.time} className="p-2 rounded-lg bg-white/10">
+                <div key={hour.time} className="p-2 rounded-lg bg-white/10 flex flex-col items-center justify-center">
                   <p className="text-sm font-medium">{hour.time}</p>
-                  <WeatherIcon iconCode={hour.icon} className="w-8 h-8 mx-auto my-1 text-amber-400" />
+                  <WeatherIcon iconCode={hour.icon} className="w-8 h-8 mx-auto my-1" width={32} height={32} />
                   <p className="font-semibold">{hour.temp}°</p>
                 </div>
               ))}
@@ -111,7 +103,7 @@ export function WeatherForecast() {
               {weatherData.daily.map((day) => (
                 <div key={day.day} className="flex justify-between items-center p-2 rounded-lg bg-white/10">
                   <p className="font-medium w-12">{day.day}</p>
-                  <WeatherIcon iconCode={day.icon} className="w-6 h-6 text-amber-400" />
+                  <WeatherIcon iconCode={day.icon} className="w-6 h-6" width={24} height={24} />
                   <p className="text-sm w-24 text-right">
                     <span className="font-semibold">{day.high}°</span> / <span className="text-foreground/70">{day.low}°</span>
                   </p>
@@ -177,7 +169,12 @@ export function WeatherForecast() {
              <Alert variant="destructive">
                 <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>API Authentication Error</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
+                <AlertDescription>
+                    There seems to be an issue with the Weather API configuration. 
+                    Please ensure your `WEATHERAPI_COM_KEY` is correct in your `.env.local` file and that it has been activated.
+                    <br/><br/>
+                    <span className="font-mono text-xs bg-black/20 p-1 rounded">Error: {error}</span>
+                </AlertDescription>
             </Alert>
         )}
         {!isLoading && !error && weatherData && (
