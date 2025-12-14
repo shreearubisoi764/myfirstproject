@@ -176,7 +176,7 @@ export function WeatherForecast() {
         {error && (
              <Alert variant="destructive">
                 <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
+                <AlertTitle>API Authentication Error</AlertTitle>
                 <AlertDescription>{error}</AlertDescription>
             </Alert>
         )}
