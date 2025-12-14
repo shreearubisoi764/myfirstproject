@@ -6,6 +6,7 @@ import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { useLanguage } from '@/context/language-provider';
 import { getSoilHealthData, type SoilHealthOutput } from '@/ai/flows/get-soil-health-data';
 import { Skeleton } from '../ui/skeleton';
+import { useDebounce } from '@/hooks/use-debounce';
 
 const chartConfig = {
     value: { label: 'Value' },
@@ -31,13 +32,14 @@ export function SoilHealthData({ location }: { location: string }) {
   const { t } = useLanguage();
   const [soilHealthData, setSoilHealthData] = useState<SoilHealthOutput | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const debouncedLocation = useDebounce(location, 500);
 
   useEffect(() => {
     const fetchSoilData = async () => {
-      if (!location) return;
+      if (!debouncedLocation) return;
       setIsLoading(true);
       try {
-        const data = await getSoilHealthData({ location });
+        const data = await getSoilHealthData({ location: debouncedLocation });
         setSoilHealthData(data);
       } catch (error) {
         console.error("Failed to fetch soil health data:", error);
@@ -47,7 +49,7 @@ export function SoilHealthData({ location }: { location: string }) {
       }
     };
     fetchSoilData();
-  }, [location]);
+  }, [debouncedLocation]);
 
   const formattedData = soilHealthData ? [
     { name: t.dashboard.soilHealth.metrics.ph, value: soilHealthData.ph, fill: "var(--color-ph)" },

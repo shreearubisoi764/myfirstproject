@@ -6,6 +6,7 @@ import { useLanguage } from '@/context/language-provider';
 import { getCropHealthTimeline, type CropHealthTimelineOutput } from '@/ai/flows/get-crop-health-timeline';
 import { Loader2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useDebounce } from '@/hooks/use-debounce';
 
 const TimelineSkeleton = () => (
   <div className="space-y-8 pl-4">
@@ -25,13 +26,14 @@ export function CropHealthTracker({ location }: { location: string }) {
   const { t } = useLanguage();
   const [timelineData, setTimelineData] = useState<CropHealthTimelineOutput | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const debouncedLocation = useDebounce(location, 500);
 
   useEffect(() => {
     const fetchTimeline = async () => {
-      if (!location) return;
+      if (!debouncedLocation) return;
       setIsLoading(true);
       try {
-        const data = await getCropHealthTimeline({ location });
+        const data = await getCropHealthTimeline({ location: debouncedLocation });
         setTimelineData(data);
       } catch (error) {
         console.error("Failed to fetch crop health timeline:", error);
@@ -41,13 +43,13 @@ export function CropHealthTracker({ location }: { location: string }) {
       }
     };
     fetchTimeline();
-  }, [location]);
+  }, [debouncedLocation]);
 
   return (
     <GlassCard className="h-full">
       <CardHeader>
         <CardTitle className="text-xl">
-          {isLoading ? (
+          {isLoading && !timelineData ? (
             <Skeleton className="h-6 w-2/3" />
           ) : (
             `${t.dashboard.cropHealth.title}: ${timelineData?.cropName || '...'}`
