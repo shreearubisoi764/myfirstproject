@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { Sun, CloudSun, CloudRain, Wind, Thermometer, Snowflake, MapPin } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Sun, Cloud, CloudSun, CloudRain, Wind, Thermometer, Snowflake, MapPin, Loader2, AlertTriangle, CloudFog, CloudLightning, CloudDrizzle, CloudHail, Tornado, Cloudy, Haze } from 'lucide-react';
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/context/language-provider';
@@ -9,38 +9,118 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { getWeatherData, type WeatherDataOutput } from '@/ai/flows/get-weather-data';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+
+const iconMap: { [key: string]: React.ElementType } = {
+    '01d': Sun, '01n': Sun,
+    '02d': CloudSun, '02n': CloudSun,
+    '03d': Cloud, '03n': Cloud,
+    '04d': Cloudy, '04n': Cloudy,
+    '09d': CloudDrizzle, '09n': CloudDrizzle,
+    '10d': CloudRain, '10n': CloudRain,
+    '11d': CloudLightning, '11n': CloudLightning,
+    '13d': Snowflake, '13n': Snowflake,
+    '50d': Haze, '50n': Haze,
+    'default': Sun,
+};
+
+
+const WeatherIcon = ({ iconCode, ...props }: { iconCode: string, className?: string}) => {
+    const Icon = iconMap[iconCode] || iconMap['default'];
+    return <Icon {...props} />;
+};
+
 
 export function WeatherForecast() {
   const { t } = useLanguage();
   const [location, setLocation] = useState('Pune, India');
   const [tempLocation, setTempLocation] = useState(location);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [weatherData, setWeatherData] = useState<WeatherDataOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   
-  // Mock data - in a real app, this would be fetched based on location
-  const [temperature, setTemperature] = useState(28);
-
-  const hourlyForecast = [
-    { time: '3 PM', temp: temperature, icon: Sun },
-    { time: '4 PM', temp: temperature - 1, icon: Sun },
-    { time: '5 PM', temp: temperature - 2, icon: CloudSun },
-    { time: '6 PM', temp: temperature - 3, icon: CloudSun },
-    { time: '7 PM', temp: temperature - 4, icon: CloudRain },
-    { time: '8 PM', temp: temperature - 5, icon: CloudRain },
-  ];
-  
-  const dailyForecast = [
-    { day: t.dashboard.weather.days.mon, high: temperature + 1, low: 22, icon: Sun },
-    { day: t.dashboard.weather.days.tue, high: temperature + 2, low: 23, icon: Sun },
-    { day: t.dashboard.weather.days.wed, high: temperature, low: 21, icon: CloudRain },
-    { day: t.dashboard.weather.days.thu, high: temperature - 1, low: 20, icon: CloudSun },
-    { day: t.dashboard.weather.days.fri, high: temperature + 1, low: 22, icon: Sun },
-  ];
+  useEffect(() => {
+    const fetchWeather = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const data = await getWeatherData({ location });
+        setWeatherData(data);
+      } catch (e: any) {
+        console.error("Failed to fetch weather data:", e);
+        setError(e.message || "Could not load weather data. Please check your API key and location.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchWeather();
+  }, [location]);
 
   const handleLocationChange = () => {
     setLocation(tempLocation);
-    // Simulate temperature change for new location
-    setTemperature(Math.floor(Math.random() * (35 - 15 + 1) + 15));
     setIsDialogOpen(false);
+  }
+  
+  const MainWeatherDisplay = () => {
+    if (!weatherData) return null;
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div className="flex items-start gap-4">
+                <WeatherIcon iconCode={weatherData.icon} className="w-20 h-20 text-amber-400" />
+                <div>
+                <p className="text-6xl font-bold">{weatherData.temperature}°C</p>
+                <p className="text-foreground/80 capitalize">{weatherData.description}</p>
+                </div>
+            </div>
+            <div className="space-y-2 text-left md:text-right">
+                <div className="flex items-center gap-2 md:justify-end">
+                <Thermometer className="w-5 h-5" />
+                <span>{t.dashboard.weather.feelsLike} {weatherData.feels_like}°C</span>
+                </div>
+                <div className="flex items-center gap-2 md:justify-end">
+                <Wind className="w-5 h-5" />
+                <span>{weatherData.wind_speed} km/h</span>
+                </div>
+            </div>
+        </div>
+    )
+  }
+
+  const ForecastDisplay = () => {
+    if (!weatherData) return null;
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h3 className="font-semibold mb-2">{t.dashboard.weather.hourlyForecast}</h3>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+              {weatherData.hourly.map((hour) => (
+                <div key={hour.time} className="p-2 rounded-lg bg-white/10">
+                  <p className="text-sm font-medium">{hour.time}</p>
+                  <WeatherIcon iconCode={hour.icon} className="w-8 h-8 mx-auto my-1 text-amber-400" />
+                  <p className="font-semibold">{hour.temp}°</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-2">{t.dashboard.weather.fiveDayForecast}</h3>
+            <div className="space-y-2">
+              {weatherData.daily.map((day) => (
+                <div key={day.day} className="flex justify-between items-center p-2 rounded-lg bg-white/10">
+                  <p className="font-medium w-12">{day.day}</p>
+                  <WeatherIcon iconCode={day.icon} className="w-6 h-6 text-amber-400" />
+                  <p className="text-sm w-24 text-right">
+                    <span className="font-semibold">{day.high}°</span> / <span className="text-foreground/70">{day.low}°</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+    )
   }
 
   return (
@@ -71,6 +151,7 @@ export function WeatherForecast() {
                     onChange={(e) => setTempLocation(e.target.value)}
                     className="col-span-3 bg-white/20 border-white/30"
                     placeholder="e.g. Mumbai, India"
+                    onKeyDown={(e) => e.key === 'Enter' && handleLocationChange()}
                   />
                 </div>
               </div>
@@ -80,60 +161,31 @@ export function WeatherForecast() {
             </DialogContent>
           </Dialog>
         </div>
-        <Badge variant="destructive" className="bg-destructive/80 backdrop-blur-sm">
-          <Snowflake className="w-4 h-4 mr-2" /> {t.dashboard.weather.frostAlert}
-        </Badge>
+        {weatherData && weatherData.temperature < 5 &&
+            <Badge variant="destructive" className="bg-blue-500/80 backdrop-blur-sm text-white">
+                <Snowflake className="w-4 h-4 mr-2" /> {t.dashboard.weather.frostAlert}
+            </Badge>
+        }
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            <div className="flex items-start gap-4">
-                <Sun className="w-20 h-20 text-amber-400" />
-                <div>
-                <p className="text-6xl font-bold">{temperature}°C</p>
-                <p className="text-foreground/80">{t.dashboard.weather.clearSky}</p>
-                </div>
+        {isLoading && (
+            <div className="flex justify-center items-center h-48">
+                <Loader2 className="w-12 h-12 animate-spin text-primary" />
             </div>
-            <div className="space-y-2 text-left md:text-right">
-                <div className="flex items-center gap-2 md:justify-end">
-                <Thermometer className="w-5 h-5" />
-                <span>{t.dashboard.weather.feelsLike} {temperature + 2}°C</span>
-                </div>
-                <div className="flex items-center gap-2 md:justify-end">
-                <Wind className="w-5 h-5" />
-                <span>12 km/h</span>
-                </div>
-            </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <h3 className="font-semibold mb-2">{t.dashboard.weather.hourlyForecast}</h3>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-              {hourlyForecast.map((hour) => (
-                <div key={hour.time} className="p-2 rounded-lg bg-white/10">
-                  <p className="text-sm font-medium">{hour.time}</p>
-                  <hour.icon className="w-8 h-8 mx-auto my-1 text-amber-400" />
-                  <p className="font-semibold">{hour.temp}°</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-semibold mb-2">{t.dashboard.weather.fiveDayForecast}</h3>
-            <div className="space-y-2">
-              {dailyForecast.map((day) => (
-                <div key={day.day} className="flex justify-between items-center p-2 rounded-lg bg-white/10">
-                  <p className="font-medium w-12">{day.day}</p>
-                  <day.icon className="w-6 h-6 text-amber-400" />
-                  <p className="text-sm w-24 text-right">
-                    <span className="font-semibold">{day.high}°</span> / <span className="text-foreground/70">{day.low}°</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        )}
+        {error && (
+             <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertTitle>Error</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+            </Alert>
+        )}
+        {!isLoading && !error && weatherData && (
+            <>
+                <MainWeatherDisplay />
+                <ForecastDisplay />
+            </>
+        )}
       </CardContent>
     </GlassCard>
   );
