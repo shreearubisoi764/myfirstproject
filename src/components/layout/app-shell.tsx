@@ -33,6 +33,7 @@ import {
   LogOut,
   User as UserIcon,
   Settings,
+  ShoppingBag,
 } from 'lucide-react';
 import React, { useEffect } from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -110,9 +111,13 @@ function UserMenu() {
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="bg-black/50 backdrop-blur-lg text-white border-white/20">
-                <DropdownMenuItem className="focus:bg-white/20 focus:text-white">
+                <DropdownMenuItem className="focus:bg-white/20 focus:text-white" onClick={() => router.push('/settings')}>
                     <UserIcon className="mr-2 h-4 w-4" />
                     <span>Profile</span>
+                </DropdownMenuItem>
+                 <DropdownMenuItem className="focus:bg-white/20 focus:text-white" onClick={() => router.push('/orders')}>
+                    <ShoppingBag className="mr-2 h-4 w-4" />
+                    <span>My Orders</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="bg-white/20" />
                 <DropdownMenuItem onClick={handleLogout} className="focus:bg-destructive/50 focus:text-white">

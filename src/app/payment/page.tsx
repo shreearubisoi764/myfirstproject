@@ -19,12 +19,10 @@ function PaymentPageContent() {
 
   useEffect(() => {
     if (!productName || !productPrice) {
-      // If essential params are missing, redirect back
       router.replace('/marketplace');
       return;
     }
 
-    // Simulate payment processing
     setPaymentStatus('processing');
     const timer = setTimeout(() => {
       setPaymentStatus('success');
@@ -35,18 +33,28 @@ function PaymentPageContent() {
 
   useEffect(() => {
     if (paymentStatus === 'success') {
+      const orderId = `SPRT-${Date.now()}`;
       toast({
         title: 'Payment Successful!',
-        description: `Your order for ${productName} has been placed.`,
+        description: `Your order for ${productName} has been placed. Order ID: ${orderId}`,
         className: 'bg-green-500/80 text-white backdrop-blur-md',
       });
       const timer = setTimeout(() => {
-        router.push('/marketplace');
-      }, 2000); // Wait 2 seconds before redirecting
+        const params = new URLSearchParams({
+          orderId,
+          name: productName!,
+          price: productPrice!,
+        });
+        router.push(`/orders/confirmation?${params.toString()}`);
+      }, 1000);
 
       return () => clearTimeout(timer);
     }
-  }, [paymentStatus, router, toast, productName]);
+  }, [paymentStatus, router, toast, productName, productPrice]);
+
+  if (!productName || !productPrice) {
+      return null;
+  }
 
   return (
     <div className="flex items-center justify-center min-h-full">
