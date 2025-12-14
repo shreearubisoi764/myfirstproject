@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Avatar,
   AvatarFallback,
@@ -13,6 +13,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import {
   Select,
@@ -29,9 +30,12 @@ import {
   Store,
   Menu,
   Leaf,
+  LogOut,
+  User as UserIcon,
 } from 'lucide-react';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { useUser, useAuth } from '@/firebase';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -71,8 +75,77 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
     );
 }
 
+function UserMenu() {
+    const { user } = useUser();
+    const auth = useAuth();
+    const router = useRouter();
+
+    const handleLogout = async () => {
+        await auth.signOut();
+        router.push('/login');
+    };
+
+    if (!user) {
+        return (
+             <Button variant="outline" onClick={() => router.push('/login')}>Login</Button>
+        );
+    }
+    
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="secondary" size="icon" className="rounded-full bg-white/20 border-white/30">
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage src={user.photoURL ?? "https://picsum.photos/seed/user/100/100"} alt={user.displayName ?? 'User'} />
+                        <AvatarFallback>{user.email?.charAt(0).toUpperCase() ?? 'U'}</AvatarFallback>
+                    </Avatar>
+                    <span className="sr-only">Toggle user menu</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="bg-black/50 backdrop-blur-lg text-white border-white/20">
+                <DropdownMenuItem className="focus:bg-white/20 focus:text-white">
+                    <UserIcon className="mr-2 h-4 w-4" />
+                    <span>Profile</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className="bg-white/20" />
+                <DropdownMenuItem onClick={handleLogout} className="focus:bg-destructive/50 focus:text-white">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Logout</span>
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
+
+
 export function AppShell({ children }: { children: React.ReactNode }) {
     const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
+    const { user, isUserLoading } = useUser();
+    const router = useRouter();
+    const pathname = usePathname();
+
+    useEffect(() => {
+        if (!isUserLoading && !user && pathname !== '/login' && pathname !== '/signup') {
+            router.push('/login');
+        }
+        if (!isUserLoading && user && (pathname === '/login' || pathname === '/signup')) {
+            router.push('/');
+        }
+    }, [user, isUserLoading, router, pathname]);
+
+    const protectedRoutes = ['/login', '/signup'];
+    if (isUserLoading || (!user && !protectedRoutes.includes(pathname))) {
+        return (
+            <div className="flex h-screen items-center justify-center">
+                <Leaf className="h-12 w-12 animate-spin text-primary" />
+            </div>
+        )
+    }
+
+    if (protectedRoutes.includes(pathname)) {
+        return <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 overflow-auto h-screen">{children}</main>;
+    }
+
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[280px_1fr]">
@@ -127,22 +200,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <SelectItem value="ta" className="focus:bg-white/20 focus:text-white">தமிழ்</SelectItem>
                 </SelectContent>
             </Select>
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="secondary" size="icon" className="rounded-full bg-white/20 border-white/30">
-                        <Avatar className="h-8 w-8">
-                            <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="@user" />
-                            <AvatarFallback>U</AvatarFallback>
-                        </Avatar>
-                        <span className="sr-only">Toggle user menu</span>
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="bg-black/50 backdrop-blur-lg text-white border-white/20">
-                    <DropdownMenuItem className="focus:bg-white/20 focus:text-white">Profile</DropdownMenuItem>
-                    <DropdownMenuItem className="focus:bg-white/20 focus:text-white">Settings</DropdownMenuItem>
-                    <DropdownMenuItem className="focus:bg-white/20 focus:text-white">Logout</DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
+            <UserMenu />
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 overflow-auto">
           {children}
