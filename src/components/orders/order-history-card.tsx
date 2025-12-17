@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -6,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Calendar, Hash, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/context/language-provider';
 
 type Order = {
   id: string;
@@ -16,6 +18,7 @@ type Order = {
 };
 
 export function OrderHistoryCard({ order }: { order: Order }) {
+  const { t } = useLanguage();
   return (
     <Card className="bg-white/10 border-white/20 backdrop-blur-sm">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -50,10 +53,12 @@ export function OrderHistoryCard({ order }: { order: Order }) {
         <p className="text-xl font-bold text-primary">₹{order.total.toFixed(2)}</p>
         <Link href={`/orders/${order.id}`} passHref>
           <Button variant="ghost">
-            View Details <ArrowRight className="ml-2 h-4 w-4" />
+            {t.orders.viewDetails} <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </Link>
       </CardFooter>
     </Card>
   );
 }
+
+    

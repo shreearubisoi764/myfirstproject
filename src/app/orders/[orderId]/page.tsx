@@ -1,9 +1,14 @@
+
+'use client';
 import { GlassCard, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/glass-card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { PackageCheck, Calendar, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/context/language-provider';
+import { useEffect, useState } from 'react';
+
 
 // This is mock data. In a real app, you'd fetch this from a database.
 const getOrderDetails = async (orderId: string, searchParams: { [key: string]: string | string[] | undefined }) => {
@@ -54,16 +59,22 @@ const getOrderDetails = async (orderId: string, searchParams: { [key: string]: s
 };
 
 
-export default async function OrderDetailsPage({ params, searchParams }: { params: { orderId: string }, searchParams: { [key: string]: string | string[] | undefined } }) {
-    const order = await getOrderDetails(params.orderId, searchParams);
+export default function OrderDetailsPage({ params, searchParams }: { params: { orderId: string }, searchParams: { [key: string]: string | string[] | undefined } }) {
+    const { t } = useLanguage();
+    const [order, setOrder] = useState<any>(null);
+
+    useEffect(() => {
+        getOrderDetails(params.orderId, searchParams).then(setOrder);
+    }, [params.orderId, searchParams]);
+
 
     if (!order) {
         return (
             <div className="text-center">
-                <h1 className="text-2xl font-bold">Order not found</h1>
-                <p>We couldn't find the order you're looking for.</p>
+                <h1 className="text-2xl font-bold">{t.orderDetails.orderNotFound}</h1>
+                <p>{t.orderDetails.orderNotFoundDescription}</p>
                 <Link href="/orders">
-                    <Button className="mt-4">Back to Orders</Button>
+                    <Button className="mt-4">{t.orderDetails.backToOrders}</Button>
                 </Link>
             </div>
         )
@@ -75,7 +86,7 @@ export default async function OrderDetailsPage({ params, searchParams }: { param
                 <CardHeader>
                     <div className="flex justify-between items-center">
                         <div>
-                            <CardTitle className="text-2xl">Order Details</CardTitle>
+                            <CardTitle className="text-2xl">{t.orderDetails.title}</CardTitle>
                             <p className="font-mono text-sm text-primary">{order.id}</p>
                         </div>
                         <Badge
@@ -94,30 +105,30 @@ export default async function OrderDetailsPage({ params, searchParams }: { param
                         <div className="flex items-center gap-3">
                             <Calendar className="w-5 h-5 text-foreground/80" />
                             <div>
-                                <p className="font-semibold">Order Date</p>
+                                <p className="font-semibold">{t.orderDetails.orderDate}</p>
                                 <p className="text-foreground/80">{new Date(order.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
                             <PackageCheck className="w-5 h-5 text-foreground/80" />
                             <div>
-                                <p className="font-semibold">Payment Method</p>
+                                <p className="font-semibold">{t.orderDetails.paymentMethod}</p>
                                 <p className="text-foreground/80">{order.paymentMethod}</p>
                             </div>
                         </div>
                     </div>
 
                     <div>
-                        <h3 className="font-semibold mb-2 flex items-center gap-2"><MapPin className="w-5 h-5" /> Shipping Address</h3>
+                        <h3 className="font-semibold mb-2 flex items-center gap-2"><MapPin className="w-5 h-5" /> {t.orderDetails.shippingAddress}</h3>
                         <p className="text-foreground/80">{order.shippingAddress}</p>
                     </div>
 
                     <Separator className="bg-white/20" />
                     
                     <div>
-                        <h3 className="font-semibold mb-2">Order Summary</h3>
+                        <h3 className="font-semibold mb-2">{t.orderDetails.orderSummary}</h3>
                         <div className="space-y-2">
-                        {order.items.map((item) => (
+                        {order.items.map((item:any) => (
                             <div key={item.name} className="flex justify-between items-center">
                                 <p>{item.name} x {item.quantity}</p>
                                 <p>₹{item.price.toFixed(2)}</p>
@@ -125,7 +136,7 @@ export default async function OrderDetailsPage({ params, searchParams }: { param
                         ))}
                          <Separator className="bg-white/20" />
                          <div className="flex justify-between font-bold text-lg">
-                            <p>Total</p>
+                            <p>{t.orderDetails.total}</p>
                             <p>₹{order.total.toFixed(2)}</p>
                         </div>
                         </div>
@@ -133,10 +144,12 @@ export default async function OrderDetailsPage({ params, searchParams }: { param
                 </CardContent>
                  <CardFooter>
                     <Link href="/marketplace">
-                        <Button variant="outline" className="bg-transparent hover:bg-white/10">Continue Shopping</Button>
+                        <Button variant="outline" className="bg-transparent hover:bg-white/10">{t.orderDetails.continueShopping}</Button>
                     </Link>
                 </CardFooter>
             </GlassCard>
         </div>
     );
 }
+
+    

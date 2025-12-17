@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -9,6 +10,7 @@ import { assistExpertChatWithAIChatbot } from '@/ai/flows/assist-expert-chat-wit
 import { Send, Bot, User, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { GlassCard } from '../ui/glass-card';
+import { useLanguage } from '@/context/language-provider';
 
 type Message = {
   id: string;
@@ -19,8 +21,9 @@ type Message = {
 const userAvatar = "https://picsum.photos/seed/user2/100/100";
 
 export function ChatInterface() {
+  const { t } = useLanguage();
   const [messages, setMessages] = useState<Message[]>([
-    { id: '1', text: 'Hi there! I\'m your AI farming assistant. How can I help you today?', sender: 'ai' },
+    { id: '1', text: t.chat.initialMessage, sender: 'ai' },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -60,7 +63,7 @@ export function ChatInterface() {
       console.error('AI chat failed:', error);
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: 'Sorry, I had trouble connecting. Please try again.',
+        text: t.chat.connectionError,
         sender: 'ai',
       };
       setMessages(prev => [...prev, errorMessage]);
@@ -102,8 +105,8 @@ export function ChatInterface() {
           <Bot className="w-full h-full p-1.5 bg-primary/20 text-primary rounded-full" />
         </Avatar>
         <div className="ml-4">
-          <p className="font-semibold">AI Farming Assistant</p>
-          <p className="text-sm text-foreground/70">Online</p>
+          <p className="font-semibold">{t.chat.title}</p>
+          <p className="text-sm text-foreground/70">{t.chat.status}</p>
         </div>
       </div>
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
@@ -127,7 +130,7 @@ export function ChatInterface() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && !isLoading && handleSend()}
-            placeholder="Ask your AI assistant..."
+            placeholder={t.chat.placeholder}
             className="pr-12 rounded-full bg-white/30 placeholder:text-foreground/60"
             disabled={isLoading}
           />
@@ -145,3 +148,5 @@ export function ChatInterface() {
     </GlassCard>
   );
 }
+
+    

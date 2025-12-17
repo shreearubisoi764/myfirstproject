@@ -1,8 +1,12 @@
+
+'use client';
 import { DiagnosisForm } from '@/components/diagnose/diagnosis-form';
 import { GlassCard, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/glass-card';
+import { useLanguage } from '@/context/language-provider';
 import { Stethoscope } from 'lucide-react';
 
 export default function DiagnosePage() {
+  const { t } = useLanguage();
   return (
     <div className="max-w-2xl mx-auto">
       <GlassCard>
@@ -10,8 +14,8 @@ export default function DiagnosePage() {
           <div className="flex items-center gap-4">
             <Stethoscope className="w-8 h-8 text-primary" />
             <div>
-              <CardTitle className="text-2xl">AI Crop Disease Diagnosis</CardTitle>
-              <CardDescription>Upload a photo of the affected crop to get a diagnosis and treatment suggestions.</CardDescription>
+              <CardTitle className="text-2xl">{t.diagnose.title}</CardTitle>
+              <CardDescription>{t.diagnose.description}</CardDescription>
             </div>
           </div>
         </CardHeader>
@@ -22,3 +26,5 @@ export default function DiagnosePage() {
     </div>
   );
 }
+
+    

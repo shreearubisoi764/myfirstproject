@@ -1,20 +1,26 @@
+
+'use client';
+
 import { GlassCard, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/glass-card';
 import { Settings as SettingsIcon, User, History, Languages, Bell, HelpCircle, WifiOff, ChevronRight } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import React from 'react';
-
-const settingsItems = [
-    { icon: User, title: 'Farm Details', description: 'Update your farm information and profile.', href: '#' },
-    { icon: History, title: 'Crop History', description: 'View your past crop cycles and performance.', href: '#' },
-    { icon: Languages, title: 'Language', description: 'Change the application language.', href: '#' },
-    { icon: Bell, title: 'Notifications', description: 'Manage your alert preferences.', href: '#' },
-    { icon: WifiOff, title: 'Offline Mode', description: 'Manage offline data and settings.', href: '#' },
-    { icon: HelpCircle, title: 'Help & Support', description: 'Get help and contact support.', href: '#' },
-]
+import { useLanguage } from '@/context/language-provider';
 
 export default function SettingsPage() {
+  const { t } = useLanguage();
+
+  const settingsItems = [
+    { icon: User, title: t.settings.farmDetails.title, description: t.settings.farmDetails.description, href: '#' },
+    { icon: History, title: t.settings.cropHistory.title, description: t.settings.cropHistory.description, href: '#' },
+    { icon: Languages, title: t.settings.language.title, description: t.settings.language.description, href: '#' },
+    { icon: Bell, title: t.settings.notifications.title, description: t.settings.notifications.description, href: '#' },
+    { icon: WifiOff, title: t.settings.offlineMode.title, description: t.settings.offlineMode.description, href: '#' },
+    { icon: HelpCircle, title: t.settings.help.title, description: t.settings.help.description, href: '#' },
+  ]
+
   return (
     <div className="max-w-4xl mx-auto">
       <GlassCard>
@@ -22,8 +28,8 @@ export default function SettingsPage() {
           <div className="flex items-center gap-4">
             <SettingsIcon className="w-8 h-8 text-primary" />
             <div>
-              <CardTitle className="text-2xl">Settings</CardTitle>
-              <CardDescription>Manage your account and application preferences.</CardDescription>
+              <CardTitle className="text-2xl">{t.settings.title}</CardTitle>
+              <CardDescription>{t.settings.description}</CardDescription>
             </div>
           </div>
         </CardHeader>
@@ -52,3 +58,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -11,16 +12,17 @@ import { useToast } from '@/hooks/use-toast';
 import { DiagnoseCropDiseaseOutput, diagnoseCropDisease } from '@/ai/flows/ai-diagnose-crop-disease';
 import { Loader2, Leaf, ShieldCheck, TestTube2 } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
-
-const formSchema = z.object({
-  image: z.any()
-    .refine(files => files?.length === 1, 'Image is required.')
-    .refine(files => files?.[0]?.type.startsWith('image/'), 'Only image files are accepted.'),
-});
-
-type FormValues = z.infer<typeof formSchema>;
+import { useLanguage } from '@/context/language-provider';
 
 export function DiagnosisForm() {
+  const { t } = useLanguage();
+  const formSchema = z.object({
+    image: z.any()
+      .refine(files => files?.length === 1, t.diagnose.imageRequired)
+      .refine(files => files?.[0]?.type.startsWith('image/'), t.diagnose.onlyImages),
+  });
+  type FormValues = z.infer<typeof formSchema>;
+
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<DiagnoseCropDiseaseOutput | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -46,8 +48,8 @@ export function DiagnosisForm() {
         console.error('Diagnosis failed:', error);
         toast({
           variant: 'destructive',
-          title: 'Diagnosis Failed',
-          description: 'Could not analyze the image. Please try again.',
+          title: t.diagnose.diagnosisFailed,
+          description: t.diagnose.couldNotAnalyze,
         });
       } finally {
         setIsLoading(false);
@@ -58,8 +60,8 @@ export function DiagnosisForm() {
         console.error('File reading failed');
         toast({
           variant: 'destructive',
-          title: 'File Error',
-          description: 'Could not read the image file. Please try a different one.',
+          title: t.diagnose.fileError,
+          description: t.diagnose.couldNotRead,
         });
         setIsLoading(false);
     }
@@ -96,7 +98,7 @@ export function DiagnosisForm() {
         </div>
         )}
         <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Analyzing...</> : 'Diagnose Crop'}
+            {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t.diagnose.analyzing}</> : t.diagnose.diagnoseCrop}
         </Button>
       </form>
 
@@ -108,7 +110,7 @@ export function DiagnosisForm() {
                 <AlertDescription className="space-y-2">
                     <div className="flex items-center gap-2">
                         <ShieldCheck className="h-4 w-4" />
-                        <span>Confidence:</span>
+                        <span>{t.diagnose.confidence}</span>
                         <div className="flex-1">
                             <Progress value={result.confidence * 100} className="h-2"/>
                         </div>
@@ -118,7 +120,7 @@ export function DiagnosisForm() {
             </Alert>
             <Alert className="bg-white/20">
                 <TestTube2 className="h-4 w-4" />
-                <AlertTitle className="font-semibold">Treatment Suggestion</AlertTitle>
+                <AlertTitle className="font-semibold">{t.diagnose.treatmentSuggestion}</AlertTitle>
                 <AlertDescription>
                     {result.treatment}
                 </AlertDescription>
@@ -128,3 +130,5 @@ export function DiagnosisForm() {
     </div>
   );
 }
+
+    

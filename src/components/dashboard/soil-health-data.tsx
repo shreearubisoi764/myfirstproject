@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useEffect } from 'react';
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
@@ -88,9 +89,11 @@ export function SoilHealthData({ location }: { location: string }) {
                 </ResponsiveContainer>
             </ChartContainer>
         ) : (
-            <div className="text-center text-foreground/70">Could not load soil data.</div>
+            <div className="text-center text-foreground/70">{t.dashboard.soilHealth.couldNotLoad}</div>
         )}
       </CardContent>
     </GlassCard>
   );
 }
+
+    

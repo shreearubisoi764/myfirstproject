@@ -1,5 +1,9 @@
+
+'use client';
+
 import { OrderHistoryCard } from '@/components/orders/order-history-card';
 import { GlassCard, CardHeader, CardTitle, CardContent } from '@/components/ui/glass-card';
+import { useLanguage } from '@/context/language-provider';
 import { ShoppingBag } from 'lucide-react';
 
 // Mock data for past orders
@@ -25,6 +29,7 @@ const pastOrders = [
 ];
 
 export default function OrdersPage() {
+  const { t } = useLanguage();
   return (
     <div className="max-w-4xl mx-auto">
       <GlassCard>
@@ -32,8 +37,8 @@ export default function OrdersPage() {
           <div className="flex items-center gap-4">
             <ShoppingBag className="w-8 h-8 text-primary" />
             <div>
-              <CardTitle className="text-2xl">My Orders</CardTitle>
-              <p className="text-foreground/70">View your past orders and their status.</p>
+              <CardTitle className="text-2xl">{t.orders.title}</CardTitle>
+              <p className="text-foreground/70">{t.orders.description}</p>
             </div>
           </div>
         </CardHeader>
@@ -48,3 +53,5 @@ export default function OrdersPage() {
     </div>
   );
 }
+
+    

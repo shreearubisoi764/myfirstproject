@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -78,9 +79,11 @@ export function CropHealthTracker({ location }: { location: string }) {
             </div>
           </div>
         ) : (
-          <div className="text-center text-foreground/70">Could not load timeline data.</div>
+          <div className="text-center text-foreground/70">{t.dashboard.cropHealth.couldNotLoad}</div>
         )}
       </CardContent>
     </GlassCard>
   );
 }
+
+    

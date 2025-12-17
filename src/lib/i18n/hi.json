@@ -1,52 +1,69 @@
+
 {
   "nav": {
     "dashboard": "डैशबोर्ड",
     "diagnose": "निदान",
     "chat": "विशेषज्ञ वार्ता",
     "marketplace": "बाज़ार",
-    "settings": "सेटिंग्स"
+    "settings": "सेटिंग्स",
+    "orders": "मेरे आदेश"
   },
   "language": "भाषा",
+  "auth": {
+    "loginTitle": "स्प्राउटिफाई",
+    "loginDescription": "अपने खाते तक पहुंचने के लिए अपनी क्रेडेंशियल दर्ज करें",
+    "emailLabel": "ईमेल",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "पासवर्ड",
+    "passwordPlaceholder": "******",
+    "loginButton": "लॉग इन करें",
+    "pleaseWait": "कृपया प्रतीक्षा करें",
+    "signingIn": "साइन इन हो रहा है...",
+    "signingInDescription": "आपको शीघ्र ही रीडायरेक्ट कर दिया जाएगा।",
+    "loginFailed": "लॉगिन विफल",
+    "unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+    "tryAgain": "कृपया पुन: प्रयास करें।",
+    "noAccount": "खाता नहीं है?",
+    "signUp": "साइन अप करें",
+    "signupTitle": "स्प्राउटिफाई",
+    "signupDescription": "शुरू करने के लिए अपना खाता बनाएं",
+    "userTypeLabel": "मैं एक...",
+    "userTypePlaceholder": "अपनी भूमिका चुनें",
+    "userTypeFarmer": "किसान",
+    "userTypeSupplier": "आपूर्तिकर्ता",
+    "userTypeExpert": "विशेषज्ञ",
+    "signupButton": "साइन अप करें",
+    "creatingAccount": "खाता बनाया जा रहा है...",
+    "accountCreated": "खाता बन गया!",
+    "accountCreatedDescription": "आपको आपके डैशबोर्ड पर रीडायरेक्ट कर दिया जाएगा।",
+    "signUpFailed": "साइन अप विफल",
+    "haveAccount": "पहले से ही एक खाता है?",
+    "logIn": "लॉग इन करें"
+  },
   "dashboard": {
     "weather": {
       "title": "मौसम पूर्वानुमान",
-      "location": "पुणे, भारत",
+      "change": "बदलें",
+      "changeLocationTitle": "स्थान बदलें",
+      "changeLocationDescription": "मौसम का पूर्वानुमान देखने के लिए एक नया स्थान दर्ज करें।",
+      "locationLabel": "स्थान",
+      "locationPlaceholder": "उदा. मुंबई, भारत",
+      "updateLocationButton": "स्थान अपडेट करें",
+      "loading": "लोड हो रहा है...",
       "frostAlert": "आज रात पाला पड़ने की चेतावनी",
-      "clearSky": "साफ आसमान",
       "feelsLike": "महसूस हो रहा है",
       "hourlyForecast": "प्रति घंटा पूर्वानुमान",
       "fiveDayForecast": "5-दिवसीय पूर्वानुमान",
-      "days": {
-        "mon": "सोम",
-        "tue": "मंगल",
-        "wed": "बुध",
-        "thu": "गुरु",
-        "fri": "शुक्र"
-      }
+      "apiError": "एपीआई त्रुटि",
+      "couldNotLoadWeather": "मौसम डेटा लोड नहीं हो सका। कृपया अपनी एपीआई कुंजी और स्थान की जांच करें।"
     },
     "cropHealth": {
-      "title": "फसल स्वास्थ्य समयरेखा: गेहूं",
-      "events": {
-        "sowing": {
-          "title": "बुवाई",
-          "description": "उच्च उपज वाले गेहूं के बीज लगाए गए।"
-        },
-        "fertilizer": {
-          "title": "उर्वरक",
-          "description": "नाइट्रोजन उर्वरक का पहला दौर लागू किया गया।"
-        },
-        "pesticide": {
-          "title": "कीटनाशक",
-          "description": "आम कीटों के लिए छिड़काव किया गया।"
-        },
-        "harvest": {
-          "title": "कटाई",
-          "description": "कटाई निर्धारित है, अपेक्षित उपज अधिक है।"
-        }
-      }
+      "title": "फसल स्वास्थ्य समयरेखा",
+      "couldNotLoad": "समयरेखा डेटा लोड नहीं हो सका।"
     },
     "soilHealth": {
       "title": "मृदा स्वास्थ्य",
+      "couldNotLoad": "मृदा डेटा लोड नहीं हो सका।",
       "metrics": {
         "ph": "पीएच",
         "moisture": "नमी (%)",
@@ -55,5 +72,99 @@
         "potassium": "पोटेशियम (किग्रा/हेक्टेयर)"
       }
     }
+  },
+  "diagnose": {
+    "title": "एआई फसल रोग निदान",
+    "description": "निदान और उपचार सुझाव प्राप्त करने के लिए प्रभावित फसल की एक तस्वीर अपलोड करें।",
+    "imageRequired": "छवि आवश्यक है।",
+    "onlyImages": "केवल छवि फ़ाइलें स्वीकार की जाती हैं।",
+    "analyzing": "विश्लेषण हो रहा है...",
+    "diagnoseCrop": "फसल का निदान करें",
+    "diagnosisFailed": "निदान विफल",
+    "couldNotAnalyze": "छवि का विश्लेषण नहीं किया जा सका। कृपया पुन: प्रयास करें।",
+    "fileError": "फ़ाइल त्रुटि",
+    "couldNotRead": "छवि फ़ाइल को पढ़ा नहीं जा सका। कृपया एक अलग प्रयास करें।",
+    "confidence": "आत्मविश्वास:",
+    "treatmentSuggestion": "उपचार सुझाव"
+  },
+  "chat": {
+    "initialMessage": "नमस्ते! मैं आपका एआई खेती सहायक हूँ। मैं आज आपकी कैसे मदद कर सकता हूँ?",
+    "title": "एआई खेती सहायक",
+    "status": "ऑनलाइन",
+    "placeholder": "अपने एआई सहायक से पूछें...",
+    "connectionError": "क्षमा करें, मुझे कनेक्ट करने में समस्या हुई। कृपया पुन: प्रयास करें।"
+  },
+  "marketplace": {
+    "buyNow": "यूपीआई से अभी खरीदें"
+  },
+  "payment": {
+    "title": "अपना भुगतान पूरा करें",
+    "scanQr": "किसी भी यूपीआई ऐप से क्यूआर कोड स्कैन करें",
+    "waiting": "भुगतान की प्रतीक्षा में...",
+    "success": "भुगतान सफल!",
+    "cancel": "भुगतान रद्द करें",
+    "loading": "लोड हो रहा है...",
+    "paymentSuccessfulToast": "भुगतान सफल!",
+    "orderPlacedToast": "{productName} के लिए आपका ऑर्डर दिया गया है। ऑर्डर आईडी: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "आदेश की पुष्टि हुई!",
+    "thankYou": "आपकी खरीद के लिए धन्यवाद।",
+    "orderId": "आदेश आईडी:",
+    "item": "वस्तु:",
+    "viewOrderDetails": "आदेश विवरण देखें",
+    "continueShopping": "खरीदारी जारी रखें",
+    "loading": "लोड हो रहा है..."
+  },
+  "orderDetails": {
+    "title": "आदेश विवरण",
+    "orderNotFound": "आदेश नहीं मिला",
+    "orderNotFoundDescription": "आप जिस आदेश की तलाश कर रहे हैं, वह हमें नहीं मिला।",
+    "backToOrders": "आदेशों पर वापस जाएं",
+    "orderDate": "आदेश तिथि",
+    "paymentMethod": "भुगतान विधि",
+    "shippingAddress": "शिपिंग पता",
+    "orderSummary": "आदेश सारांश",
+    "total": "कुल",
+    "continueShopping": "खरीदारी जारी रखें"
+  },
+  "orders": {
+    "title": "मेरे आदेश",
+    "description": "अपने पिछले आदेश और उनकी स्थिति देखें।",
+    "viewDetails": "विवरण देखें"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "description": "अपने खाते और एप्लिकेशन प्राथमिकताओं का प्रबंधन करें।",
+    "farmDetails": {
+      "title": "खेत का विवरण",
+      "description": "अपनी खेत की जानकारी और प्रोफाइल अपडेट करें।"
+    },
+    "cropHistory": {
+      "title": "फसल इतिहास",
+      "description": "अपने पिछले फसल चक्र और प्रदर्शन देखें।"
+    },
+    "language": {
+      "title": "भाषा",
+      "description": "एप्लिकेशन की भाषा बदलें।"
+    },
+    "notifications": {
+      "title": "सूचनाएं",
+      "description": "अपनी चेतावनी प्राथमिकताएं प्रबंधित करें।"
+    },
+    "offlineMode": {
+      "title": "ऑफ़लाइन मोड",
+      "description": "ऑफ़लाइन डेटा और सेटिंग्स प्रबंधित करें।"
+    },
+    "help": {
+      "title": "सहायता और समर्थन",
+      "description": "सहायता प्राप्त करें और समर्थन से संपर्क करें।"
+    }
+  },
+  "userMenu": {
+    "profile": "प्रोफ़ाइल",
+    "logout": "लॉग आउट"
   }
 }
+
+    

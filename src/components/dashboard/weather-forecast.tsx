@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -48,13 +49,13 @@ export function WeatherForecast({ location, onLocationChange }: { location: stri
         setWeatherData(data);
       } catch (e: any) {
         console.error("Failed to fetch weather data:", e);
-        setError(e.message || "Could not load weather data. Please check your API key and location.");
+        setError(e.message || t.dashboard.weather.couldNotLoadWeather);
       } finally {
         setIsLoading(false);
       }
     };
     fetchWeather();
-  }, [location]);
+  }, [location, t.dashboard.weather.couldNotLoadWeather]);
 
   useEffect(() => {
     const fetchSuggestions = async () => {
@@ -162,19 +163,19 @@ export function WeatherForecast({ location, onLocationChange }: { location: stri
           <CardTitle className="text-xl">{t.dashboard.weather.title} - {location}</CardTitle>
           <Dialog open={isDialogOpen} onOpenChange={(open) => { setSuggestions([]); setTempLocation(location); setIsDialogOpen(open); }}>
             <DialogTrigger asChild>
-              <Button variant="ghost" size="sm">Change</Button>
+              <Button variant="ghost" size="sm">{t.dashboard.weather.change}</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px] bg-black/50 backdrop-blur-lg border-white/30 text-white">
               <DialogHeader>
-                <DialogTitle>Change Location</DialogTitle>
+                <DialogTitle>{t.dashboard.weather.changeLocationTitle}</DialogTitle>
                 <DialogDescription>
-                  Enter a new location to see the weather forecast.
+                  {t.dashboard.weather.changeLocationDescription}
                 </DialogDescription>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="location" className="text-right">
-                    Location
+                    {t.dashboard.weather.locationLabel}
                   </Label>
                   <div className="col-span-3 relative">
                     <Input
@@ -182,13 +183,13 @@ export function WeatherForecast({ location, onLocationChange }: { location: stri
                         value={tempLocation}
                         onChange={(e) => setTempLocation(e.target.value)}
                         className="bg-white/20 border-white/30"
-                        placeholder="e.g. Mumbai, India"
+                        placeholder={t.dashboard.weather.locationPlaceholder}
                         autoComplete="off"
                         onKeyDown={(e) => e.key === 'Enter' && handleLocationChange()}
                     />
                      { (isSuggestionLoading || suggestions.length > 0) && (
                         <div className="absolute top-full mt-2 w-full bg-background/80 backdrop-blur-md border border-white/20 rounded-md shadow-lg z-10">
-                            {isSuggestionLoading && <div className="p-2 text-sm text-center">Loading...</div>}
+                            {isSuggestionLoading && <div className="p-2 text-sm text-center">{t.dashboard.weather.loading}</div>}
                             {!isSuggestionLoading && suggestions.map(suggestion => (
                                 <div 
                                     key={suggestion.id} 
@@ -204,7 +205,7 @@ export function WeatherForecast({ location, onLocationChange }: { location: stri
                 </div>
               </div>
               <DialogFooter>
-                <Button onClick={handleLocationChange}>Update Location</Button>
+                <Button onClick={handleLocationChange}>{t.dashboard.weather.updateLocationButton}</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -224,7 +225,7 @@ export function WeatherForecast({ location, onLocationChange }: { location: stri
         {error && (
              <Alert variant="destructive">
                 <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>API Error</AlertTitle>
+                <AlertTitle>{t.dashboard.weather.apiError}</AlertTitle>
                 <AlertDescription>
                     {error}
                 </AlertDescription>
@@ -240,3 +241,5 @@ export function WeatherForecast({ location, onLocationChange }: { location: stri
     </GlassCard>
   );
 }
+
+    

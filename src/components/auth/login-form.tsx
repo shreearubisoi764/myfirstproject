@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -20,6 +21,7 @@ import { Leaf, Loader2 } from 'lucide-react';
 import { initiateEmailSignIn, useAuth } from '@/firebase';
 import { FirebaseError } from 'firebase/app';
 import Link from 'next/link';
+import { useLanguage } from '@/context/language-provider';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -30,6 +32,7 @@ export function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const auth = useAuth();
+  const { t } = useLanguage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,21 +49,21 @@ export function LoginForm() {
       // The auth state change will be handled by the onAuthStateChanged listener in FirebaseProvider
       // which will then redirect the user. We can show a toast in the meantime.
       toast({
-        title: 'Signing In...',
-        description: 'You will be redirected shortly.',
+        title: t.auth.signingIn,
+        description: t.auth.signingInDescription,
       });
     } catch (error) {
       if (error instanceof FirebaseError) {
         toast({
           variant: 'destructive',
-          title: 'Login Failed',
+          title: t.auth.loginFailed,
           description: error.message,
         });
       } else {
          toast({
           variant: 'destructive',
-          title: 'An unexpected error occurred',
-          description: 'Please try again.',
+          title: t.auth.unexpectedError,
+          description: t.auth.tryAgain,
         });
       }
       setIsLoading(false);
@@ -72,9 +75,9 @@ export function LoginForm() {
       <CardHeader className="text-center">
         <div className="flex justify-center items-center gap-3 mb-4">
             <Leaf className="h-8 w-8 text-primary" />
-            <CardTitle className="text-3xl font-bold">Sproutify</CardTitle>
+            <CardTitle className="text-3xl font-bold">{t.auth.loginTitle}</CardTitle>
         </div>
-        <CardDescription>Enter your credentials to access your account</CardDescription>
+        <CardDescription>{t.auth.loginDescription}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -84,9 +87,9 @@ export function LoginForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t.auth.emailLabel}</FormLabel>
                   <FormControl>
-                    <Input placeholder="farmer@example.com" {...field} />
+                    <Input placeholder={t.auth.emailPlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -97,9 +100,9 @@ export function LoginForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t.auth.passwordLabel}</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="******" {...field} />
+                    <Input type="password" placeholder={t.auth.passwordPlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -109,21 +112,23 @@ export function LoginForm() {
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Please wait
+                  {t.auth.pleaseWait}
                 </>
               ) : (
-                'Login'
+                t.auth.loginButton
               )}
             </Button>
           </form>
         </Form>
       </CardContent>
       <CardFooter className="flex justify-center text-sm">
-        <p>Don't have an account?&nbsp;</p>
+        <p>{t.auth.noAccount}&nbsp;</p>
         <Link href="/signup" className="text-primary hover:underline">
-          Sign up
+          {t.auth.signUp}
         </Link>
       </CardFooter>
     </GlassCard>
   );
 }
+
+    

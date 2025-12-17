@@ -1,52 +1,69 @@
+
 {
   "nav": {
     "dashboard": "Dashboard",
     "diagnose": "Diagnose",
     "chat": "Expert Chat",
     "marketplace": "Marketplace",
-    "settings": "Settings"
+    "settings": "Settings",
+    "orders": "My Orders"
   },
   "language": "Language",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "Enter your credentials to access your account",
+    "emailLabel": "Email",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "******",
+    "loginButton": "Login",
+    "pleaseWait": "Please wait",
+    "signingIn": "Signing In...",
+    "signingInDescription": "You will be redirected shortly.",
+    "loginFailed": "Login Failed",
+    "unexpectedError": "An unexpected error occurred",
+    "tryAgain": "Please try again.",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "signupTitle": "Sproutify",
+    "signupDescription": "Create your account to get started",
+    "userTypeLabel": "I am a...",
+    "userTypePlaceholder": "Select your role",
+    "userTypeFarmer": "Farmer",
+    "userTypeSupplier": "Supplier",
+    "userTypeExpert": "Expert",
+    "signupButton": "Sign Up",
+    "creatingAccount": "Creating Account...",
+    "accountCreated": "Account Created!",
+    "accountCreatedDescription": "You will be redirected to your dashboard.",
+    "signUpFailed": "Sign Up Failed",
+    "haveAccount": "Already have an account?",
+    "logIn": "Log in"
+  },
   "dashboard": {
     "weather": {
       "title": "Weather Forecast",
-      "location": "Pune, India",
+      "change": "Change",
+      "changeLocationTitle": "Change Location",
+      "changeLocationDescription": "Enter a new location to see the weather forecast.",
+      "locationLabel": "Location",
+      "locationPlaceholder": "e.g. Mumbai, India",
+      "updateLocationButton": "Update Location",
+      "loading": "Loading...",
       "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
       "feelsLike": "Feels like",
       "hourlyForecast": "Hourly Forecast",
       "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "apiError": "API Error",
+      "couldNotLoadWeather": "Could not load weather data. Please check your API key and location."
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "Crop Health Timeline",
+      "couldNotLoad": "Could not load timeline data."
     },
     "soilHealth": {
       "title": "Soil Health",
+      "couldNotLoad": "Could not load soil data.",
       "metrics": {
         "ph": "pH",
         "moisture": "Moisture (%)",
@@ -55,5 +72,99 @@
         "potassium": "Potassium (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI Crop Disease Diagnosis",
+    "description": "Upload a photo of the affected crop to get a diagnosis and treatment suggestions.",
+    "imageRequired": "Image is required.",
+    "onlyImages": "Only image files are accepted.",
+    "analyzing": "Analyzing...",
+    "diagnoseCrop": "Diagnose Crop",
+    "diagnosisFailed": "Diagnosis Failed",
+    "couldNotAnalyze": "Could not analyze the image. Please try again.",
+    "fileError": "File Error",
+    "couldNotRead": "Could not read the image file. Please try a different one.",
+    "confidence": "Confidence:",
+    "treatmentSuggestion": "Treatment Suggestion"
+  },
+  "chat": {
+    "initialMessage": "Hi there! I'm your AI farming assistant. How can I help you today?",
+    "title": "AI Farming Assistant",
+    "status": "Online",
+    "placeholder": "Ask your AI assistant...",
+    "connectionError": "Sorry, I had trouble connecting. Please try again."
+  },
+  "marketplace": {
+    "buyNow": "Buy Now with UPI"
+  },
+  "payment": {
+    "title": "Complete Your Payment",
+    "scanQr": "Scan the QR code with any UPI app",
+    "waiting": "Waiting for payment...",
+    "success": "Payment Successful!",
+    "cancel": "Cancel Payment",
+    "loading": "Loading...",
+    "paymentSuccessfulToast": "Payment Successful!",
+    "orderPlacedToast": "Your order for {productName} has been placed. Order ID: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "Order Confirmed!",
+    "thankYou": "Thank you for your purchase.",
+    "orderId": "Order ID:",
+    "item": "Item:",
+    "viewOrderDetails": "View Order Details",
+    "continueShopping": "Continue Shopping",
+    "loading": "Loading..."
+  },
+  "orderDetails": {
+    "title": "Order Details",
+    "orderNotFound": "Order not found",
+    "orderNotFoundDescription": "We couldn't find the order you're looking for.",
+    "backToOrders": "Back to Orders",
+    "orderDate": "Order Date",
+    "paymentMethod": "Payment Method",
+    "shippingAddress": "Shipping Address",
+    "orderSummary": "Order Summary",
+    "total": "Total",
+    "continueShopping": "Continue Shopping"
+  },
+  "orders": {
+    "title": "My Orders",
+    "description": "View your past orders and their status.",
+    "viewDetails": "View Details"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your account and application preferences.",
+    "farmDetails": {
+      "title": "Farm Details",
+      "description": "Update your farm information and profile."
+    },
+    "cropHistory": {
+      "title": "Crop History",
+      "description": "View your past crop cycles and performance."
+    },
+    "language": {
+      "title": "Language",
+      "description": "Change the application language."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Manage your alert preferences."
+    },
+    "offlineMode": {
+      "title": "Offline Mode",
+      "description": "Manage offline data and settings."
+    },
+    "help": {
+      "title": "Help & Support",
+      "description": "Get help and contact support."
+    }
+  },
+  "userMenu": {
+    "profile": "Profile",
+    "logout": "Logout"
   }
 }
+
+    

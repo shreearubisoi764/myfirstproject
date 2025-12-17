@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -46,6 +47,7 @@ const navItems = [
   { href: '/diagnose', labelKey: 'diagnose', icon: Stethoscope },
   { href: '/chat', labelKey: 'chat', icon: MessagesSquare },
   { href: '/marketplace', labelKey: 'marketplace', icon: Store },
+  { href: '/orders', labelKey: 'orders', icon: ShoppingBag },
   { href: '/settings', labelKey: 'settings', icon: Settings },
 ];
 
@@ -87,6 +89,7 @@ function UserMenu() {
     const { user } = useUser();
     const auth = useAuth();
     const router = useRouter();
+    const { t } = useLanguage();
 
     const handleLogout = async () => {
         await auth.signOut();
@@ -95,7 +98,7 @@ function UserMenu() {
 
     if (!user) {
         return (
-             <Button variant="outline" onClick={() => router.push('/login')}>Login</Button>
+             <Button variant="outline" onClick={() => router.push('/login')}>{t.auth.loginButton}</Button>
         );
     }
     
@@ -113,16 +116,16 @@ function UserMenu() {
             <DropdownMenuContent align="end" className="bg-black/50 backdrop-blur-lg text-white border-white/20">
                 <DropdownMenuItem className="focus:bg-white/20 focus:text-white" onClick={() => router.push('/settings')}>
                     <UserIcon className="mr-2 h-4 w-4" />
-                    <span>Profile</span>
+                    <span>{t.userMenu.profile}</span>
                 </DropdownMenuItem>
                  <DropdownMenuItem className="focus:bg-white/20 focus:text-white" onClick={() => router.push('/orders')}>
                     <ShoppingBag className="mr-2 h-4 w-4" />
-                    <span>My Orders</span>
+                    <span>{t.nav.orders}</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="bg-white/20" />
                 <DropdownMenuItem onClick={handleLogout} className="focus:bg-destructive/50 focus:text-white">
                     <LogOut className="mr-2 h-4 w-4" />
-                    <span>Logout</span>
+                    <span>{t.userMenu.logout}</span>
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
@@ -226,3 +229,5 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+
+    

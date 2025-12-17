@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -6,6 +7,7 @@ import { GlassCard, CardContent, CardFooter, CardHeader, CardTitle } from '@/com
 import { Banknote } from 'lucide-react';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { useRouter } from 'next/navigation';
+import { useLanguage } from '@/context/language-provider';
 
 type Product = {
     id: string;
@@ -16,6 +18,7 @@ type Product = {
 
 export function ProductCard({ product }: { product: Product }) {
   const router = useRouter();
+  const { t } = useLanguage();
 
   const handleBuyNow = () => {
     // Redirect to a dedicated payment page with product info in query params
@@ -47,9 +50,11 @@ export function ProductCard({ product }: { product: Product }) {
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button className="w-full" onClick={handleBuyNow}>
-          <Banknote className="mr-2 h-4 w-4" /> Buy Now with UPI
+          <Banknote className="mr-2 h-4 w-4" /> {t.marketplace.buyNow}
         </Button>
       </CardFooter>
     </GlassCard>
   );
 }
+
+    

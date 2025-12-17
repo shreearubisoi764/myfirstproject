@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Suspense } from 'react';
@@ -6,10 +7,12 @@ import { GlassCard, CardHeader, CardTitle, CardContent, CardFooter } from '@/com
 import { Button } from '@/components/ui/button';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { useLanguage } from '@/context/language-provider';
 
 function OrderConfirmationContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
+    const { t } = useLanguage();
 
     const orderId = searchParams.get('orderId');
     const productName = searchParams.get('name');
@@ -32,14 +35,14 @@ function OrderConfirmationContent() {
                     <div className="flex justify-center items-center mb-4">
                         <CheckCircle className="w-16 h-16 text-green-500" />
                     </div>
-                    <CardTitle className="text-2xl">Order Confirmed!</CardTitle>
+                    <CardTitle className="text-2xl">{t.orderConfirmation.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 text-left">
-                    <p className="text-center">Thank you for your purchase.</p>
+                    <p className="text-center">{t.orderConfirmation.thankYou}</p>
                     <div className="border-t border-white/20 pt-4">
-                        <p className="font-semibold">Order ID: <span className="font-mono text-primary">{orderId}</span></p>
+                        <p className="font-semibold">{t.orderConfirmation.orderId} <span className="font-mono text-primary">{orderId}</span></p>
                         <div className="mt-2">
-                            <h4 className="font-semibold">Item:</h4>
+                            <h4 className="font-semibold">{t.orderConfirmation.item}</h4>
                             <div className="flex justify-between">
                                 <span>{productName}</span>
                                 <span>₹{productPrice}</span>
@@ -50,11 +53,11 @@ function OrderConfirmationContent() {
                 <CardFooter className="flex-col space-y-4">
                     <Link href={viewOrderDetailsUrl} passHref className="w-full">
                          <Button className="w-full">
-                            View Order Details <ArrowRight className="ml-2 h-4 w-4" />
+                            {t.orderConfirmation.viewOrderDetails} <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                     </Link>
                     <Button variant="ghost" onClick={() => router.push('/marketplace')}>
-                        Continue Shopping
+                        {t.orderConfirmation.continueShopping}
                     </Button>
                 </CardFooter>
             </GlassCard>
@@ -63,9 +66,12 @@ function OrderConfirmationContent() {
 }
 
 export default function OrderConfirmationPage() {
+    const { t } = useLanguage();
     return (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<div>{t.orderConfirmation.loading}</div>}>
             <OrderConfirmationContent />
         </Suspense>
     )
 }
+
+    

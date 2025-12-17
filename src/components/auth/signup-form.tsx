@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -30,6 +31,7 @@ import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, serverTimestamp } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { useLanguage } from '@/context/language-provider';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -45,6 +47,7 @@ export function SignupForm() {
   const auth = useAuth();
   const firestore = useFirestore();
   const router = useRouter();
+  const { t } = useLanguage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -70,8 +73,8 @@ export function SignupForm() {
             setDocumentNonBlocking(userProfileRef, profileData, { merge: true });
             
             toast({
-              title: 'Account Created!',
-              description: 'You will be redirected to your dashboard.',
+              title: t.auth.accountCreated,
+              description: t.auth.accountCreatedDescription,
             });
             // The onAuthStateChanged listener in AppShell will handle the redirect.
         }
@@ -80,14 +83,14 @@ export function SignupForm() {
         if (error instanceof FirebaseError) {
             toast({
               variant: 'destructive',
-              title: 'Sign Up Failed',
+              title: t.auth.signUpFailed,
               description: error.message,
             });
           } else {
              toast({
               variant: 'destructive',
-              title: 'An unexpected error occurred',
-              description: 'Please try again.',
+              title: t.auth.unexpectedError,
+              description: t.auth.tryAgain,
             });
           }
       })
@@ -101,9 +104,9 @@ export function SignupForm() {
       <CardHeader className="text-center">
         <div className="flex justify-center items-center gap-3 mb-4">
             <Leaf className="h-8 w-8 text-primary" />
-            <CardTitle className="text-3xl font-bold">Sproutify</CardTitle>
+            <CardTitle className="text-3xl font-bold">{t.auth.signupTitle}</CardTitle>
         </div>
-        <CardDescription>Create your account to get started</CardDescription>
+        <CardDescription>{t.auth.signupDescription}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -113,9 +116,9 @@ export function SignupForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t.auth.emailLabel}</FormLabel>
                   <FormControl>
-                    <Input placeholder="farmer@example.com" {...field} />
+                    <Input placeholder={t.auth.emailPlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -126,9 +129,9 @@ export function SignupForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t.auth.passwordLabel}</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="******" {...field} />
+                    <Input type="password" placeholder={t.auth.passwordPlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -139,17 +142,17 @@ export function SignupForm() {
               name="userType"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>I am a...</FormLabel>
+                  <FormLabel>{t.auth.userTypeLabel}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select your role" />
+                        <SelectValue placeholder={t.auth.userTypePlaceholder} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="Farmer">Farmer</SelectItem>
-                      <SelectItem value="Supplier">Supplier</SelectItem>
-                      <SelectItem value="Expert">Expert</SelectItem>
+                      <SelectItem value="Farmer">{t.auth.userTypeFarmer}</SelectItem>
+                      <SelectItem value="Supplier">{t.auth.userTypeSupplier}</SelectItem>
+                      <SelectItem value="Expert">{t.auth.userTypeExpert}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -160,21 +163,23 @@ export function SignupForm() {
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Creating Account...
+                  {t.auth.creatingAccount}
                 </>
               ) : (
-                'Sign Up'
+                t.auth.signupButton
               )}
             </Button>
           </form>
         </Form>
       </CardContent>
        <CardFooter className="flex justify-center text-sm">
-        <p>Already have an account?&nbsp;</p>
+        <p>{t.auth.haveAccount}&nbsp;</p>
         <Link href="/login" className="text-primary hover:underline">
-          Log in
+          {t.auth.logIn}
         </Link>
       </CardFooter>
     </GlassCard>
   );
 }
+
+    
