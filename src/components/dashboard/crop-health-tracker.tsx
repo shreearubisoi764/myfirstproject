@@ -57,7 +57,7 @@ export function CropHealthTracker({ location }: { location: string }) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {isLoading ? <TimelineSkeleton /> : (
+        {isLoading ? <TimelineSkeleton /> : timelineData ? (
           <div className="relative pl-4">
             <div className="absolute left-4 top-0 h-full w-0.5 bg-primary/30 rounded" />
             <div className="space-y-8">
@@ -77,6 +77,8 @@ export function CropHealthTracker({ location }: { location: string }) {
               ))}
             </div>
           </div>
+        ) : (
+          <div className="text-center text-foreground/70">Could not load timeline data.</div>
         )}
       </CardContent>
     </GlassCard>

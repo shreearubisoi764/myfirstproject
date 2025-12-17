@@ -65,7 +65,7 @@ export function SoilHealthData({ location }: { location: string }) {
         <CardTitle className="text-xl">{t.dashboard.soilHealth.title}</CardTitle>
       </CardHeader>
       <CardContent>
-        {isLoading ? <ChartSkeleton /> : (
+        {isLoading ? <ChartSkeleton /> : soilHealthData ? (
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
                 <ResponsiveContainer>
                     <BarChart data={formattedData} layout="vertical" margin={{ left: 20, right: 20 }}>
@@ -87,6 +87,8 @@ export function SoilHealthData({ location }: { location: string }) {
                     </BarChart>
                 </ResponsiveContainer>
             </ChartContainer>
+        ) : (
+            <div className="text-center text-foreground/70">Could not load soil data.</div>
         )}
       </CardContent>
     </GlassCard>
