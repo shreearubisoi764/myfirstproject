@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "उपकरणपट्टः",
     "diagnose": "रोगनिर्णयः",
     "chat": "विशेषज्ञसंवादः",
     "marketplace": "विपणिः",
-    "settings": "विन्यासाः"
+    "settings": "विन्यासाः",
+    "orders": "मम आदेशाः"
   },
   "language": "भाषा",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "स्वस्य खातेः प्रवेशार्थं स्वस्य प्रमाणपत्राणि प्रविशतु",
+    "emailLabel": "ईमेल",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "कूटशब्दः",
+    "passwordPlaceholder": "******",
+    "loginButton": "प्रविशतु",
+    "pleaseWait": "कृपया प्रतीक्षां करोतु",
+    "signingIn": "प्रविश्यमाणः...",
+    "signingInDescription": "शीघ्रमेव भवन्तः पुनः प्रेषयिष्यन्ते।",
+    "loginFailed": "प्रवेशः विफलः",
+    "unexpectedError": "एकः अप्रत्याशितः त्रुटिः अभवत्",
+    "tryAgain": "कृपया पुनः प्रयतताम्।",
+    "noAccount": "खाता नास्ति?",
+    "signUp": "पञ्जीकरणं करोतु",
+    "signupTitle": "Sproutify",
+    "signupDescription": "आरम्भार्थं स्वस्य खातां निर्मातु",
+    "userTypeLabel": "अहं एकः...",
+    "userTypePlaceholder": "स्वस्य भूमिकां चिनोतु",
+    "userTypeFarmer": "कृषकः",
+    "userTypeSupplier": "आपूर्तिकर्ता",
+    "userTypeExpert": "विशेषज्ञः",
+    "signupButton": "पञ्जीकरणं करोतु",
+    "creatingAccount": "खाता निर्मीयमाणः...",
+    "accountCreated": "खाता निर्मितः!",
+    "accountCreatedDescription": "भवन्तः स्वस्य उपकरणपट्टे पुनः प्रेषयिष्यन्ते।",
+    "signUpFailed": "पञ्जीकरणं विफलम्",
+    "haveAccount": "पूर्वतः एव खाता अस्ति?",
+    "logIn": "प्रवेशं करोतु"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "वातावरणस्य पूर्वानुमानम्",
+      "change": "परिवर्तयतु",
+      "changeLocationTitle": "स्थानं परिवर्तयतु",
+      "changeLocationDescription": "वातावरणस्य पूर्वानुमानं द्रष्टुं नूतनं स्थानं प्रविशतु।",
+      "locationLabel": "स्थानम्",
+      "locationPlaceholder": "उदा. मुम्बई, भारतम्",
+      "updateLocationButton": "स्थानं अद्यतनीकरोतु",
+      "loading": "लोड् भवति...",
+      "frostAlert": "अद्य रात्रौ हिमपातः सम्भाव्यते",
+      "feelsLike": "अनुभवति",
+      "hourlyForecast": "घण्टावारं पूर्वानुमानम्",
+      "fiveDayForecast": "पञ्चदिवसीयपूर्वानुमानम्",
+      "apiError": "API त्रुटिः",
+      "couldNotLoadWeather": "वातावरणस्य दत्तांशं लोड् कर्तुं न शक्तम्। कृपया स्वस्य API कुञ्जीं स्थानं च परीक्षताम्।"
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "सस्यस्वास्थ्यस्य समयरेखा",
+      "couldNotLoad": "समयरेखा दत्तांशं लोड् कर्तुं न शक्तम्।"
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "मृत्तिकायाः स्वास्थ्यम्",
+      "couldNotLoad": "मृत्तिका दत्तांशं लोड् कर्तुं न शक्तम्।",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "आर्द्रता (%)",
+        "nitrogen": "नाइट्रोजन (kg/ha)",
+        "phosphorus": "फॉस्फोरस (kg/ha)",
+        "potassium": "पोटेशियम (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI सस्यरोगनिर्णयः",
+    "description": "रोगनिर्णयं चिकित्सापरामर्शं च प्राप्तुं प्रभावितस्य सस्यस्य एकं चित्रं अपलोड् करोतु।",
+    "imageRequired": "चित्रम् आवश्यकम्।",
+    "onlyImages": "केवलं चित्रसञ्चिकाः स्वीक्रियन्ते।",
+    "analyzing": "विश्लेषणं प्रचलति...",
+    "diagnoseCrop": "सस्यस्य निदानं करोतु",
+    "diagnosisFailed": "निदानं विफलम्",
+    "couldNotAnalyze": "चित्रस्य विश्लेषणं कर्तुं न शक्तम्। कृपया पुनः प्रयतताम्।",
+    "fileError": "सञ्चिका त्रुटिः",
+    "couldNotRead": "चित्रसञ्चिकां पठितुं न शक्तम्। कृपया अन्यं प्रयतताम्।",
+    "confidence": "आत्मविश्वासः:",
+    "treatmentSuggestion": "चिकित्सापरामर्शः"
+  },
+  "chat": {
+    "initialMessage": "नमस्ते! अहं भवतः AI कृषि सहायकः अस्मि। अद्य अहं भवतः कथं साहाय्यं कर्तुं शक्नोमि?",
+    "title": "AI कृषि सहायकः",
+    "status": "ऑनलाइन",
+    "placeholder": "स्वस्य AI सहायकं पृच्छतु...",
+    "connectionError": "क्षमाम्, मम সংযোগे समस्या अभवत्। कृपया पुनः प्रयतताम्।"
+  },
+  "marketplace": {
+    "buyNow": "UPI द्वारा इदानीं क्रीणातु"
+  },
+  "payment": {
+    "title": "स्वस्य भुगतानं पूरयतु",
+    "scanQr": "केनचित् UPI एपद्वारा QR कोड् स्कैन् करोतु",
+    "waiting": "भुगतानस्य प्रतीक्षायाम्...",
+    "success": "भुगतानं सफलम्!",
+    "cancel": "भुगतानं त्यजतु",
+    "loading": "लोड् भवति...",
+    "paymentSuccessfulToast": "भुगतानं सफलम्!",
+    "orderPlacedToast": "भवतः {productName} कृते आदेशः दत्तः। आदेश ID: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "आदेशः पुष्टिं गतः!",
+    "thankYou": "भवतः क्रयणस्य कृते धन्यवादः।",
+    "orderId": "आदेश ID:",
+    "item": "वस्तु:",
+    "viewOrderDetails": "आदेशस्य विवरणानि पश्यतु",
+    "continueShopping": "क्रयणं निरन्तरं करोतु",
+    "loading": "लोड् भवति..."
+  },
+  "orderDetails": {
+    "title": "आदेशस्य विवरणानि",
+    "orderNotFound": "आदेशः न प्राप्तः",
+    "orderNotFoundDescription": "भवन्तः यं आदेशं अन्विष्यन्ति स्म, सः अस्माभिः न प्राप्तः।",
+    "backToOrders": "आदेशेषु प्रतिगच्छतु",
+    "orderDate": "आदेशस्य तिथिः",
+    "paymentMethod": "भुगतानविधिः",
+    "shippingAddress": "प्रेषणस्य सङ्केतः",
+    "orderSummary": "आदेशस्य सारांशः",
+    "total": "सर्वम्",
+    "continueShopping": "क्रयणं निरन्तरं करोतु"
+  },
+  "orders": {
+    "title": "मम आदेशाः",
+    "description": "स्वस्य पूर्वतनआदेशान् तेषां स्थितिं च पश्यतु।",
+    "viewDetails": "विवरणानि पश्यतु"
+  },
+  "settings": {
+    "title": "विन्यासाः",
+    "description": "स्वस्य खातां अनुप्रयोगस्य प्राधान्यानि च प्रबन्धयतु।",
+    "farmDetails": {
+      "title": "क्षेत्रस्य विवरणानि",
+      "description": "स्वस्य क्षेत्रस्य सूचनां प्रोफाइलम् च अद्यतनीकरोतु।"
+    },
+    "cropHistory": {
+      "title": "सस्यस्य इतिहासः",
+      "description": "स्वस्य पूर्वतनसस्यचक्रं प्रदर्शनं च पश्यतु।"
+    },
+    "language": {
+      "title": "भाषा",
+      "description": "अनुप्रयोगस्य भाषां परिवर्तयतु।"
+    },
+    "notifications": {
+      "title": "सूचनाः",
+      "description": "स्वस्य सावधानतायाः प्राधान्यानि प्रबन्धयतु।"
+    },
+    "offlineMode": {
+      "title": "ऑफलाइन मोडः",
+      "description": "ऑफलाइन दत्तांशं विन्यासान् च प्रबन्धयतु।"
+    },
+    "help": {
+      "title": "साहाय्यं समर्थनं च",
+      "description": "साहाय्यं प्राप्नोतु समर्थनं च सम्पर्कं करोतु।"
+    }
+  },
+  "userMenu": {
+    "profile": "प्रोफाइल",
+    "logout": "लॉग आउट"
   }
 }

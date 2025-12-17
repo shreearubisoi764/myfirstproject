@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "ड्यासबोर्ड",
     "diagnose": "निदान",
     "chat": "विशेषज्ञ च्याट",
     "marketplace": "बजार",
-    "settings": "सेटिङहरू"
+    "settings": "सेटिङहरू",
+    "orders": "मेरा आदेशहरू"
   },
   "language": "भाषा",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "आफ्नो खातामा पहुँच गर्न आफ्नो प्रमाणहरू प्रविष्ट गर्नुहोस्",
+    "emailLabel": "इमेल",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "पासवर्ड",
+    "passwordPlaceholder": "******",
+    "loginButton": "लगइन गर्नुहोस्",
+    "pleaseWait": "कृपया पर्खनुहोस्",
+    "signingIn": "साइन इन गर्दै...",
+    "signingInDescription": "तपाईंलाई चाँडै नै रिडिरेक्ट गरिनेछ।",
+    "loginFailed": "लगइन असफल भयो",
+    "unexpectedError": "एक अप्रत्याशित त्रुटि भयो",
+    "tryAgain": "कृपया फेरि प्रयास गर्नुहोस्।",
+    "noAccount": "खाता छैन?",
+    "signUp": "साइन अप गर्नुहोस्",
+    "signupTitle": "Sproutify",
+    "signupDescription": "सुरु गर्न आफ्नो खाता सिर्जना गर्नुहोस्",
+    "userTypeLabel": "म एक...",
+    "userTypePlaceholder": "आफ्नो भूमिका चयन गर्नुहोस्",
+    "userTypeFarmer": "किसान",
+    "userTypeSupplier": "आपूर्तिकर्ता",
+    "userTypeExpert": "विशेषज्ञ",
+    "signupButton": "साइन अप गर्नुहोस्",
+    "creatingAccount": "खाता सिर्जना गर्दै...",
+    "accountCreated": "खाता सिर्जना भयो!",
+    "accountCreatedDescription": "तपाईंलाई आफ्नो ड्यासबोर्डमा रिडिरेक्ट गरिनेछ।",
+    "signUpFailed": "साइन अप असफल भयो",
+    "haveAccount": "पहिले नै खाता छ?",
+    "logIn": "लग इन गर्नुहोस्"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "मौसम पूर्वानुमान",
+      "change": "परिवर्तन गर्नुहोस्",
+      "changeLocationTitle": "स्थान परिवर्तन गर्नुहोस्",
+      "changeLocationDescription": "मौसम पूर्वानुमान हेर्न नयाँ स्थान प्रविष्ट गर्नुहोस्।",
+      "locationLabel": "स्थान",
+      "locationPlaceholder": "उदाहरणका लागि काठमाडौं, नेपाल",
+      "updateLocationButton": "स्थान अद्यावधिक गर्नुहोस्",
+      "loading": "लोड गर्दै...",
+      "frostAlert": "आज राति शीतको चेतावनी",
+      "feelsLike": "जस्तो लाग्छ",
+      "hourlyForecast": "घण्टागत पूर्वानुमान",
+      "fiveDayForecast": "५-दिने पूर्वानुमान",
+      "apiError": "API त्रुटि",
+      "couldNotLoadWeather": "मौसम डाटा लोड गर्न सकिएन। कृपया आफ्नो API कुञ्जी र स्थान जाँच गर्नुहोस्।"
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "बाली स्वास्थ्य टाइमलाइन",
+      "couldNotLoad": "टाइमलाइन डाटा लोड गर्न सकिएन।"
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "माटोको स्वास्थ्य",
+      "couldNotLoad": "माटोको डाटा लोड गर्न सकिएन।",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "नमी (%)",
+        "nitrogen": "नाइट्रोजन (kg/ha)",
+        "phosphorus": "फस्फोरस (kg/ha)",
+        "potassium": "पोटासियम (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI बाली रोग निदान",
+    "description": "निदान र उपचार सुझावहरू प्राप्त गर्न प्रभावित बालीको फोटो अपलोड गर्नुहोस्।",
+    "imageRequired": "छवि आवश्यक छ।",
+    "onlyImages": "केवल छवि फाइलहरू स्वीकार गरिन्छ।",
+    "analyzing": "विश्लेषण गर्दै...",
+    "diagnoseCrop": "बालीको निदान गर्नुहोस्",
+    "diagnosisFailed": "निदान असफल भयो",
+    "couldNotAnalyze": "छविको विश्लेषण गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+    "fileError": "फाइल त्रुटि",
+    "couldNotRead": "छवि फाइल पढ्न सकिएन। कृपया अर्को प्रयास गर्नुहोस्।",
+    "confidence": "आत्मविश्वास:",
+    "treatmentSuggestion": "उपचार सुझाव"
+  },
+  "chat": {
+    "initialMessage": "नमस्ते! म तपाईंको AI खेती सहायक हुँ। म आज तपाईंलाई कसरी मद्दत गर्न सक्छु?",
+    "title": "AI खेती सहायक",
+    "status": "अनलाइन",
+    "placeholder": "आफ्नो AI सहायकलाई सोध्नुहोस्...",
+    "connectionError": "माफ गर्नुहोस्, मलाई जडान गर्न समस्या भयो। कृपया फेरि प्रयास गर्नुहोस्।"
+  },
+  "marketplace": {
+    "buyNow": "UPI मार्फत अहिले किन्नुहोस्"
+  },
+  "payment": {
+    "title": "आफ्नो भुक्तानी पूरा गर्नुहोस्",
+    "scanQr": "कुनै पनि UPI एपबाट QR कोड स्क्यान गर्नुहोस्",
+    "waiting": "भुक्तानीको लागि पर्खँदै...",
+    "success": "भुक्तानी सफल!",
+    "cancel": "भुक्तानी रद्द गर्नुहोस्",
+    "loading": "लोड गर्दै...",
+    "paymentSuccessfulToast": "भुक्तानी सफल!",
+    "orderPlacedToast": "तपाईंको {productName} को लागि अर्डर राखिएको छ। अर्डर ID: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "आदेश पुष्टि भयो!",
+    "thankYou": "तपाईंको खरिदको लागि धन्यवाद।",
+    "orderId": "आदेश ID:",
+    "item": "वस्तु:",
+    "viewOrderDetails": "आदेश विवरणहरू हेर्नुहोस्",
+    "continueShopping": "किनमेल जारी राख्नुहोस्",
+    "loading": "लोड गर्दै..."
+  },
+  "orderDetails": {
+    "title": "आदेश विवरणहरू",
+    "orderNotFound": "आदेश फेला परेन",
+    "orderNotFoundDescription": "तपाईंले खोजिरहनुभएको आदेश हामीले फेला पार्न सकेनौं।",
+    "backToOrders": "आदेशहरूमा फर्कनुहोस्",
+    "orderDate": "आदेश मिति",
+    "paymentMethod": "भुक्तानी विधि",
+    "shippingAddress": "ढुवानी ठेगाना",
+    "orderSummary": "आदेश सारांश",
+    "total": "कुल",
+    "continueShopping": "किनमेल जारी राख्नुहोस्"
+  },
+  "orders": {
+    "title": "मेरा आदेशहरू",
+    "description": "आफ्ना विगतका आदेशहरू र तिनीहरूको स्थिति हेर्नुहोस्।",
+    "viewDetails": "विवरणहरू हेर्नुहोस्"
+  },
+  "settings": {
+    "title": "सेटिङहरू",
+    "description": "आफ्नो खाता र अनुप्रयोग प्राथमिकताहरू व्यवस्थापन गर्नुहोस्।",
+    "farmDetails": {
+      "title": "फार्म विवरणहरू",
+      "description": "आफ्नो फार्म जानकारी र प्रोफाइल अद्यावधिक गर्नुहोस्।"
+    },
+    "cropHistory": {
+      "title": "बाली इतिहास",
+      "description": "आफ्नो विगतको बाली चक्र र प्रदर्शन हेर्नुहोस्।"
+    },
+    "language": {
+      "title": "भाषा",
+      "description": "अनुप्रयोग भाषा परिवर्तन गर्नुहोस्।"
+    },
+    "notifications": {
+      "title": "सूचनाहरू",
+      "description": "आफ्नो चेतावनी प्राथमिकताहरू व्यवस्थापन गर्नुहोस्।"
+    },
+    "offlineMode": {
+      "title": "अफलाइन मोड",
+      "description": "अफलाइन डाटा र सेटिङहरू व्यवस्थापन गर्नुहोस्।"
+    },
+    "help": {
+      "title": "मद्दत र समर्थन",
+      "description": "मद्दत प्राप्त गर्नुहोस् र समर्थनलाई सम्पर्क गर्नुहोस्।"
+    }
+  },
+  "userMenu": {
+    "profile": "प्रोफाइल",
+    "logout": "लग आउट"
   }
 }

@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "டாஷ்போர்டு",
     "diagnose": "நோய் கண்டறிதல்",
     "chat": "நிபுணர் அரட்டை",
     "marketplace": "சந்தை",
-    "settings": "அமைப்புகள்"
+    "settings": "அமைப்புகள்",
+    "orders": "எனது ஆர்டர்கள்"
   },
   "language": "மொழி",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "உங்கள் கணக்கை அணுக உங்கள் நற்சான்றிதழ்களை உள்ளிடவும்",
+    "emailLabel": "மின்னஞ்சல்",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "கடவுச்சொல்",
+    "passwordPlaceholder": "******",
+    "loginButton": "உள்நுழைய",
+    "pleaseWait": "தயவுசெய்து காத்திருக்கவும்",
+    "signingIn": "உள்நுழைகிறது...",
+    "signingInDescription": "நீங்கள் விரைவில் திருப்பி விடப்படுவீர்கள்.",
+    "loginFailed": "உள்நுழைவு தோல்வியடைந்தது",
+    "unexpectedError": "ஒரு எதிர்பாராத பிழை ஏற்பட்டது",
+    "tryAgain": "தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+    "noAccount": "கணக்கு இல்லையா?",
+    "signUp": "பதிவுபெறுக",
+    "signupTitle": "Sproutify",
+    "signupDescription": "தொடங்குவதற்கு உங்கள் கணக்கை உருவாக்கவும்",
+    "userTypeLabel": "நான் ஒரு...",
+    "userTypePlaceholder": "உங்கள் பங்கைத் தேர்ந்தெடுக்கவும்",
+    "userTypeFarmer": "விவசாயி",
+    "userTypeSupplier": "வழங்குநர்",
+    "userTypeExpert": "நிபுணர்",
+    "signupButton": "பதிவுபெறுக",
+    "creatingAccount": "கணக்கை உருவாக்குகிறது...",
+    "accountCreated": "கணக்கு உருவாக்கப்பட்டது!",
+    "accountCreatedDescription": "உங்கள் டாஷ்போர்டுக்கு நீங்கள் திருப்பி விடப்படுவீர்கள்.",
+    "signUpFailed": "பதிவுபெறுதல் தோல்வியடைந்தது",
+    "haveAccount": "ஏற்கனவே கணக்கு உள்ளதா?",
+    "logIn": "உள்நுழைய"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "வானிலை முன்னறிவிப்பு",
+      "change": "மாற்று",
+      "changeLocationTitle": "இடத்தை மாற்று",
+      "changeLocationDescription": "வானிலை முன்னறிவிப்பைக் காண புதிய இடத்தை உள்ளிடவும்.",
+      "locationLabel": "இடம்",
+      "locationPlaceholder": "எ.கா. மும்பை, இந்தியா",
+      "updateLocationButton": "இடத்தை புதுப்பிக்கவும்",
+      "loading": "ஏற்றுகிறது...",
+      "frostAlert": "இன்று இரவு உறைபனி எச்சரிக்கை",
+      "feelsLike": "உணர்வது போல்",
+      "hourlyForecast": "மணிநேர முன்னறிவிப்பு",
+      "fiveDayForecast": "5-நாள் முன்னறிவிப்பு",
+      "apiError": "API பிழை",
+      "couldNotLoadWeather": "வானிலை தரவை ஏற்ற முடியவில்லை. உங்கள் API விசை மற்றும் இருப்பிடத்தைச் சரிபார்க்கவும்."
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "பயிர் சுகாதார காலவரிசை",
+      "couldNotLoad": "காலவரிசை தரவை ஏற்ற முடியவில்லை."
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "மண் ஆரோக்கியம்",
+      "couldNotLoad": "மண் தரவை ஏற்ற முடியவில்லை.",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "ஈரப்பதம் (%)",
+        "nitrogen": "நைட்ரஜன் (kg/ha)",
+        "phosphorus": "பாஸ்பரஸ் (kg/ha)",
+        "potassium": "பொட்டாசியம் (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI பயிர் நோய் கண்டறிதல்",
+    "description": "நோய் கண்டறிதல் மற்றும் சிகிச்சை ஆலோசனைகளைப் பெற பாதிக்கப்பட்ட பயிரின் புகைப்படத்தைப் பதிவேற்றவும்.",
+    "imageRequired": "படம் தேவை.",
+    "onlyImages": "படக் கோப்புகள் மட்டுமே ஏற்கப்படும்.",
+    "analyzing": "பகுப்பாய்வு செய்கிறது...",
+    "diagnoseCrop": "பயிரைக் கண்டறியவும்",
+    "diagnosisFailed": "நோய் கண்டறிதல் தோல்வியடைந்தது",
+    "couldNotAnalyze": "படத்தை பகுப்பாய்வு செய்ய முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+    "fileError": "கோப்பு பிழை",
+    "couldNotRead": "படக் கோப்பைப் படிக்க முடியவில்லை. தயவுசெய்து வேறு ஒன்றைப் முயற்சிக்கவும்.",
+    "confidence": "நம்பிக்கை:",
+    "treatmentSuggestion": "சிகிச்சை ஆலோசனை"
+  },
+  "chat": {
+    "initialMessage": "வணக்கம்! நான் உங்கள் AI விவசாய உதவியாளர். நான் இன்று உங்களுக்கு எப்படி உதவ முடியும்?",
+    "title": "AI விவசாய உதவியாளர்",
+    "status": "ஆன்லைன்",
+    "placeholder": "உங்கள் AI உதவியாளரிடம் கேளுங்கள்...",
+    "connectionError": "மன்னிக்கவும், இணைப்பதில் சிக்கல் ஏற்பட்டது. தயவுசெய்து மீண்டும் முயற்சிக்கவும்."
+  },
+  "marketplace": {
+    "buyNow": "UPI மூலம் இப்போது வாங்கவும்"
+  },
+  "payment": {
+    "title": "உங்கள் கட்டணத்தை முடிக்கவும்",
+    "scanQr": "எந்த UPI செயலியுடனும் QR குறியீட்டை ஸ்கேன் செய்யவும்",
+    "waiting": "கட்டணத்திற்காக காத்திருக்கிறது...",
+    "success": "கட்டணம் வெற்றி!",
+    "cancel": "கட்டணத்தை ரத்துசெய்",
+    "loading": "ஏற்றுகிறது...",
+    "paymentSuccessfulToast": "கட்டணம் வெற்றி!",
+    "orderPlacedToast": "உங்கள் {productName} க்கான ஆர்டர் செய்யப்பட்டது. ஆர்டர் ஐடி: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "ஆர்டர் உறுதிசெய்யப்பட்டது!",
+    "thankYou": "உங்கள் வாங்குதலுக்கு நன்றி.",
+    "orderId": "ஆர்டர் ஐடி:",
+    "item": "பொருள்:",
+    "viewOrderDetails": "ஆர்டர் விவரங்களைக் காண்க",
+    "continueShopping": "தொடர்ந்து வாங்கவும்",
+    "loading": "ஏற்றுகிறது..."
+  },
+  "orderDetails": {
+    "title": "ஆர்டர் விவரங்கள்",
+    "orderNotFound": "ஆர்டர் காணப்படவில்லை",
+    "orderNotFoundDescription": "நீங்கள் தேடும் ஆர்டரை எங்களால் கண்டுபிடிக்க முடியவில்லை.",
+    "backToOrders": "ஆர்டர்களுக்குத் திரும்பு",
+    "orderDate": "ஆர்டர் தேதி",
+    "paymentMethod": "பணம் செலுத்தும் முறை",
+    "shippingAddress": "கப்பல் முகவரி",
+    "orderSummary": "ஆர்டர் சுருக்கம்",
+    "total": "மொத்தம்",
+    "continueShopping": "தொடர்ந்து வாங்கவும்"
+  },
+  "orders": {
+    "title": "எனது ஆர்டர்கள்",
+    "description": "உங்கள் கடந்தகால ஆர்டர்களையும் அவற்றின் நிலையையும் காண்க.",
+    "viewDetails": "விவரங்களைக் காண்க"
+  },
+  "settings": {
+    "title": "அமைப்புகள்",
+    "description": "உங்கள் கணக்கு மற்றும் பயன்பாட்டு விருப்பங்களை நிர்வகிக்கவும்.",
+    "farmDetails": {
+      "title": "பண்ணை விவரங்கள்",
+      "description": "உங்கள் பண்ணை தகவல் மற்றும் சுயவிவரத்தைப் புதுப்பிக்கவும்."
+    },
+    "cropHistory": {
+      "title": "பயிர் வரலாறு",
+      "description": "உங்கள் கடந்தகால பயிர் சுழற்சிகள் மற்றும் செயல்திறனைக் காண்க."
+    },
+    "language": {
+      "title": "மொழி",
+      "description": "பயன்பாட்டு மொழியை மாற்றவும்."
+    },
+    "notifications": {
+      "title": "அறிவிப்புகள்",
+      "description": "உங்கள் எச்சரிக்கை விருப்பங்களை நிர்வகிக்கவும்."
+    },
+    "offlineMode": {
+      "title": "ஆஃப்லைன் பயன்முறை",
+      "description": "ஆஃப்லைன் தரவு மற்றும் அமைப்புகளை நிர்வகிக்கவும்."
+    },
+    "help": {
+      "title": "உதவி மற்றும் ஆதரவு",
+      "description": "உதவி பெறவும் மற்றும் ஆதரவைத் தொடர்பு கொள்ளவும்."
+    }
+  },
+  "userMenu": {
+    "profile": "சுயவிவரம்",
+    "logout": "வெளியேறு"
   }
 }

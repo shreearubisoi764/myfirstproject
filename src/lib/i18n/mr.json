@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "डैशबोर्ड",
     "diagnose": "निदान",
     "chat": "विशेषज्ञ गप्पा",
     "marketplace": "बाजारपेठ",
-    "settings": "सेटिंग्ज"
+    "settings": "सेटिंग्ज",
+    "orders": "माझे आदेश"
   },
   "language": "भाषा",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "आपल्या खात्यात प्रवेश करण्यासाठी आपले क्रेडेन्शियल्स प्रविष्ट करा",
+    "emailLabel": "ईमेल",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "पासवर्ड",
+    "passwordPlaceholder": "******",
+    "loginButton": "लॉगिन करा",
+    "pleaseWait": "कृपया प्रतीक्षा करा",
+    "signingIn": "साइन इन करत आहे...",
+    "signingInDescription": "तुम्हाला लवकरच पुनर्निर्देशित केले जाईल.",
+    "loginFailed": "लॉगिन अयशस्वी",
+    "unexpectedError": "एक अनपेक्षित त्रुटी आली",
+    "tryAgain": "कृपया पुन्हा प्रयत्न करा.",
+    "noAccount": "खाते नाही?",
+    "signUp": "साइन अप करा",
+    "signupTitle": "Sproutify",
+    "signupDescription": "सुरुवात करण्यासाठी आपले खाते तयार करा",
+    "userTypeLabel": "मी एक...",
+    "userTypePlaceholder": "आपली भूमिका निवडा",
+    "userTypeFarmer": "शेतकरी",
+    "userTypeSupplier": "पुरवठादार",
+    "userTypeExpert": "तज्ञ",
+    "signupButton": "साइन अप करा",
+    "creatingAccount": "खाते तयार करत आहे...",
+    "accountCreated": "खाते तयार झाले!",
+    "accountCreatedDescription": "तुम्हाला आपल्या डॅशबोर्डवर पुनर्निर्देशित केले जाईल.",
+    "signUpFailed": "साइन अप अयशस्वी",
+    "haveAccount": "आधीपासूनच खाते आहे?",
+    "logIn": "लॉग इन करा"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "हवामान अंदाज",
+      "change": "बदला",
+      "changeLocationTitle": "स्थान बदला",
+      "changeLocationDescription": "हवामान अंदाज पाहण्यासाठी नवीन स्थान प्रविष्ट करा.",
+      "locationLabel": "स्थान",
+      "locationPlaceholder": "उदा. मुंबई, भारत",
+      "updateLocationButton": "स्थान अद्यतनित करा",
+      "loading": "लोड करत आहे...",
+      "frostAlert": "आज रात्री दंव पडण्याची शक्यता",
+      "feelsLike": "वाटते",
+      "hourlyForecast": "तासाचा अंदाज",
+      "fiveDayForecast": "5-दिवसांचा अंदाज",
+      "apiError": "API त्रुटी",
+      "couldNotLoadWeather": "हवामान डेटा लोड करू शकला नाही. कृपया आपली API की आणि स्थान तपासा."
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "पीक आरोग्य टाइमलाइन",
+      "couldNotLoad": "टाइमलाइन डेटा लोड करू शकला नाही."
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "मातीचे आरोग्य",
+      "couldNotLoad": "मातीचा डेटा लोड करू शकला नाही.",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "आर्द्रता (%)",
+        "nitrogen": "नायट्रोजन (kg/ha)",
+        "phosphorus": "फॉस्फरस (kg/ha)",
+        "potassium": "पोटॅशियम (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "एआय पीक रोग निदान",
+    "description": "निदान आणि उपचार सूचना मिळविण्यासाठी प्रभावित पिकाचा फोटो अपलोड करा.",
+    "imageRequired": "प्रतिमा आवश्यक आहे.",
+    "onlyImages": "केवळ प्रतिमा फायली स्वीकारल्या जातात.",
+    "analyzing": "विश्लेषण करत आहे...",
+    "diagnoseCrop": "पिकाचे निदान करा",
+    "diagnosisFailed": "निदान अयशस्वी",
+    "couldNotAnalyze": "प्रतिमेचे विश्लेषण करू शकला नाही. कृपया पुन्हा प्रयत्न करा.",
+    "fileError": "फाइल त्रुटी",
+    "couldNotRead": "प्रतिमा फाइल वाचू शकली नाही. कृपया वेगळी फाइल वापरून पहा.",
+    "confidence": "आत्मविश्वास:",
+    "treatmentSuggestion": "उपचार सूचना"
+  },
+  "chat": {
+    "initialMessage": "नमस्कार! मी तुमचा एआय शेती सहाय्यक आहे. मी आज तुमची कशी मदत करू शकतो?",
+    "title": "एआय शेती सहाय्यक",
+    "status": "ऑनलाइन",
+    "placeholder": "तुमच्या एआय सहाय्यकाला विचारा...",
+    "connectionError": "माफ करा, मला कनेक्ट करण्यात अडचण आली. कृपया पुन्हा प्रयत्न करा."
+  },
+  "marketplace": {
+    "buyNow": "UPI ने आता खरेदी करा"
+  },
+  "payment": {
+    "title": "आपले पेमेंट पूर्ण करा",
+    "scanQr": "कोणत्याही UPI अॅपसह QR कोड स्कॅन करा",
+    "waiting": "पेमेंटची प्रतीक्षा करत आहे...",
+    "success": "पेमेंट यशस्वी!",
+    "cancel": "पेमेंट रद्द करा",
+    "loading": "लोड करत आहे...",
+    "paymentSuccessfulToast": "पेमेंट यशस्वी!",
+    "orderPlacedToast": "आपली {productName} साठी ऑर्डर दिली गेली आहे. ऑर्डर आयडी: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "ऑर्डरची पुष्टी झाली!",
+    "thankYou": "आपल्या खरेदीबद्दल धन्यवाद.",
+    "orderId": "ऑर्डर आयडी:",
+    "item": "वस्तू:",
+    "viewOrderDetails": "ऑर्डरचे तपशील पहा",
+    "continueShopping": "खरेदी सुरू ठेवा",
+    "loading": "लोड करत आहे..."
+  },
+  "orderDetails": {
+    "title": "ऑर्डरचे तपशील",
+    "orderNotFound": "ऑर्डर सापडली नाही",
+    "orderNotFoundDescription": "तुम्ही शोधत असलेली ऑर्डर आम्हाला सापडली नाही.",
+    "backToOrders": "ऑर्डरवर परत जा",
+    "orderDate": "ऑर्डरची तारीख",
+    "paymentMethod": "पेमेंट पद्धत",
+    "shippingAddress": "शिपिंग पत्ता",
+    "orderSummary": "ऑर्डरचा सारांश",
+    "total": "एकूण",
+    "continueShopping": "खरेदी सुरू ठेवा"
+  },
+  "orders": {
+    "title": "माझे आदेश",
+    "description": "आपले मागील आदेश आणि त्यांची स्थिती पहा.",
+    "viewDetails": "तपशील पहा"
+  },
+  "settings": {
+    "title": "सेटिंग्ज",
+    "description": "आपले खाते आणि अनुप्रयोग प्राधान्ये व्यवस्थापित करा.",
+    "farmDetails": {
+      "title": "शेतीचे तपशील",
+      "description": "आपली शेती माहिती आणि प्रोफाइल अद्यतनित करा."
+    },
+    "cropHistory": {
+      "title": "पीक इतिहास",
+      "description": "आपले मागील पीक चक्र आणि कामगिरी पहा."
+    },
+    "language": {
+      "title": "भाषा",
+      "description": "अनुप्रयोग भाषा बदला."
+    },
+    "notifications": {
+      "title": "सूचना",
+      "description": "आपली सूचना प्राधान्ये व्यवस्थापित करा."
+    },
+    "offlineMode": {
+      "title": "ऑफलाइन मोड",
+      "description": "ऑफलाइन डेटा आणि सेटिंग्ज व्यवस्थापित करा."
+    },
+    "help": {
+      "title": "मदत आणि समर्थन",
+      "description": "मदत मिळवा आणि समर्थनाशी संपर्क साधा."
+    }
+  },
+  "userMenu": {
+    "profile": "प्रोफाइल",
+    "logout": "लॉग आउट"
   }
 }

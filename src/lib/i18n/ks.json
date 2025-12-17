@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "ڈیش بورڈ",
     "diagnose": "تشخیص",
     "chat": "ماہر چیٹ",
     "marketplace": "بازار",
-    "settings": "ترتیبات"
+    "settings": "ترتیبات",
+    "orders": "میرے احکامات"
   },
   "language": "زبان",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "اپنے اکاؤنٹ تک رسائی کے لیے اپنی اسناد درج کریں",
+    "emailLabel": "ای میل",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "پاس ورڈ",
+    "passwordPlaceholder": "******",
+    "loginButton": "لاگ ان کریں",
+    "pleaseWait": "براہ کرم انتظار کریں",
+    "signingIn": "سائن ان ہو رہا ہے...",
+    "signingInDescription": "آپ کو جلد ہی ری ڈائریکٹ کیا جائے گا۔",
+    "loginFailed": "لاگ ان ناکام",
+    "unexpectedError": "ایک غیر متوقع خرابی پیش آگئی",
+    "tryAgain": "براہ کرم دوبارہ کوشش کریں۔",
+    "noAccount": "اکاؤنٹ نہیں ہے؟",
+    "signUp": "سائن اپ کریں",
+    "signupTitle": "Sproutify",
+    "signupDescription": "شروع کرنے کے لیے اپنا اکاؤنٹ بنائیں",
+    "userTypeLabel": "میں ایک...",
+    "userTypePlaceholder": "اپنا کردار منتخب کریں",
+    "userTypeFarmer": "کسان",
+    "userTypeSupplier": "سپلائر",
+    "userTypeExpert": "ماہر",
+    "signupButton": "سائن اپ کریں",
+    "creatingAccount": "اکاؤنٹ بنایا جا رہا ہے...",
+    "accountCreated": "اکاؤنٹ بن گیا!",
+    "accountCreatedDescription": "آپ کو اپنے ڈیش بورڈ پر ری ڈائریکٹ کیا جائے گا۔",
+    "signUpFailed": "سائن اپ ناکام",
+    "haveAccount": "پہلے سے ہی ایک اکاؤنٹ ہے؟",
+    "logIn": "لاگ ان کریں"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "موسم کی پیش گوئی",
+      "change": "تبدیل کریں",
+      "changeLocationTitle": "مقام تبدیل کریں",
+      "changeLocationDescription": "موسم کی پیش گوئی دیکھنے کے لیے نیا مقام درج کریں۔",
+      "locationLabel": "مقام",
+      "locationPlaceholder": "مثال کے طور پر ممبئی، انڈیا",
+      "updateLocationButton": "مقام اپ ڈیٹ کریں",
+      "loading": "لوڈ ہو رہا ہے...",
+      "frostAlert": "آج رات ٹھنڈ کا الرٹ",
+      "feelsLike": "ایسا محسوس ہوتا ہے",
+      "hourlyForecast": "گھنٹہ وار پیش گوئی",
+      "fiveDayForecast": "5 دن کی پیش گوئی",
+      "apiError": "API کی خرابی",
+      "couldNotLoadWeather": "موسم کا ڈیٹا لوڈ نہیں ہو سکا۔ براہ کرم اپنی API کلید اور مقام کی جانچ کریں۔"
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "فصل کی صحت کا ٹائم لائن",
+      "couldNotLoad": "ٹائم لائن ڈیٹا لوڈ نہیں ہو سکا۔"
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "مٹی کی صحت",
+      "couldNotLoad": "مٹی کا ڈیٹا لوڈ نہیں ہو سکا۔",
       "metrics": {
-        "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "ph": "پی ایچ",
+        "moisture": "نمی (%)",
+        "nitrogen": "نائٹروجن (کلوگرام/ہیکٹر)",
+        "phosphorus": "فاسفورس (کلوگرام/ہیکٹر)",
+        "potassium": "پوٹاشیم (کلوگرام/ہیکٹر)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI فصل کی بیماری کی تشخیص",
+    "description": "تشخیص اور علاج کی تجاویز حاصل کرنے کے لیے متاثرہ فصل کی تصویر اپ لوڈ کریں۔",
+    "imageRequired": "تصویر درکار ہے۔",
+    "onlyImages": "صرف تصویری فائلیں قبول کی جاتی ہیں۔",
+    "analyzing": "تجزیہ کیا جا رہا ہے...",
+    "diagnoseCrop": "فصل کی تشخیص کریں",
+    "diagnosisFailed": "تشخیص ناکام",
+    "couldNotAnalyze": "تصویر کا تجزیہ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "fileError": "فائل کی خرابی",
+    "couldNotRead": "تصویری فائل کو پڑھا نہیں جا سکا۔ براہ کرم کوئی دوسری کوشش کریں۔",
+    "confidence": "اعتماد:",
+    "treatmentSuggestion": "علاج کی تجویز"
+  },
+  "chat": {
+    "initialMessage": "ہیلو! میں آپ کا AI کاشتکاری کا معاون ہوں۔ میں آج آپ کی کس طرح مدد کر سکتا ہوں؟",
+    "title": "AI کاشتکاری کا معاون",
+    "status": "آن لائن",
+    "placeholder": "اپنے AI معاون سے پوچھیں...",
+    "connectionError": "معذرت، مجھے رابطہ قائم کرنے میں دشواری ہوئی۔ براہ کرم دوبارہ کوشش کریں۔"
+  },
+  "marketplace": {
+    "buyNow": "UPI کے ساتھ ابھی خریدیں"
+  },
+  "payment": {
+    "title": "اپنی ادائیگی مکمل کریں",
+    "scanQr": "کسی بھی UPI ایپ سے QR کوڈ اسکین کریں",
+    "waiting": "ادائیگی کا انتظار ہے...",
+    "success": "ادائیگی کامیاب!",
+    "cancel": "ادائیگی منسوخ کریں",
+    "loading": "لوڈ ہو رہا ہے...",
+    "paymentSuccessfulToast": "ادائیگی کامیاب!",
+    "orderPlacedToast": "آپ کا {productName} کا آرڈر دے دیا گیا ہے۔ آرڈر ID: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "آرڈر کی تصدیق ہو گئی!",
+    "thankYou": "آپ کی خریداری کا شکریہ۔",
+    "orderId": "آرڈر ID:",
+    "item": "آئٹم:",
+    "viewOrderDetails": "آرڈر کی تفصیلات دیکھیں",
+    "continueShopping": "خریداری جاری رکھیں",
+    "loading": "لوڈ ہو رہا ہے..."
+  },
+  "orderDetails": {
+    "title": "آرڈر کی تفصیلات",
+    "orderNotFound": "آرڈر نہیں ملا",
+    "orderNotFoundDescription": "ہمیں وہ آرڈر نہیں ملا جس کی آپ تلاش کر رہے ہیں۔",
+    "backToOrders": "آرڈرز پر واپس جائیں",
+    "orderDate": "آرڈر کی تاریخ",
+    "paymentMethod": "ادائیگی کا طریقہ",
+    "shippingAddress": "شپنگ ایڈریس",
+    "orderSummary": "آرڈر کا خلاصہ",
+    "total": "کل",
+    "continueShopping": "خریداری جاری رکھیں"
+  },
+  "orders": {
+    "title": "میرے احکامات",
+    "description": "اپنے ماضی کے احکامات اور ان کی حیثیت دیکھیں۔",
+    "viewDetails": "تفصیلات دیکھیں"
+  },
+  "settings": {
+    "title": "ترتیبات",
+    "description": "اپنے اکاؤنٹ اور ایپلیکیشن کی ترجیحات کا نظم کریں۔",
+    "farmDetails": {
+      "title": "فارم کی تفصیلات",
+      "description": "اپنی فارم کی معلومات اور پروفائل کو اپ ڈیٹ کریں۔"
+    },
+    "cropHistory": {
+      "title": "فصل کی تاریخ",
+      "description": "اپنے ماضی کے فصل کے چکر اور کارکردگی دیکھیں۔"
+    },
+    "language": {
+      "title": "زبان",
+      "description": "ایپلیکیشن کی زبان تبدیل کریں۔"
+    },
+    "notifications": {
+      "title": "اطلاعات",
+      "description": "اپنی الرٹ کی ترجیحات کا نظم کریں۔"
+    },
+    "offlineMode": {
+      "title": "آف لائن موڈ",
+      "description": "آف لائن ڈیٹا اور ترتیبات کا نظم کریں۔"
+    },
+    "help": {
+      "title": "مدد اور معاونت",
+      "description": "مدد حاصل کریں اور معاونت سے رابطہ کریں۔"
+    }
+  },
+  "userMenu": {
+    "profile": "پروفائل",
+    "logout": "لاگ آوٹ"
   }
 }

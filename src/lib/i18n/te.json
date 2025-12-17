@@ -1,59 +1,168 @@
+
 {
   "nav": {
-    "dashboard": "डैशबोर्ड",
-    "diagnose": "निदान",
-    "chat": "विशेषज्ञ वार्ता",
-    "marketplace": "बाज़ार",
-    "settings": "सेटिंग्स"
+    "dashboard": "డాష్‌బోర్డ్",
+    "diagnose": "నిర్ధారణ",
+    "chat": "నిపుణుల చాట్",
+    "marketplace": "మార్కెట్‌ప్లేస్",
+    "settings": "సెట్టింగ్‌లు",
+    "orders": "నా ఆర్డర్లు"
   },
-  "language": "भाषा",
+  "language": "భాష",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "మీ ఖాతాకు ప్రాప్యత చేయడానికి మీ ఆధారాలను నమోదు చేయండి",
+    "emailLabel": "ఇమెయిల్",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "పాస్‌వర్డ్",
+    "passwordPlaceholder": "******",
+    "loginButton": "లాగిన్",
+    "pleaseWait": "దయచేసి వేచి ఉండండి",
+    "signingIn": "సైన్ ఇన్ అవుతోంది...",
+    "signingInDescription": "మీరు త్వరలో దారి మళ్లించబడతారు.",
+    "loginFailed": "లాగిన్ విఫలమైంది",
+    "unexpectedError": "ఒక ఊహించని లోపం సంభవించింది",
+    "tryAgain": "దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "noAccount": "ఖాతా లేదా?",
+    "signUp": "సైన్ అప్ చేయండి",
+    "signupTitle": "Sproutify",
+    "signupDescription": "ప్రారంభించడానికి మీ ఖాతాను సృష్టించండి",
+    "userTypeLabel": "నేను ఒక...",
+    "userTypePlaceholder": "మీ పాత్రను ఎంచుకోండి",
+    "userTypeFarmer": "రైతు",
+    "userTypeSupplier": "సరఫరాదారు",
+    "userTypeExpert": "నిపుణుడు",
+    "signupButton": "సైన్ అప్ చేయండి",
+    "creatingAccount": "ఖాతా సృష్టిస్తోంది...",
+    "accountCreated": "ఖాతా సృష్టించబడింది!",
+    "accountCreatedDescription": "మీరు మీ డాష్‌బోర్డ్‌కు దారి మళ్లించబడతారు.",
+    "signUpFailed": "సైన్ అప్ విఫలమైంది",
+    "haveAccount": "ఇప్పటికే ఖాతా ఉందా?",
+    "logIn": "లాగిన్ చేయండి"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "వాతావరణ సూచన",
+      "change": "మార్చండి",
+      "changeLocationTitle": "స్థానాన్ని మార్చండి",
+      "changeLocationDescription": "వాతావరణ సూచనను చూడటానికి కొత్త స్థానాన్ని నమోదు చేయండి.",
+      "locationLabel": "స్థానం",
+      "locationPlaceholder": "ఉదా. ముంబై, భారతదేశం",
+      "updateLocationButton": "స్థానాన్ని నవీకరించండి",
+      "loading": "లోడ్ అవుతోంది...",
+      "frostAlert": "ఈ రాత్రి మంచు హెచ్చరిక",
+      "feelsLike": "అనిపిస్తుంది",
+      "hourlyForecast": "గంటవారీ సూచన",
+      "fiveDayForecast": "5-రోజుల సూచన",
+      "apiError": "API లోపం",
+      "couldNotLoadWeather": "వాతావరణ డేటాను లోడ్ చేయలేకపోయాము. దయచేసి మీ API కీ మరియు స్థానాన్ని తనిఖీ చేయండి."
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "పంట ఆరోగ్య కాలక్రమం",
+      "couldNotLoad": "కాలక్రమ డేటాను లోడ్ చేయలేకపోయాము."
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "మట్టి ఆరోగ్యం",
+      "couldNotLoad": "మట్టి డేటాను లోడ్ చేయలేకపోయాము.",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "తేమ (%)",
+        "nitrogen": "నత్రజని (kg/ha)",
+        "phosphorus": "భాస్వరం (kg/ha)",
+        "potassium": "పొటాషియం (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI పంట వ్యాధి నిర్ధారణ",
+    "description": "వ్యాధి నిర్ధారణ మరియు చికిత్స సూచనలను పొందడానికి ప్రభావిత పంట యొక్క ఫోటోను అప్‌లోడ్ చేయండి.",
+    "imageRequired": "చిత్రం అవసరం.",
+    "onlyImages": "చిత్ర ఫైళ్లు మాత్రమే ఆమోదించబడతాయి.",
+    "analyzing": "విశ్లేషిస్తోంది...",
+    "diagnoseCrop": "పంటను నిర్ధారించండి",
+    "diagnosisFailed": "నిర్ధారణ విఫలమైంది",
+    "couldNotAnalyze": "చిత్రాన్ని విశ్లేషించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "fileError": "ఫైల్ లోపం",
+    "couldNotRead": "చిత్ర ఫైల్‌ను చదవలేకపోయాము. దయచేసి వేరేదాన్ని ప్రయత్నించండి.",
+    "confidence": "విశ్వాసం:",
+    "treatmentSuggestion": "చికిత్స సూచన"
+  },
+  "chat": {
+    "initialMessage": "హాయ్! నేను మీ AI వ్యవసాయ సహాయకుడిని. నేను ఈ రోజు మీకు ఎలా సహాయపడగలను?",
+    "title": "AI వ్యవసాయ సహాయకుడు",
+    "status": "ఆన్‌లైన్",
+    "placeholder": "మీ AI సహాయకుడిని అడగండి...",
+    "connectionError": "క్షమించండి, నాకు కనెక్ట్ చేయడంలో సమస్య ఉంది. దయచేసి మళ్లీ ప్రయత్నించండి."
+  },
+  "marketplace": {
+    "buyNow": "UPIతో ఇప్పుడు కొనండి"
+  },
+  "payment": {
+    "title": "మీ చెల్లింపును పూర్తి చేయండి",
+    "scanQr": "ఏదైనా UPI యాప్‌తో QR కోడ్‌ను స్కాన్ చేయండి",
+    "waiting": "చెల్లింపు కోసం వేచి ఉంది...",
+    "success": "చెల్లింపు విజయవంతం!",
+    "cancel": "చెల్లింపును రద్దు చేయండి",
+    "loading": "లోడ్ అవుతోంది...",
+    "paymentSuccessfulToast": "చెల్లింపు విజయవంతం!",
+    "orderPlacedToast": "మీ {productName} కోసం మీ ఆర్డర్ చేయబడింది. ఆర్డర్ ID: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "ఆర్డర్ ధృవీకరించబడింది!",
+    "thankYou": "మీ కొనుగోలుకు ధన్యవాదాలు.",
+    "orderId": "ఆర్డర్ ID:",
+    "item": "వస్తువు:",
+    "viewOrderDetails": "ఆర్డర్ వివరాలను వీక్షించండి",
+    "continueShopping": "కొనుగోలు కొనసాగించండి",
+    "loading": "లోడ్ అవుతోంది..."
+  },
+  "orderDetails": {
+    "title": "ఆర్డర్ వివరాలు",
+    "orderNotFound": "ఆర్డర్ కనుగొనబడలేదు",
+    "orderNotFoundDescription": "మీరు వెతుకుతున్న ఆర్డర్‌ను మేము కనుగొనలేకపోయాము.",
+    "backToOrders": "ఆర్డర్‌లకు తిరిగి వెళ్లండి",
+    "orderDate": "ఆర్డర్ తేదీ",
+    "paymentMethod": "చెల్లింపు పద్ధతి",
+    "shippingAddress": "షిప్పింగ్ చిరునామా",
+    "orderSummary": "ఆర్డర్ సారాంశం",
+    "total": "మొత్తం",
+    "continueShopping": "కొనుగోలు కొనసాగించండి"
+  },
+  "orders": {
+    "title": "నా ఆర్డర్లు",
+    "description": "మీ గత ఆర్డర్‌లు మరియు వాటి స్థితిని వీక్షించండి.",
+    "viewDetails": "వివరాలను వీక్షించండి"
+  },
+  "settings": {
+    "title": "సెట్టింగ్‌లు",
+    "description": "మీ ఖాతా మరియు అప్లికేషన్ ప్రాధాన్యతలను నిర్వహించండి.",
+    "farmDetails": {
+      "title": "పొలం వివరాలు",
+      "description": "మీ పొలం సమాచారం మరియు ప్రొఫైల్‌ను నవీకరించండి."
+    },
+    "cropHistory": {
+      "title": "పంట చరిత్ర",
+      "description": "మీ గత పంట చక్రాలు మరియు పనితీరును వీక్షించండి."
+    },
+    "language": {
+      "title": "భాష",
+      "description": "అప్లికేషన్ భాషను మార్చండి."
+    },
+    "notifications": {
+      "title": "నోటిఫికేషన్‌లు",
+      "description": "మీ హెచ్చరిక ప్రాధాన్యతలను నిర్వహించండి."
+    },
+    "offlineMode": {
+      "title": "ఆఫ్‌లైన్ మోడ్",
+      "description": "ఆఫ్‌లైన్ డేటా మరియు సెట్టింగ్‌లను నిర్వహించండి."
+    },
+    "help": {
+      "title": "సహాయం మరియు మద్దతు",
+      "description": "సహాయం పొందండి మరియు మద్దతును సంప్రదించండి."
+    }
+  },
+  "userMenu": {
+    "profile": "ప్రొఫైల్",
+    "logout": "లాగ్ అవుట్"
   }
 }

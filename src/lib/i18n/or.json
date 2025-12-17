@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "ଡ୍ୟାଶବୋର୍ଡ",
     "diagnose": "ରୋଗ ନିର୍ଣ୍ଣୟ",
     "chat": "ବିଶେଷଜ୍ଞ ଚାଟ୍",
     "marketplace": "ବଜାର",
-    "settings": "ସେଟିଂସ"
+    "settings": "ସେଟିଂସ",
+    "orders": "ମୋର ଅର୍ଡର"
   },
   "language": "ଭାଷା",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "ଆପଣଙ୍କ ଆକାଉଣ୍ଟକୁ ପ୍ରବେଶ କରିବା ପାଇଁ ଆପଣଙ୍କ କ୍ରେଡେନ୍ସିଆଲ୍ ଦିଅନ୍ତୁ",
+    "emailLabel": "ଇମେଲ",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "ପାସୱାର୍ଡ",
+    "passwordPlaceholder": "******",
+    "loginButton": "ଲଗଇନ୍ କରନ୍ତୁ",
+    "pleaseWait": "ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ",
+    "signingIn": "ସାଇନ୍ ଇନ୍ କରୁଛି...",
+    "signingInDescription": "ଆପଣଙ୍କୁ ଶୀଘ୍ର ରିଡାଇରେକ୍ଟ କରାଯିବ।",
+    "loginFailed": "ଲଗଇନ୍ ବିଫଳ ହେଲା",
+    "unexpectedError": "ଏକ ଅପ୍ରତ୍ୟାଶିତ ତ୍ରୁଟି ଘଟିଲା",
+    "tryAgain": "ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "noAccount": "ଆକାଉଣ୍ଟ ନାହିଁ?",
+    "signUp": "ସାଇନ୍ ଅପ୍ କରନ୍ତୁ",
+    "signupTitle": "Sproutify",
+    "signupDescription": "ଆରମ୍ଭ କରିବା ପାଇଁ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ସୃଷ୍ଟି କରନ୍ତୁ",
+    "userTypeLabel": "ମୁଁ ଜଣେ...",
+    "userTypePlaceholder": "ଆପଣଙ୍କ ଭୂମିକା ଚୟନ କରନ୍ତୁ",
+    "userTypeFarmer": "କୃଷକ",
+    "userTypeSupplier": "ଯୋଗାଣକାରୀ",
+    "userTypeExpert": "ବିଶେଷଜ୍ଞ",
+    "signupButton": "ସାଇନ୍ ଅପ୍ କରନ୍ତୁ",
+    "creatingAccount": "ଆକାଉଣ୍ଟ ସୃଷ୍ଟି କରାଯାଉଛି...",
+    "accountCreated": "ଆକାଉଣ୍ଟ ସୃଷ୍ଟି ହେଲା!",
+    "accountCreatedDescription": "ଆପଣଙ୍କୁ ଆପଣଙ୍କ ଡ୍ୟାଶବୋର୍ଡକୁ ରିଡାଇରେକ୍ଟ କରାଯିବ।",
+    "signUpFailed": "ସାଇନ୍ ଅପ୍ ବିଫଳ ହେଲା",
+    "haveAccount": "ଆଗରୁ ଆକାଉଣ୍ଟ ଅଛି?",
+    "logIn": "ଲଗ୍ ଇନ୍ କରନ୍ତୁ"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "ପାଣିପାଗ ପୂର୍ବାନୁମାନ",
+      "change": "ବଦଳାନ୍ତୁ",
+      "changeLocationTitle": "ସ୍ଥାନ ବଦଳାନ୍ତୁ",
+      "changeLocationDescription": "ପାଣିପାଗ ପୂର୍ବାନୁମାନ ଦେଖିବା ପାଇଁ ଏକ ନୂଆ ସ୍ଥାନ ଦିଅନ୍ତୁ।",
+      "locationLabel": "ସ୍ଥାନ",
+      "locationPlaceholder": "ଉଦା. ମୁମ୍ବାଇ, ଭାରତ",
+      "updateLocationButton": "ସ୍ଥାନ ଅପଡେଟ୍ କରନ୍ତୁ",
+      "loading": "ଲୋଡ୍ ହେଉଛି...",
+      "frostAlert": "ଆଜି ରାତିରେ ତୁଷାରପାତର ସତର୍କତା",
+      "feelsLike": "ଅନୁଭବ ହେଉଛି",
+      "hourlyForecast": "ଘଣ୍ଟାକିଆ ପୂର୍ବାନୁମାନ",
+      "fiveDayForecast": "୫-ଦିନିଆ ପୂର୍ବାନୁମାନ",
+      "apiError": "API ତ୍ରୁଟି",
+      "couldNotLoadWeather": "ପାଣିପାଗ ଡାଟା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ଆପଣଙ୍କ API କି' ଏବଂ ସ୍ଥାନ ଯାଞ୍ଚ କରନ୍ତୁ।"
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "ଫସଲ ସ୍ୱାସ୍ଥ୍ୟ ଟାଇମଲାଇନ୍",
+      "couldNotLoad": "ଟାଇମଲାଇନ୍ ଡାଟା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।"
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ",
+      "couldNotLoad": "ମୃତ୍ତିକା ଡାଟା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "ଆର୍ଦ୍ରତା (%)",
+        "nitrogen": "ନାଇଟ୍ରୋଜେନ୍ (kg/ha)",
+        "phosphorus": "ଫସଫରସ୍ (kg/ha)",
+        "potassium": "ପୋଟାସିୟମ୍ (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI ଫସଲ ରୋଗ ନିର୍ଣ୍ଣୟ",
+    "description": "ରୋଗ ନିର୍ଣ୍ଣୟ ଏବଂ ଚିକିତ୍ସା ପରାମର୍ଶ ପାଇବା ପାଇଁ ପ୍ରଭାବିତ ଫସଲର ଏକ ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ।",
+    "imageRequired": "ଚିତ୍ର ଆବଶ୍ୟକ।",
+    "onlyImages": "କେବଳ ଚିତ୍ର ଫାଇଲଗୁଡିକ ଗ୍ରହଣ କରାଯାଏ।",
+    "analyzing": "ବିଶ୍ଳେଷଣ କରୁଛି...",
+    "diagnoseCrop": "ଫସଲ ନିର୍ଣ୍ଣୟ କରନ୍ତୁ",
+    "diagnosisFailed": "ନିର୍ଣ୍ଣୟ ବିଫଳ ହେଲା",
+    "couldNotAnalyze": "ଚିତ୍ରକୁ ବିଶ୍ଳେଷଣ କରିହେଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "fileError": "ଫାଇଲ ତ୍ରୁଟି",
+    "couldNotRead": "ଚିତ୍ର ଫାଇଲକୁ ପଢିହେଲା ନାହିଁ। ଦୟାକରି ଏକ ଭିନ୍ନ ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "confidence": "ଆତ୍ମବିଶ୍ୱାସ:",
+    "treatmentSuggestion": "ଚିକିତ୍ସା ପରାମର୍ଶ"
+  },
+  "chat": {
+    "initialMessage": "ନମସ୍କାର! ମୁଁ ଆପଣଙ୍କ AI କୃଷି ସହାୟକ। ମୁଁ ଆଜି ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
+    "title": "AI କୃଷି ସହାୟକ",
+    "status": "ଅନଲାଇନ୍",
+    "placeholder": "ଆପଣଙ୍କ AI ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ...",
+    "connectionError": "କ୍ଷମା କରନ୍ତୁ, ମୋତେ ସଂଯୋଗ କରିବାରେ ଅସୁବିଧା ହେଲା। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "marketplace": {
+    "buyNow": "UPI ସହିତ ବର୍ତ୍ତମାନ କିଣନ୍ତୁ"
+  },
+  "payment": {
+    "title": "ଆପଣଙ୍କ ପେମେଣ୍ଟ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ",
+    "scanQr": "ଯେକୌଣସି UPI ଆପ୍ ସହିତ QR କୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ",
+    "waiting": "ପେମେଣ୍ଟ ପାଇଁ ଅପେକ୍ଷା କରୁଛି...",
+    "success": "ପେମେଣ୍ଟ ସଫଳ!",
+    "cancel": "ପେମେଣ୍ଟ ବାତିଲ୍ କରନ୍ତୁ",
+    "loading": "ଲୋଡ୍ ହେଉଛି...",
+    "paymentSuccessfulToast": "ପେମେଣ୍ଟ ସଫଳ!",
+    "orderPlacedToast": "ଆପଣଙ୍କ {productName} ପାଇଁ ଅର୍ଡର ଦିଆଯାଇଛି। ଅର୍ଡର ID: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "ଅର୍ଡର ନିଶ୍ଚିତ ହେଲା!",
+    "thankYou": "ଆପଣଙ୍କ କ୍ରୟ ପାଇଁ ଧନ୍ୟବାଦ।",
+    "orderId": "ଅର୍ଡର ID:",
+    "item": "ଆଇଟମ୍:",
+    "viewOrderDetails": "ଅର୍ଡର ବିବରଣୀ ଦେଖନ୍ତୁ",
+    "continueShopping": "କିଣିବା ଜାରି ରଖନ୍ତୁ",
+    "loading": "ଲୋଡ୍ ହେଉଛି..."
+  },
+  "orderDetails": {
+    "title": "ଅର୍ଡର ବିବରଣୀ",
+    "orderNotFound": "ଅର୍ଡର ମିଳିଲା ନାହିଁ",
+    "orderNotFoundDescription": "ଆପଣ ଖୋଜୁଥିବା ଅର୍ଡର ଆମେ ପାଇଲୁ ନାହିଁ।",
+    "backToOrders": "ଅର୍ଡରକୁ ଫେରିଯାଆନ୍ତୁ",
+    "orderDate": "ଅର୍ଡର ତାରିଖ",
+    "paymentMethod": "ପେମେଣ୍ଟ ପଦ୍ଧତି",
+    "shippingAddress": "ପଠାଣ ଠିକଣା",
+    "orderSummary": "ଅର୍ଡର ସାରାଂଶ",
+    "total": "ମୋଟ",
+    "continueShopping": "କିଣିବା ଜାରି ରଖନ୍ତୁ"
+  },
+  "orders": {
+    "title": "ମୋର ଅର୍ଡର",
+    "description": "ଆପଣଙ୍କ ପୂର୍ବ ଅର୍ଡର ଏବଂ ସେଗୁଡିକର ସ୍ଥିତି ଦେଖନ୍ତୁ।",
+    "viewDetails": "ବିବରଣୀ ଦେଖନ୍ତୁ"
+  },
+  "settings": {
+    "title": "ସେଟିଂସ",
+    "description": "ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଏବଂ ଆପ୍ଲିକେସନ୍ ପସନ୍ଦଗୁଡିକୁ ପରିଚାଳନା କରନ୍ତୁ।",
+    "farmDetails": {
+      "title": "ଫାର୍ମ ବିବରଣୀ",
+      "description": "ଆପଣଙ୍କ ଫାର୍ମ ସୂଚନା ଏବଂ ପ୍ରୋଫାଇଲ୍ ଅପଡେଟ୍ କରନ୍ତୁ।"
+    },
+    "cropHistory": {
+      "title": "ଫସଲ ଇତିହାସ",
+      "description": "ଆପଣଙ୍କ ପୂର୍ବ ଫସଲ ଚକ୍ର ଏବଂ ପ୍ରଦର୍ଶନ ଦେଖନ୍ତୁ।"
+    },
+    "language": {
+      "title": "ଭାଷା",
+      "description": "ଆପ୍ଲିକେସନ୍ ଭାଷା ବଦଳାନ୍ତୁ।"
+    },
+    "notifications": {
+      "title": "ବିଜ୍ଞପ୍ତି",
+      "description": "ଆପଣଙ୍କ ସତର୍କତା ପସନ୍ଦଗୁଡିକୁ ପରିଚାଳନା କରନ୍ତୁ।"
+    },
+    "offlineMode": {
+      "title": "ଅଫଲାଇନ୍ ମୋଡ୍",
+      "description": "ଅଫଲାଇନ୍ ଡାଟା ଏବଂ ସେଟିଂସ ପରିଚାଳନା କରନ୍ତୁ।"
+    },
+    "help": {
+      "title": "ସାହାଯ୍ୟ ଓ ସମର୍ଥନ",
+      "description": "ସାହାଯ୍ୟ ପାଆନ୍ତୁ ଏବଂ ସମର୍ଥନ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ।"
+    }
+  },
+  "userMenu": {
+    "profile": "ପ୍ରୋଫାଇଲ୍",
+    "logout": "ଲଗ୍ ଆଉଟ୍"
   }
 }

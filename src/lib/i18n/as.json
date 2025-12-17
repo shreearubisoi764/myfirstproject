@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "ডেশ্বৰ্ড",
     "diagnose": "নিদান",
-    "chat": "विशेषজ্ঞৰ সৈতে কথা",
+    "chat": "বিশেষজ্ঞৰ সৈতে কথা",
     "marketplace": "বজাৰ",
-    "settings": "ছেটিংছ"
+    "settings": "ছেটিংছ",
+    "orders": "মোৰ অৰ্ডাৰসমূহ"
   },
   "language": "ভাষা",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "আপোনাৰ একাউণ্টত প্ৰৱেশ কৰিবলৈ আপোনাৰ ক্ৰিডেনচিয়েলসমূহ দিয়ক",
+    "emailLabel": "ইমেইল",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "পাছৱৰ্ড",
+    "passwordPlaceholder": "******",
+    "loginButton": "লগইন কৰক",
+    "pleaseWait": "অনুগ্রহ কৰি অপেক্ষা কৰক",
+    "signingIn": "ছাইন ইন হৈ আছে...",
+    "signingInDescription": "আপোনাক অলপ পাছতে ৰিডাইৰেক্ট কৰা হ'ব।",
+    "loginFailed": "লগইন విফল হ'ল",
+    "unexpectedError": "এটা অপ্রত্যাশিত ত্ৰুটি হৈছে",
+    "tryAgain": "অনুগ্রহ কৰি পুনৰ চেষ্টা কৰক।",
+    "noAccount": "একাউণ্ট নাই?",
+    "signUp": "ছাইন আপ কৰক",
+    "signupTitle": "Sproutify",
+    "signupDescription": "আৰম্ভ কৰিবলৈ আপোনাৰ একাউণ্ট সৃষ্টি কৰক",
+    "userTypeLabel": "মই এজন...",
+    "userTypePlaceholder": "আপোনাৰ ভূমিকা বাছনি কৰক",
+    "userTypeFarmer": "খেতিয়ক",
+    "userTypeSupplier": "যোগানকাৰী",
+    "userTypeExpert": "বিশেষজ্ঞ",
+    "signupButton": "ছাইন আপ কৰক",
+    "creatingAccount": "একাউণ্ট সৃষ্টি হৈ আছে...",
+    "accountCreated": "একাউণ্ট সৃষ্টি হ'ল!",
+    "accountCreatedDescription": "আপোনাক আপোনাৰ ডেশ্বব'ৰ্ডলৈ ৰিডাইৰেক্ট কৰা হ'ব।",
+    "signUpFailed": "ছাইন আপ విফল হ'ল",
+    "haveAccount": "ইতিমধ্যে একাউণ্ট আছে?",
+    "logIn": "লগ ইন কৰক"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "বতৰৰ পূৰ্বানুমান",
+      "change": "সলনি কৰক",
+      "changeLocationTitle": "অৱস্থান সলনি কৰক",
+      "changeLocationDescription": "বতৰৰ পূৰ্বানুমান চাবলৈ নতুন অৱস্থান দিয়ক।",
+      "locationLabel": "অৱস্থান",
+      "locationPlaceholder": "যেনে- মুম্বাই, ভাৰত",
+      "updateLocationButton": "অৱস্থান আপডেট কৰক",
+      "loading": "লোড হৈ আছে...",
+      "frostAlert": "আজি ৰাতিপাতৰ সতৰ্কবাণী",
+      "feelsLike": "অনুভৱ হয়",
+      "hourlyForecast": "ঘণ্টাভিত্তিক পূৰ্বানুমান",
+      "fiveDayForecast": "৫-দিনৰ পূৰ্বানুমান",
+      "apiError": "API ত্ৰুটি",
+      "couldNotLoadWeather": "বতৰৰ ডাটা লোড কৰিব পৰা নগ'ল। অনুগ্ৰহ কৰি আপোনাৰ API কী আৰু অৱস্থান পৰীক্ষা কৰক।"
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "ফচল স্বাস্থ্য সময়ৰেখা",
+      "couldNotLoad": "সময়ৰেখা ডাটা লোড কৰিব পৰা নগ'ল।"
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "মাটিৰ স্বাস্থ্য",
+      "couldNotLoad": "মাটিৰ ডাটা লোড কৰিব পৰা নগ'ল।",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "আৰ্দ্ৰতা (%)",
+        "nitrogen": "নাইট্ৰ'জেন (kg/ha)",
+        "phosphorus": "ফছফৰাছ (kg/ha)",
+        "potassium": "পটেছিয়াম (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI ফচল ৰোগ নিদান",
+    "description": "নিদান আৰু চিকিৎসাৰ পৰামৰ্শ পাবলৈ প্ৰভাৱিত ফচলৰ এখন ফটো আপলোড কৰক।",
+    "imageRequired": "ফটোৰ প্ৰয়োজন।",
+    "onlyImages": "কেৱল ফটো ফাইল গ্ৰহণযোগ্য।",
+    "analyzing": "বিশ্লেষণ হৈ আছে...",
+    "diagnoseCrop": "ফচল নিদান কৰক",
+    "diagnosisFailed": "নিদান విফল হ'ল",
+    "couldNotAnalyze": "ফটোখন বিশ্লেষণ কৰিব পৰা নগ'ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।",
+    "fileError": "ফাইল ত্ৰুটি",
+    "couldNotRead": "ফটো ফাইলটো পঢ়িব পৰা নগ'ল। অনুগ্ৰহ কৰি বেলেগ এখন চেষ্টা কৰক।",
+    "confidence": "আত্মবিশ্বাস:",
+    "treatmentSuggestion": "চিকিৎসাৰ পৰামৰ্শ"
+  },
+  "chat": {
+    "initialMessage": "নমস্কাৰ! মই আপোনাৰ AI খেতি সহায়ক। মই আজি আপোনাক কেনেকৈ সহায় কৰিব পাৰোঁ?",
+    "title": "AI খেতি সহায়ক",
+    "status": "অনলাইন",
+    "placeholder": "আপোনাৰ AI সহায়কক সোধক...",
+    "connectionError": "ಕ್ಷಮಿಸಿ, সংযোগ কৰাত সমস্যা হৈছে। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।"
+  },
+  "marketplace": {
+    "buyNow": "UPI দি এতিয়াই কিনক"
+  },
+  "payment": {
+    "title": "আপোনাৰ পৰিশোধ সম্পূৰ্ণ কৰক",
+    "scanQr": "যিকোনো UPI এপৰ জৰিয়তে QR কোড স্কেন কৰক",
+    "waiting": "পৰিশোধৰ বাবে অপেক্ষা কৰি আছে...",
+    "success": "পৰিশোধ সফল!",
+    "cancel": "পৰিশোধ বাতিল কৰক",
+    "loading": "লোড হৈ আছে...",
+    "paymentSuccessfulToast": "পৰিশোধ সফল!",
+    "orderPlacedToast": "আপোনাৰ {productName} ৰ অৰ্ডাৰ দিয়া হ'ল। অৰ্ডাৰ আইডি: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "অৰ্ডাৰ নিশ্চিত হ'ল!",
+    "thankYou": "আপোনাৰ ক্ৰয়ৰ বাবে ধন্যবাদ।",
+    "orderId": "অৰ্ডাৰ আইডি:",
+    "item": "সামগ্ৰী:",
+    "viewOrderDetails": "অৰ্ডাৰৰ বিৱৰণ চাওক",
+    "continueShopping": "ক্ৰয় অব্যাহত ৰাখক",
+    "loading": "লোড হৈ আছে..."
+  },
+  "orderDetails": {
+    "title": "অৰ্ডাৰৰ বিৱৰণ",
+    "orderNotFound": "অৰ্ডাৰ পোৱা নগ'ল",
+    "orderNotFoundDescription": "আপুনি বিচৰা অৰ্ডাৰটো আমি বিচাৰি নাপালোঁ।",
+    "backToOrders": "অৰ্ডাৰলৈ ঘূৰি যাওক",
+    "orderDate": "অৰ্ডাৰৰ তাৰিখ",
+    "paymentMethod": "পৰিশোধ পদ্ধতি",
+    "shippingAddress": "প্ৰেৰণৰ ঠিকনা",
+    "orderSummary": "অৰ্ডাৰৰ সাৰাংশ",
+    "total": "মুঠ",
+    "continueShopping": "ক্ৰয় অব্যাহত ৰাখক"
+  },
+  "orders": {
+    "title": "মোৰ অৰ্ডাৰসমূহ",
+    "description": "আপোনাৰ পুৰণি অৰ্ডাৰ আৰু সেইবোৰৰ অৱস্থা চাওক।",
+    "viewDetails": "বিৱৰণ চাওক"
+  },
+  "settings": {
+    "title": "ছেটিংছ",
+    "description": "আপোনাৰ একাউণ্ট আৰু এপ্লিকেচনৰ পছন্দসমূহ পৰিচালনা কৰক।",
+    "farmDetails": {
+      "title": "খেতিৰ বিৱৰণ",
+      "description": "আপোনাৰ খেতিৰ তথ্য আৰু প্ৰ'ফাইল আপডেট কৰক।"
+    },
+    "cropHistory": {
+      "title": "ফচলৰ ইতিহাস",
+      "description": "আপোনাৰ পুৰণি ফচল চক্ৰ আৰু প্ৰদৰ্শন চাওক।"
+    },
+    "language": {
+      "title": "ভাষা",
+      "description": "এপ্লিকেচনৰ ভাষা সলনি কৰক।"
+    },
+    "notifications": {
+      "title": "জাননীসমূহ",
+      "description": "আপোনাৰ সতৰ্কবাণী পছন্দসমূহ পৰিচালনা কৰক।"
+    },
+    "offlineMode": {
+      "title": "অফলাইন মোড",
+      "description": "অফলাইন ডাটা আৰু ছেটিংছ পৰিচালনা কৰক।"
+    },
+    "help": {
+      "title": "সহায় আৰু সমৰ্থন",
+      "description": "সহায় লওক আৰু সমৰ্থনৰ সৈতে যোগাযোগ কৰক।"
+    }
+  },
+  "userMenu": {
+    "profile": "প্ৰ'ফাইল",
+    "logout": "লগ আউট"
   }
 }

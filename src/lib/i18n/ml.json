@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "ഡാഷ്ബോർഡ്",
     "diagnose": "രോഗനിർണയം",
     "chat": "വിദഗ്ദ്ധ ചാറ്റ്",
     "marketplace": "വിപണനസ്ഥലം",
-    "settings": "ക്രമീകരണങ്ങൾ"
+    "settings": "ക്രമീകരണങ്ങൾ",
+    "orders": "എൻ്റെ ഓർഡറുകൾ"
   },
   "language": "ഭാഷ",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "നിങ്ങളുടെ അക്കൗണ്ടിൽ പ്രവേശിക്കാൻ നിങ്ങളുടെ ക്രെഡൻഷ്യലുകൾ നൽകുക",
+    "emailLabel": "ഇമെയിൽ",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "പാസ്‌വേഡ്",
+    "passwordPlaceholder": "******",
+    "loginButton": "ലോഗിൻ ചെയ്യുക",
+    "pleaseWait": "ദയവായി കാത്തിരിക്കുക",
+    "signingIn": "സൈൻ ഇൻ ചെയ്യുന്നു...",
+    "signingInDescription": "നിങ്ങളെ ഉടൻ തന്നെ റീഡയറക്ട് ചെയ്യും.",
+    "loginFailed": "ലോഗിൻ പരാജയപ്പെട്ടു",
+    "unexpectedError": "അപ്രതീക്ഷിതമായ ഒരു പിശക് സംഭവിച്ചു",
+    "tryAgain": "ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+    "noAccount": "അക്കൗണ്ട് ഇല്ലേ?",
+    "signUp": "സൈൻ അപ്പ് ചെയ്യുക",
+    "signupTitle": "Sproutify",
+    "signupDescription": "ആരംഭിക്കുന്നതിന് നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+    "userTypeLabel": "ഞാൻ ഒരു...",
+    "userTypePlaceholder": "നിങ്ങളുടെ റോൾ തിരഞ്ഞെടുക്കുക",
+    "userTypeFarmer": "കർഷകൻ",
+    "userTypeSupplier": "വിതരണക്കാരൻ",
+    "userTypeExpert": "വിദഗ്ദ്ധൻ",
+    "signupButton": "സൈൻ അപ്പ് ചെയ്യുക",
+    "creatingAccount": "അക്കൗണ്ട് സൃഷ്ടിക്കുന്നു...",
+    "accountCreated": "അക്കൗണ്ട് സൃഷ്ടിച്ചു!",
+    "accountCreatedDescription": "നിങ്ങളെ നിങ്ങളുടെ ഡാഷ്‌ബോർഡിലേക്ക് റീഡയറക്ട് ചെയ്യും.",
+    "signUpFailed": "സൈൻ അപ്പ് പരാജയപ്പെട്ടു",
+    "haveAccount": "നിലവിൽ ഒരു അക്കൗണ്ട് ഉണ്ടോ?",
+    "logIn": "ലോഗിൻ ചെയ്യുക"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "കാലാവസ്ഥാ പ്രവചനം",
+      "change": "മാറ്റുക",
+      "changeLocationTitle": "സ്ഥലം മാറ്റുക",
+      "changeLocationDescription": "കാലാവസ്ഥാ പ്രവചനം കാണുന്നതിന് ഒരു പുതിയ സ്ഥലം നൽകുക.",
+      "locationLabel": "സ്ഥലം",
+      "locationPlaceholder": "ഉദാ. മുംബൈ, ഇന്ത്യ",
+      "updateLocationButton": "സ്ഥലം അപ്‌ഡേറ്റ് ചെയ്യുക",
+      "loading": "ലോഡുചെയ്യുന്നു...",
+      "frostAlert": "ഇന്ന് രാത്രി മഞ്ഞ് വീഴ്ച മുന്നറിയിപ്പ്",
+      "feelsLike": "അനുഭവപ്പെടുന്നു",
+      "hourlyForecast": "മണിക്കൂർ പ്രവചനം",
+      "fiveDayForecast": "5 ദിവസത്തെ പ്രവചനം",
+      "apiError": "API പിശക്",
+      "couldNotLoadWeather": "കാലാവസ്ഥാ ഡാറ്റ ലോഡുചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി നിങ്ങളുടെ API കീയും സ്ഥലവും പരിശോധിക്കുക."
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "വിള ആരോഗ്യ ടൈംലൈൻ",
+      "couldNotLoad": "ടൈംലൈൻ ഡാറ്റ ലോഡുചെയ്യാൻ കഴിഞ്ഞില്ല."
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "മണ്ണിന്റെ ആരോഗ്യം",
+      "couldNotLoad": "മണ്ണ് ഡാറ്റ ലോഡുചെയ്യാൻ കഴിഞ്ഞില്ല.",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "ഈർപ്പം (%)",
+        "nitrogen": "നൈട്രജൻ (kg/ha)",
+        "phosphorus": "ഫോസ്ഫറസ് (kg/ha)",
+        "potassium": "പൊട്ടാസ്യം (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI വിള രോഗനിർണയം",
+    "description": "രോഗനിർണയവും ചികിത്സാ നിർദ്ദേശങ്ങളും ലഭിക്കുന്നതിന് രോഗബാധിതമായ വിളയുടെ ഒരു ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക.",
+    "imageRequired": "ചിത്രം ആവശ്യമാണ്.",
+    "onlyImages": "ചിത്ര ഫയലുകൾ മാത്രമേ സ്വീകരിക്കുകയുള്ളൂ.",
+    "analyzing": "വിശകലനം ചെയ്യുന്നു...",
+    "diagnoseCrop": "വിള നിർണ്ണയിക്കുക",
+    "diagnosisFailed": "രോഗനിർണയം പരാജയപ്പെട്ടു",
+    "couldNotAnalyze": "ചിത്രം വിശകലനം ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+    "fileError": "ഫയൽ പിശക്",
+    "couldNotRead": "ചിത്ര ഫയൽ വായിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി മറ്റൊന്ന് ശ്രമിക്കുക.",
+    "confidence": "ആത്മവിശ്വാസം:",
+    "treatmentSuggestion": "ചികിത്സാ നിർദ്ദേശം"
+  },
+  "chat": {
+    "initialMessage": "ഹായ്! ഞാൻ നിങ്ങളുടെ AI കൃഷി സഹായിയാണ്. ഞാൻ ഇന്ന് നിങ്ങളെ എങ്ങനെ സഹായിക്കും?",
+    "title": "AI കൃഷി സഹായി",
+    "status": "ഓൺലൈൻ",
+    "placeholder": "നിങ്ങളുടെ AI സഹായിയോട് ചോദിക്കുക...",
+    "connectionError": "ക്ഷമിക്കണം, എനിക്ക് കണക്റ്റുചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക."
+  },
+  "marketplace": {
+    "buyNow": "UPI ഉപയോഗിച്ച് ഇപ്പോൾ വാങ്ങുക"
+  },
+  "payment": {
+    "title": "നിങ്ങളുടെ പണമടയ്ക്കൽ പൂർത്തിയാക്കുക",
+    "scanQr": "ഏതെങ്കിലും UPI ആപ്പ് ഉപയോഗിച്ച് QR കോഡ് സ്കാൻ ചെയ്യുക",
+    "waiting": "പണമടയ്ക്കലിനായി കാത്തിരിക്കുന്നു...",
+    "success": "പണമടയ്ക്കൽ വിജയിച്ചു!",
+    "cancel": "പണമടയ്ക്കൽ റദ്ദാക്കുക",
+    "loading": "ലോഡുചെയ്യുന്നു...",
+    "paymentSuccessfulToast": "പണമടയ്ക്കൽ വിജയിച്ചു!",
+    "orderPlacedToast": "നിങ്ങളുടെ {productName} നുള്ള ഓർഡർ നൽകി. ഓർഡർ ഐഡി: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "ഓർഡർ സ്ഥിരീകരിച്ചു!",
+    "thankYou": "നിങ്ങളുടെ വാങ്ങലിന് നന്ദി.",
+    "orderId": "ഓർഡർ ഐഡി:",
+    "item": "ഇനം:",
+    "viewOrderDetails": "ഓർഡർ വിശദാംശങ്ങൾ കാണുക",
+    "continueShopping": "ഷോപ്പിംഗ് തുടരുക",
+    "loading": "ലോഡുചെയ്യുന്നു..."
+  },
+  "orderDetails": {
+    "title": "ഓർഡർ വിശദാംശങ്ങൾ",
+    "orderNotFound": "ഓർഡർ കണ്ടെത്തിയില്ല",
+    "orderNotFoundDescription": "നിങ്ങൾ തിരയുന്ന ഓർഡർ ഞങ്ങൾക്ക് കണ്ടെത്താനായില്ല.",
+    "backToOrders": "ഓർഡറുകളിലേക്ക് മടങ്ങുക",
+    "orderDate": "ഓർഡർ തീയതി",
+    "paymentMethod": "പണമടയ്ക്കൽ രീതി",
+    "shippingAddress": "ഷിപ്പിംഗ് വിലാസം",
+    "orderSummary": "ഓർഡർ സംഗ്രഹം",
+    "total": "ആകെ",
+    "continueShopping": "ഷോപ്പിംഗ് തുടരുക"
+  },
+  "orders": {
+    "title": "എൻ്റെ ഓർഡറുകൾ",
+    "description": "നിങ്ങളുടെ പഴയ ഓർഡറുകളും അവയുടെ നിലയും കാണുക.",
+    "viewDetails": "വിശദാംശങ്ങൾ കാണുക"
+  },
+  "settings": {
+    "title": "ക്രമീകരണങ്ങൾ",
+    "description": "നിങ്ങളുടെ അക്കൗണ്ടും ആപ്ലിക്കേഷൻ മുൻഗണനകളും നിയന്ത്രിക്കുക.",
+    "farmDetails": {
+      "title": "ഫാം വിശദാംശങ്ങൾ",
+      "description": "നിങ്ങളുടെ ഫാം വിവരങ്ങളും പ്രൊഫൈലും അപ്‌ഡേറ്റ് ചെയ്യുക."
+    },
+    "cropHistory": {
+      "title": "വിള ചരിത്രം",
+      "description": "നിങ്ങളുടെ പഴയ വിള ചക്രങ്ങളും പ്രകടനവും കാണുക."
+    },
+    "language": {
+      "title": "ഭാഷ",
+      "description": "ആപ്ലിക്കേഷൻ ഭാഷ മാറ്റുക."
+    },
+    "notifications": {
+      "title": "അറിയിപ്പുകൾ",
+      "description": "നിങ്ങളുടെ അലേർട്ട് മുൻഗണനകൾ നിയന്ത്രിക്കുക."
+    },
+    "offlineMode": {
+      "title": "ഓഫ്‌ലൈൻ മോഡ്",
+      "description": "ഓഫ്‌ലൈൻ ഡാറ്റയും ക്രമീകരണങ്ങളും നിയന്ത്രിക്കുക."
+    },
+    "help": {
+      "title": "സഹായവും പിന്തുണയും",
+      "description": "സഹായം നേടുകയും പിന്തുണയുമായി ബന്ധപ്പെടുകയും ചെയ്യുക."
+    }
+  },
+  "userMenu": {
+    "profile": "പ്രൊഫൈൽ",
+    "logout": "ലോഗൗട്ട്"
   }
 }

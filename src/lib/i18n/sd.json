@@ -1,59 +1,168 @@
+
 {
   "nav": {
     "dashboard": "ڊيش بورڊ",
     "diagnose": "تشخيص",
     "chat": "ماهر چيٽ",
     "marketplace": "مارڪيٽ",
-    "settings": "سيٽنگون"
+    "settings": "سيٽنگون",
+    "orders": "منهنجا آرڊر"
   },
-  "language": " ٻولي",
+  "language": "ٻولي",
+  "auth": {
+    "loginTitle": "Sproutify",
+    "loginDescription": "پنهنجي اڪائونٽ تائين رسائي حاصل ڪرڻ لاءِ پنهنجا سندون داخل ڪريو",
+    "emailLabel": "اي ميل",
+    "emailPlaceholder": "farmer@example.com",
+    "passwordLabel": "پاسورڊ",
+    "passwordPlaceholder": "******",
+    "loginButton": "لاگ ان",
+    "pleaseWait": "مهرباني ڪري انتظار ڪريو",
+    "signingIn": "سائن ان ٿي رهيو آهي...",
+    "signingInDescription": "توهان کي جلد ئي ريڊائريڪٽ ڪيو ويندو.",
+    "loginFailed": "لاگ ان ناڪام",
+    "unexpectedError": "هڪ اڻڄاتل غلطي ٿي وئي",
+    "tryAgain": "مهرباني ڪري ٻيهر ڪوشش ڪريو.",
+    "noAccount": "اڪائونٽ ناهي؟",
+    "signUp": "سائن اپ ڪريو",
+    "signupTitle": "Sproutify",
+    "signupDescription": "شروع ڪرڻ لاءِ پنهنجو اڪائونٽ ٺاهيو",
+    "userTypeLabel": "مان هڪ آهيان...",
+    "userTypePlaceholder": "پنهنجو ڪردار چونڊيو",
+    "userTypeFarmer": "ڪسان",
+    "userTypeSupplier": "سپلائر",
+    "userTypeExpert": "ماهر",
+    "signupButton": "سائن اپ ڪريو",
+    "creatingAccount": "اڪائونٽ ٺاهي رهيو آهي...",
+    "accountCreated": "اڪائונٽ ٺاهي وئي!",
+    "accountCreatedDescription": "توهان کي توهان جي ڊيش بورڊ ڏانهن ريڊائريڪٽ ڪيو ويندو.",
+    "signUpFailed": "سائن اپ ناڪام",
+    "haveAccount": "اڳ ۾ ئي هڪ اڪائونٽ آهي؟",
+    "logIn": "لاگ ان ڪريو"
+  },
   "dashboard": {
     "weather": {
-      "title": "Weather Forecast",
-      "location": "Pune, India",
-      "frostAlert": "Frost Alert Tonight",
-      "clearSky": "Clear Sky",
-      "feelsLike": "Feels like",
-      "hourlyForecast": "Hourly Forecast",
-      "fiveDayForecast": "5-Day Forecast",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri"
-      }
+      "title": "موسم جي اڳڪٿي",
+      "change": "تبديل ڪريو",
+      "changeLocationTitle": "جڳهه تبديل ڪريو",
+      "changeLocationDescription": "موسم جي اڳڪٿي ڏسڻ لاءِ نئين جڳهه داخل ڪريو.",
+      "locationLabel": "جڳهه",
+      "locationPlaceholder": "مثال طور ممبئي، انڊيا",
+      "updateLocationButton": "جڳهه اپڊيٽ ڪريو",
+      "loading": "لوڊ ٿي رهيو آهي...",
+      "frostAlert": "اڄ رات ٿڌ جو الرٽ",
+      "feelsLike": "محسوس ٿئي ٿو",
+      "hourlyForecast": "گھنٽيوار اڳڪٿي",
+      "fiveDayForecast": "5-ڏينهن جي اڳڪٿي",
+      "apiError": "API غلطي",
+      "couldNotLoadWeather": "موسم جو ڊيٽا لوڊ نه ٿي سگھيو. مهرباني ڪري پنهنجي API ڪيچي ۽ جڳهه چيڪ ڪريو."
     },
     "cropHealth": {
-      "title": "Crop Health Timeline: Wheat",
-      "events": {
-        "sowing": {
-          "title": "Sowing",
-          "description": "Planted high-yield wheat seeds."
-        },
-        "fertilizer": {
-          "title": "Fertilizer",
-          "description": "Applied first round of nitrogen fertilizer."
-        },
-        "pesticide": {
-          "title": "Pesticide",
-          "description": "Sprayed for common pests."
-        },
-        "harvest": {
-          "title": "Harvest",
-          "description": "Harvesting scheduled, expected yield is high."
-        }
-      }
+      "title": "فصل جي صحت جي ٽائم لائن",
+      "couldNotLoad": "ٽائم لائن ڊيٽا لوڊ نه ٿي سگھيو."
     },
     "soilHealth": {
-      "title": "Soil Health",
+      "title": "مٽي جي صحت",
+      "couldNotLoad": "مٽي جو ڊيٽا لوڊ نه ٿي سگھيو.",
       "metrics": {
         "ph": "pH",
-        "moisture": "Moisture (%)",
-        "nitrogen": "Nitrogen (kg/ha)",
-        "phosphorus": "Phosphorus (kg/ha)",
-        "potassium": "Potassium (kg/ha)"
+        "moisture": "نمي (%)",
+        "nitrogen": "نائيٽروجن (kg/ha)",
+        "phosphorus": "فاسفورس (kg/ha)",
+        "potassium": "پوٽيشيم (kg/ha)"
       }
     }
+  },
+  "diagnose": {
+    "title": "AI فصل جي بيماري جي تشخيص",
+    "description": "تشخيص ۽ علاج جي تجويزون حاصل ڪرڻ لاءِ متاثر فصل جي تصوير اپلوڊ ڪريو.",
+    "imageRequired": "تصوير گهربل آهي.",
+    "onlyImages": "صرف تصويري فائلون قبول ڪيون وينديون آهن.",
+    "analyzing": "تجزیو ڪيو پيو وڃي...",
+    "diagnoseCrop": "فصل جي تشخيص ڪريو",
+    "diagnosisFailed": "تشخيص ناڪام",
+    "couldNotAnalyze": "تصوير جو تجزيو نه ٿي سگھيو. مهرباني ڪري ٻيهر ڪوشش ڪريو.",
+    "fileError": "فائل جي غلطي",
+    "couldNotRead": "تصويري فائل پڙهي نه سگھي. مهرباني ڪري ٻيو ڪوشش ڪريو.",
+    "confidence": "اعتماد:",
+    "treatmentSuggestion": "علاج جي تجويز"
+  },
+  "chat": {
+    "initialMessage": "هيلو! مان توهان جو AI زراعت جو اسسٽنٽ آهيان. مان اڄ توهان جي ڪيئن مدد ڪري سگهان ٿو؟",
+    "title": "AI زراعت جو اسسٽنٽ",
+    "status": "آن لائن",
+    "placeholder": "پنهنجي AI اسسٽنٽ کان پڇو...",
+    "connectionError": "معاف ڪجو، مون کي ڳنڍڻ ۾ ڏکيائي ٿي. مهرباني ڪري ٻيهر ڪوشش ڪريو."
+  },
+  "marketplace": {
+    "buyNow": "UPI سان هاڻي خريد ڪريو"
+  },
+  "payment": {
+    "title": "پنهنجي ادائگي مڪمل ڪريو",
+    "scanQr": "ڪنهن به UPI ايپ سان QR ڪوڊ اسڪين ڪريو",
+    "waiting": "ادائگي جو انتظار...",
+    "success": "ادائگي ڪامياب!",
+    "cancel": "ادائگي رد ڪريو",
+    "loading": "لوڊ ٿي رهيو آهي...",
+    "paymentSuccessfulToast": "ادائگي ڪامياب!",
+    "orderPlacedToast": "توهان جو {productName} لاءِ آرڊر ڏنو ويو آهي. آرڊر ID: {orderId}"
+  },
+  "orderConfirmation": {
+    "title": "آرڊر جي تصديق ٿي وئي!",
+    "thankYou": "توهان جي خريداري لاءِ مهرباني.",
+    "orderId": "آرڊر ID:",
+    "item": "شيون:",
+    "viewOrderDetails": "آرڊر جا تفصيل ڏسو",
+    "continueShopping": "خريداري جاري رکو",
+    "loading": "لوڊ ٿي رهيو آهي..."
+  },
+  "orderDetails": {
+    "title": "آرڊر جا تفصيل",
+    "orderNotFound": "آرڊر نه مليو",
+    "orderNotFoundDescription": "اسان اهو آرڊر نه ڳولي سگهياسين جيڪو توهان ڳولي رهيا آهيو.",
+    "backToOrders": "آرڊر ڏانهن واپس وڃو",
+    "orderDate": "آرڊر جي تاريخ",
+    "paymentMethod": "ادائگي جو طريقو",
+    "shippingAddress": "شپنگ ايڊريس",
+    "orderSummary": "آرڊر جو خلاصو",
+    "total": "ڪل",
+    "continueShopping": "خريداري جاري رکو"
+  },
+  "orders": {
+    "title": "منهنجا آرڊر",
+    "description": "پنهنجا ماضي جا آرڊر ۽ انهن جي حيثيت ڏسو.",
+    "viewDetails": "تفصيل ڏسو"
+  },
+  "settings": {
+    "title": "سيٽنگون",
+    "description": "پنهنجي اڪائونٽ ۽ ايپليڪيشن جون ترجيحون منظم ڪريو.",
+    "farmDetails": {
+      "title": "فارم جا تفصيل",
+      "description": "پنهنجي فارم جي معلومات ۽ پروفائل کي اپڊيٽ ڪريو."
+    },
+    "cropHistory": {
+      "title": "فصل جي تاريخ",
+      "description": "پنهنجا ماضي جا فصل چڪر ۽ ڪارڪردگي ڏسو."
+    },
+    "language": {
+      "title": "ٻولي",
+      "description": "ايپليڪيشن جي ٻولي تبديل ڪريو."
+    },
+    "notifications": {
+      "title": "اطلاع",
+      "description": "پنهنجي خبرداري جون ترجيحون منظم ڪريو."
+    },
+    "offlineMode": {
+      "title": "آف لائن موڊ",
+      "description": "آف لائن ڊيٽا ۽ سيٽنگون منظم ڪريو."
+    },
+    "help": {
+      "title": "مدد ۽ سهڪار",
+      "description": "مدد حاصل ڪريو ۽ سهڪار سان رابطو ڪريو."
+    }
+  },
+  "userMenu": {
+    "profile": "پروفائل",
+    "logout": "لاگ آئوٽ"
   }
 }
